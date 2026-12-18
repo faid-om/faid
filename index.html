@@ -1,1656 +1,980 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#146326" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <title>FAID | فايض — Surplus Marketplace Demo</title>
-
-  <!-- Google Fonts: Plus Jakarta Sans (EN) & Cairo (AR) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- QRCode.js for live QR generation during presentation -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            faid: {
-              dark: '#146326',
-              primary: '#166534',
-              leaf: '#22C55E',
-              mint: '#ECFDF5',
-              surface: '#F8FAF9',
-              amber: '#F59E0B',
-              amberDark: '#D97706'
-            }
-          },
-          fontFamily: {
-            en: ['"Plus Jakarta Sans"', 'sans-serif'],
-            ar: ['"Cairo"', 'sans-serif']
-          }
-        }
-      }
-    };
-  </script>
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>فايض | FAID Marketplace</title>
   <style>
-    /* Base Typography & Cross-Platform Mobile Ergonomics (iOS & Android) */
     :root {
-      --safe-top: env(safe-area-inset-top, 0px);
-      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --bg: #f3f7f4;
+      --surface: #ffffff;
+      --surface-soft: #eef5f0;
+      --primary: #14532d;
+      --primary-dark: #0f3d21;
+      --accent: #ea580c;
+      --accent-dark: #c2410c;
+      --text: #132a1e;
+      --muted: #52665b;
+      --border: #d7e3da;
+      --shadow: 0 10px 28px rgba(20, 83, 45, 0.08);
     }
 
-    html {
-      scroll-behavior: smooth;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; }
+    bdi, .brand-ar { unicode-bidi: isolate; direction: rtl; }
 
     body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: #FFFFFF;
-      color: #0F172A;
-      overflow-x: hidden;
-      min-height: 100dvh;
-      padding-bottom: calc(76px + var(--safe-bottom));
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top right, #e5f1e8 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
     }
 
-    @media (min-width: 768px) {
-      body {
-        padding-bottom: 0;
-      }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(20, 83, 45, 0.96);
+      backdrop-filter: blur(10px);
+      color: #fff;
+      padding: 12px 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     }
 
-    html[dir="rtl"] body {
-      font-family: 'Cairo', sans-serif;
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
     }
 
-    /* Prevent iOS Safari auto-zoom on input focus */
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      cursor: pointer;
+    }
+
+    .brand-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: var(--accent);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 12px rgba(234, 88, 12, 0.35);
+    }
+
+    .nav-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      background: var(--accent);
+      color: #fff;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:hover { background: var(--accent-dark); transform: translateY(-1px); }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.2); }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+    }
+    .btn-outline:hover { background: var(--surface-soft); }
+    .btn-danger {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+    .btn-sm { padding: 7px 11px; font-size: 0.82rem; border-radius: 8px; }
+
+    .role-pill {
+      background: #dcfce7;
+      color: var(--primary-dark);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 24px auto 56px;
+      padding: 0 16px;
+    }
+
+    .hidden { display: none !important; }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px 22px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .hero h1 {
+      margin: 10px 0 8px;
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      color: var(--primary-dark);
+    }
+
+    .hero p {
+      margin: 0 auto 22px;
+      max-width: 640px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .role-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+      text-align: start;
+    }
+
+    .role-card {
+      background: var(--surface-soft);
+      border: 2px solid transparent;
+      border-radius: 18px;
+      padding: 20px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .role-card:hover {
+      border-color: var(--primary);
+      background: #fff;
+      box-shadow: var(--shadow);
+      transform: translateY(-2px);
+    }
+
+    .role-card.biz:hover { border-color: var(--accent); }
+
+    .role-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      background: var(--primary);
+      color: #fff;
+      margin-bottom: 12px;
+    }
+
+    .role-card.biz .role-icon { background: var(--accent); }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .stat strong { display: block; font-size: 1.35rem; color: var(--primary); }
+    .stat span { font-size: 0.84rem; color: var(--muted); }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      margin: 14px 0 18px;
+    }
+
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .search-input {
+      min-width: 230px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--primary);
+    }
+
+    .cond { font-size: 0.76rem; color: var(--muted); font-weight: 600; }
+    .price-row { display: flex; align-items: baseline; gap: 8px; margin-top: 6px; }
+    .price { font-size: 1.15rem; font-weight: 800; color: var(--primary-dark); }
+    .old-price { font-size: 0.85rem; color: #94a3b8; text-decoration: line-through; }
+
+    .biz-layout {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 18px;
+      align-items: start;
+    }
+
+    .form-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+    }
+
+    label { display: block; font-size: 0.88rem; font-weight: 700; margin-bottom: 4px; }
     input, select, textarea {
-      font-size: 16px !important;
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-family: inherit;
     }
 
-    /* Smooth transitions & custom scrollbars */
-    .fade-in {
-      animation: fadeIn 0.28s ease-out forwards;
+    textarea { min-height: 86px; resize: vertical; }
+
+    .preset-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 14px;
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
+    .preset-btn {
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      padding: 7px 11px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
     }
 
-    /* Hide scrollbar for horizontal category pills on mobile */
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
+    .preset-btn.selected {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
     }
 
-    /* Glass header with iOS backdrop support */
-    .glass-nav {
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      padding-top: var(--safe-top);
+    .my-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      background: var(--surface-soft);
     }
 
-    /* Mobile bottom navigation safe area */
-    .mobile-bottom-bar {
-      padding-bottom: calc(8px + var(--safe-bottom));
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      z-index: 50;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .drawer {
+      width: min(410px, 100%);
+      height: 100%;
+      background: var(--surface);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      overflow-y: auto;
+    }
+
+    .cart-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--primary-dark);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      z-index: 70;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
     }
   </style>
 </head>
-<body class="antialiased selection:bg-emerald-100 selection:text-emerald-900">
-
-  <!-- ==================== TOP NAVIGATION BAR ==================== -->
-  <header class="glass-nav sticky top-0 z-40 border-b border-slate-100 shadow-xs">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2">
-      
-      <!-- Brand Logo (Custom SVG matching uploaded FAID identity) -->
-      <button onclick="navigateTo('home')" class="flex items-center gap-2.5 focus:outline-none group text-start" aria-label="FAID Home">
-        <svg class="w-10 h-10 sm:w-12 sm:h-12 shrink-0 transition-transform duration-200 group-hover:scale-105" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="greenGrad1" x1="15" y1="15" x2="105" y2="105" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#4ADE80"/>
-              <stop offset="100%" stop-color="#146326"/>
-            </linearGradient>
-            <linearGradient id="boxTop" x1="40" y1="35" x2="80" y2="55" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#FBBF24"/>
-              <stop offset="100%" stop-color="#F59E0B"/>
-            </linearGradient>
-            <linearGradient id="boxLeft" x1="38" y1="48" x2="60" y2="80" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#F59E0B"/>
-              <stop offset="100%" stop-color="#D97706"/>
-            </linearGradient>
-            <linearGradient id="boxRight" x1="60" y1="48" x2="82" y2="80" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#EA580C"/>
-              <stop offset="100%" stop-color="#C2410C"/>
-            </linearGradient>
-          </defs>
-          <!-- Top Recycling Arrow -->
-          <path d="M24 52C26 31 44 16 65 18C74 19 82 23 88 29L95 21L97 42L76 39L82 33C77 29 71 26 64 25C48 24 34 36 32 52H24Z" fill="url(#greenGrad1)"/>
-          <!-- Right-Bottom Recycling Arrow -->
-          <path d="M98 54C100 75 86 95 65 99C58 100 51 100 45 98L48 91C53 92 58 92 64 91C80 88 91 72 90 55L98 54Z" fill="url(#greenGrad1)"/>
-          <!-- Left Recycling Arrow -->
-          <path d="M36 93C23 84 17 68 20 53L12 51L26 36L38 55L29 54C27 66 32 78 41 85L36 93Z" fill="url(#greenGrad1)"/>
-          <!-- Isometric Surplus Package Box -->
-          <polygon points="60,34 83,46 60,58 37,46" fill="url(#boxTop)"/>
-          <polygon points="37,46 60,58 60,82 37,70" fill="url(#boxLeft)"/>
-          <polygon points="83,46 60,58 60,82 83,70" fill="url(#boxRight)"/>
-          <!-- Tape lines on box -->
-          <polygon points="48,40 71,52 67,54 44,42" fill="#FEF3C7" opacity="0.85"/>
-          <polygon points="44,49 48,51 48,60 44,58" fill="#FEF3C7" opacity="0.85"/>
-          <!-- Green Eco Leaves at Bottom of Box -->
-          <path d="M58 84C58 72 48 65 36 66C38 77 47 84 58 84Z" fill="#166534"/>
-          <path d="M60 85C61 70 74 61 88 63C85 76 73 85 60 85Z" fill="#22C55E"/>
-        </svg>
-
-        <div class="flex flex-col leading-none">
-          <div class="flex items-center">
-            <span class="text-2xl sm:text-3xl font-extrabold tracking-tight text-faid-dark font-en">FA</span>
-            <!-- Custom 'I' with green leaf dot -->
-            <span class="relative inline-flex flex-col items-center mx-[1px]">
-              <svg class="w-3.5 h-3.5 -mb-1 text-faid-leaf" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M17 3C11 3 6 8 6 14C6 15.5 6.3 16.9 6.9 18.1C8.1 14.5 11.2 11.5 15 10.5C12.2 12.2 10.1 15 9.3 18.4C10.5 18.8 11.7 19 13 19C19 19 22 14 22 8C22 5.5 20.5 3 17 3Z"/>
-              </svg>
-              <span class="text-2xl sm:text-3xl font-extrabold tracking-tight text-faid-dark font-en leading-none">I</span>
-            </span>
-            <span class="text-2xl sm:text-3xl font-extrabold tracking-tight text-faid-dark font-en">D</span>
-          </div>
-          <span class="text-xs font-bold text-faid-primary tracking-wide mt-0.5 font-ar" data-i18n="brandSub">فايض • عُمان</span>
-        </div>
-      </button>
-
-      <!-- Desktop Navigation Links -->
-      <nav class="hidden md:flex items-center gap-1 lg:gap-2">
-        <button onclick="navigateTo('home')" id="nav-home" class="nav-pill px-4 py-2 rounded-xl text-sm font-semibold transition-all text-faid-dark bg-emerald-50" data-i18n="navHome">Home</button>
-        <button onclick="navigateTo('customer')" id="nav-customer" class="nav-pill px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:text-faid-dark hover:bg-slate-50 transition-all" data-i18n="navCustomer">Customer</button>
-        <button onclick="navigateTo('business')" id="nav-business" class="nav-pill px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:text-faid-dark hover:bg-slate-50 transition-all" data-i18n="navBusiness">Business</button>
-        <button onclick="navigateTo('about')" id="nav-about" class="nav-pill px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:text-faid-dark hover:bg-slate-50 transition-all" data-i18n="navAbout">How It Works & About</button>
-      </nav>
-
-      <!-- Right Action Controls: QR Code, Language Toggle, Cart -->
-      <div class="flex items-center gap-1.5 sm:gap-2.5">
-        <!-- QR Code Presentation Button -->
-        <button onclick="openQRModal()" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-emerald-50 hover:border-emerald-200 text-slate-700 text-xs sm:text-sm font-semibold transition-all min-h-[42px]" title="Show QR Code">
-          <svg class="w-4 h-4 text-faid-dark shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h6v6H3V3zm12 0h6v6h-6V3zM3 15h6v6H3v-6zm12 0h3v3h-3v-3zm3 3h3v3h-3v-3zm-3 3h3v0h-3v0zm3-6h3v3h-3v-3z"/>
+<body>
+  <header>
+    <div class="nav-inner">
+      <div class="brand" onclick="openRoleGate()">
+        <span class="brand-badge" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/>
+            <path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>
           </svg>
-          <span class="hidden sm:inline">QR</span>
-        </button>
+        </span>
+        <span><bdi class="brand-ar">فايض</bdi> | FAID</span>
+      </div>
 
-        <!-- Bilingual Switcher (AR / EN) -->
-        <button onclick="toggleLanguage()" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-faid-dark border border-emerald-200 text-xs sm:text-sm font-bold transition-all min-h-[42px]">
-          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 010 18M12 3a14.5 14.5 0 000 18"/>
+      <div class="nav-actions">
+        <span id="roleBadge" class="role-pill" data-i18n="roleUnset">اختر دورك</span>
+        <button class="btn btn-ghost btn-sm" onclick="openRoleGate()" data-i18n="switchRole">تبديل الدور</button>
+        <button class="btn btn-ghost btn-sm" onclick="toggleLang()">EN / عربي</button>
+        <button class="btn btn-sm" onclick="toggleCart(true)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
           </svg>
-          <span id="lang-label">العربية</span>
-        </button>
-
-        <!-- Shopping Cart Drawer Button -->
-        <button onclick="openCartDrawer()" class="relative inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-faid-dark hover:bg-emerald-900 text-white text-xs sm:text-sm font-bold shadow-sm transition-all min-h-[42px]">
-          <svg class="w-4 h-4 sm:w-5 sm:h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
-          </svg>
-          <span class="hidden sm:inline" data-i18n="cartBtn">Cart</span>
-          <span id="cart-badge" class="inline-flex items-center justify-center px-1.5 py-0.5 text-xs font-extrabold rounded-full bg-faid-amber text-slate-950 min-w-[20px]">0</span>
+          <span data-i18n="cart">السلة</span> (<span id="cartCount">0</span>)
         </button>
       </div>
     </div>
   </header>
 
-  <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+  <main class="wrap">
+    <section id="roleGate" class="hero">
+      <span class="tag" data-i18n="badge">سوق الفائض التجاري في عُمان</span>
+      <h1 data-i18n="heroTitle">أعطِ المنتجات الفائضة فرصة ثانية</h1>
+      <p data-i18n="heroSub">
+        في كل مرة تفتح فيها المنصة أو تبدّل الدور، يمكنك اختيار الدخول كـ <strong>زبون</strong> لتصفح العروض أو كـ <strong>شركة</strong> لتحديد وإضافة السلع الموجودة عندك.
+      </p>
 
-    <!-- ==================== VIEW 1: HOME PAGE ==================== -->
-    <section id="view-home" class="fade-in space-y-10 sm:space-y-14">
-      
-      <!-- Hero Banner -->
-      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-50 via-white to-amber-50/50 border border-emerald-100 p-6 sm:p-10 lg:p-12 shadow-sm">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          
-          <!-- Left Text Column -->
-          <div class="lg:col-span-7 space-y-5">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-emerald-200 shadow-2xs">
-              <span class="w-2 h-2 rounded-full bg-faid-leaf animate-pulse"></span>
-              <span class="text-xs sm:text-sm font-bold text-faid-dark" data-i18n="heroBadge">Sustainable Surplus Marketplace • Oman</span>
-            </div>
-
-            <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
-              <span data-i18n="heroTitle">Welcome to FAID</span>
-              <span class="block text-faid-dark mt-1" data-i18n="heroSubtitle">Give Surplus Products a Second Chance.</span>
-            </h1>
-
-            <p class="text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed" data-i18n="heroDesc">
-              Buy More. Spend Less. Reduce Waste. FAID connects businesses with surplus inventory directly to smart shoppers and SMEs across Oman at unbeatable prices.
-            </p>
-
-            <!-- Quick Impact Metrics (Safe project targets without conflicting financial totals) -->
-            <div class="grid grid-cols-3 gap-3 pt-2 max-w-lg">
-              <div class="bg-white/90 rounded-2xl p-3 border border-emerald-100 text-center">
-                <div class="text-lg sm:text-2xl font-extrabold text-faid-dark">20+</div>
-                <div class="text-[11px] sm:text-xs font-semibold text-slate-500" data-i18n="statPartners">Partner Businesses</div>
-              </div>
-              <div class="bg-white/90 rounded-2xl p-3 border border-emerald-100 text-center">
-                <div class="text-lg sm:text-2xl font-extrabold text-faid-dark">300+</div>
-                <div class="text-[11px] sm:text-xs font-semibold text-slate-500" data-i18n="statUsers">Active Buyers</div>
-              </div>
-              <div class="bg-white/90 rounded-2xl p-3 border border-emerald-100 text-center">
-                <div class="text-lg sm:text-2xl font-extrabold text-faid-amberDark">60%</div>
-                <div class="text-[11px] sm:text-xs font-semibold text-slate-500" data-i18n="statSavings">Avg. Savings</div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Right Interactive Role Cards (Matching User Mockup Design) -->
-          <div class="lg:col-span-5 space-y-4">
-            <!-- Card 1: I'm a Customer -->
-            <div onclick="navigateTo('customer')" class="cursor-pointer group rounded-2xl bg-white p-6 border-2 border-emerald-100 hover:border-faid-dark shadow-sm hover:shadow-md transition-all text-center space-y-3">
-              <div class="w-12 h-12 mx-auto rounded-2xl bg-emerald-50 text-faid-dark flex items-center justify-center group-hover:scale-110 transition-transform">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
-                </svg>
-              </div>
-              <div>
-                <h2 class="text-xl font-extrabold text-slate-900" data-i18n="roleCustomerTitle">I'm a Customer</h2>
-                <p class="text-sm text-slate-500 mt-1" data-i18n="roleCustomerDesc">I want to buy surplus products at discounted prices.</p>
-              </div>
-              <button class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-emerald-100 group-hover:bg-faid-dark text-faid-dark group-hover:text-white font-bold text-sm transition-colors">
-                <span data-i18n="shopNowBtn">Shop Now</span>
-                <span class="rtl:rotate-180">→</span>
-              </button>
-            </div>
-
-            <!-- Card 2: I'm a Business -->
-            <div onclick="navigateTo('business')" class="cursor-pointer group rounded-2xl bg-white p-6 border-2 border-emerald-100 hover:border-faid-amber shadow-sm hover:shadow-md transition-all text-center space-y-3">
-              <div class="w-12 h-12 mx-auto rounded-2xl bg-amber-50 text-faid-amberDark flex items-center justify-center group-hover:scale-110 transition-transform">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
-                </svg>
-              </div>
-              <div>
-                <h2 class="text-xl font-extrabold text-slate-900" data-i18n="roleBusinessTitle">I'm a Business</h2>
-                <p class="text-sm text-slate-500 mt-1" data-i18n="roleBusinessDesc">I want to list and sell my surplus inventory.</p>
-              </div>
-              <button class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-emerald-100 group-hover:bg-faid-amber text-faid-dark group-hover:text-slate-950 font-bold text-sm transition-colors">
-                <span data-i18n="registerBizBtn">Register Your Business</span>
-                <span class="rtl:rotate-180">→</span>
-              </button>
-            </div>
-          </div>
-
-        </div>
-      </div>
-
-      <!-- Featured Surplus Products Preview -->
-      <div class="space-y-6">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-          <div>
-            <span class="text-xs font-extrabold uppercase tracking-wider text-faid-primary" data-i18n="featuredTag">Top Surplus Deals</span>
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1" data-i18n="featuredHeading">Featured Products</h2>
-          </div>
-          <button onclick="navigateTo('customer')" class="inline-flex items-center gap-1.5 text-sm font-bold text-faid-dark hover:underline">
-            <span data-i18n="viewAllProducts">View All Marketplace Products</span>
-            <span class="rtl:rotate-180">→</span>
-          </button>
-        </div>
-
-        <div id="home-featured-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          <!-- Populated dynamically by JS -->
-        </div>
-      </div>
-
-    </section>
-
-    <!-- ==================== VIEW 2: CUSTOMER MARKETPLACE ==================== -->
-    <section id="view-customer" class="hidden fade-in space-y-6">
-      
-      <!-- Header & Search Bar -->
-      <div class="rounded-3xl bg-faid-surface border border-slate-200/80 p-5 sm:p-8 space-y-5">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div>
-            <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900" data-i18n="marketTitle">Surplus Marketplace</h1>
-            <p class="text-sm text-slate-500 mt-1" data-i18n="marketSubtitle">Browse verified surplus items from local businesses in Oman.</p>
-          </div>
-          
-          <!-- Search Input -->
-          <div class="relative w-full md:w-80">
-            <input type="text" id="search-input" oninput="renderMarketplace()" placeholder="Search products..." class="w-full ps-10 pe-4 py-3 rounded-2xl bg-white border border-slate-200 focus:border-faid-dark focus:ring-2 focus:ring-emerald-100 outline-none text-slate-800 shadow-2xs" />
-            <svg class="w-5 h-5 text-slate-400 absolute start-3.5 top-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+      <div class="role-cards">
+        <div class="role-card" onclick="selectRole('customer')">
+          <div class="role-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <path d="M16 10a4 4 0 0 1-8 0"/>
             </svg>
           </div>
+          <h3 style="margin:0 0 6px" data-i18n="custCardTitle">أنا زبون (Customer)</h3>
+          <p style="margin:0;color:var(--muted);font-size:.92rem" data-i18n="custCardDesc">
+            تصفح المنتجات الفائضة بخصومات حقيقية، فلتر حسب الفئة، وأضف للسلة.
+          </p>
         </div>
 
-        <!-- Category Filter Pills -->
-        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="category-filters">
-          <!-- Populated dynamically -->
+        <div class="role-card biz" onclick="selectRole('business')">
+          <div class="role-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <rect x="2" y="7" width="20" height="14" rx="2"/>
+              <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+            </svg>
+          </div>
+          <h3 style="margin:0 0 6px" data-i18n="bizCardTitle">أنا شركة (Business)</h3>
+          <p style="margin:0;color:var(--muted);font-size:.92rem" data-i18n="bizCardDesc">
+            اختر السلع الجاهزة الموجودة عندك أو اكتب قائمتك يدوياً وانشرها في السوق.
+          </p>
         </div>
       </div>
 
-      <!-- Products Grid -->
-      <div id="marketplace-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- Populated dynamically -->
+      <div class="stats">
+        <div class="stat"><strong id="statItems">8</strong><span data-i18n="statItems">منتج فائض نشط</span></div>
+        <div class="stat"><strong>45%</strong><span data-i18n="statSave">متوسط التوفير</span></div>
+        <div class="stat"><strong>20%</strong><span data-i18n="statFee">عمولة المنصة</span></div>
+        <div class="stat"><strong>OMR</strong><span data-i18n="statCurr">العملة المعتمدة</span></div>
       </div>
-
-      <!-- Empty Search State -->
-      <div id="marketplace-empty" class="hidden text-center py-16 bg-slate-50 rounded-3xl border border-dashed border-slate-200">
-        <p class="text-lg font-bold text-slate-700" data-i18n="noProductsFound">No matching surplus products found.</p>
-        <button onclick="resetFilters()" class="mt-3 px-5 py-2.5 rounded-xl bg-faid-dark text-white text-sm font-bold" data-i18n="resetFiltersBtn">Show All Products</button>
-      </div>
-
     </section>
 
-    <!-- ==================== VIEW 3: BUSINESS PORTAL ==================== -->
-    <section id="view-business" class="hidden fade-in space-y-8">
-      
-      <!-- Step 1: Business Registration Card (Shown before registering) -->
-      <div id="biz-register-card" class="max-w-2xl mx-auto rounded-3xl bg-white border border-slate-200 shadow-sm p-6 sm:p-10 space-y-6">
-        <div class="text-center space-y-2">
-          <span class="inline-block px-3 py-1 rounded-full bg-amber-50 text-faid-amberDark text-xs font-extrabold" data-i18n="bizBadge">FAID Partner Portal</span>
-          <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900" data-i18n="bizRegTitle">Register Your Business</h1>
-          <p class="text-sm text-slate-500" data-i18n="bizRegDesc">Turn your slow-moving or surplus inventory into recovered revenue while reducing waste.</p>
+    <section id="customerView" class="hidden">
+      <div class="toolbar">
+        <div>
+          <h2 style="margin:0" data-i18n="custTitle">المنتجات الفائضة المتاحة</h2>
+          <small style="color:var(--muted)" data-i18n="custHint">اختر الفئة أو ابحث عن منتج محدد</small>
         </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <input id="searchInput" class="search-input" oninput="renderProducts()" placeholder="ابحث عن منتج..." />
+          <button class="btn btn-outline btn-sm" onclick="selectRole('business')" data-i18n="goBiz">واجهة الشركة</button>
+        </div>
+      </div>
 
-        <form onsubmit="handleBusinessRegister(event)" class="space-y-4">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1.5" data-i18n="companyNameLabel">Company Name *</label>
-              <input type="text" id="biz-name" required value="Al-Noor Packaging & Supplies LLC" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-faid-dark outline-none" />
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1.5" data-i18n="crNumberLabel">CR Number / Sector *</label>
-              <input type="text" id="biz-sector" required value="CR-1408922 • Retail & Packaging" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-faid-dark outline-none" />
-            </div>
-          </div>
+      <div class="filters" id="categoryFilters"></div>
+      <div class="grid" id="productsGrid"></div>
+    </section>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+    <section id="businessView" class="hidden">
+      <div class="toolbar">
+        <div>
+          <h2 style="margin:0" data-i18n="bizTitle">إدارة سلع الشركة الفائضة</h2>
+          <small style="color:var(--muted)" data-i18n="bizHint">اختر السلع الموجودة عندك أو اكتبها يدوياً — عمولة المنصة 20%</small>
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="selectRole('customer')" data-i18n="goCust">واجهة الزبون</button>
+      </div>
+
+      <div class="biz-layout">
+        <div class="form-card">
+          <h3 style="margin:0 0 6px" data-i18n="quickPickTitle">1. اختر السلع الموجودة عندك</h3>
+          <small style="color:var(--muted)" data-i18n="quickPickHint">اضغط على أي سلعة لتحديدها، ثم انشرها دفعة واحدة</small>
+          <div class="preset-grid" id="presetChips"></div>
+
+          <label data-i18n="customListLbl">2. أو اكتب السلع الموجودة عندك (كل سلعة في سطر أو بفاصلة)</label>
+          <textarea id="customItemsText" placeholder="مثال: كراتين شحن، طابعات حرارية&#10;مكاتب استقبال"></textarea>
+
+          <div class="form-grid" style="margin-top:12px">
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1.5" data-i18n="bizPhoneLabel">Business Phone (+968) *</label>
-              <input type="tel" id="biz-phone" required value="+968 9123 4567" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-faid-dark outline-none" dir="ltr" />
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1.5" data-i18n="bizCityLabel">Governorate / City *</label>
-              <select id="biz-city" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-faid-dark outline-none bg-white">
-                <option value="Muscat">Muscat / مسقط</option>
-                <option value="Ibri">Ibri / عبري</option>
-                <option value="Sohar">Sohar / صحار</option>
-                <option value="Nizwa">Nizwa / نزوى</option>
-                <option value="Salalah">Salalah / صلالة</option>
+              <label data-i18n="lblCat">الفئة</label>
+              <select id="pCat">
+                <option value="packaging">تغليف وتخزين</option>
+                <option value="office">أثاث ومكاتب</option>
+                <option value="tech">إلكترونيات</option>
+                <option value="lighting">إضاءة ومعدات</option>
               </select>
             </div>
-          </div>
-
-          <!-- Transparent Revenue Model Terms -->
-          <div class="rounded-2xl bg-emerald-50/80 border border-emerald-200 p-4 space-y-2">
-            <div class="text-xs font-extrabold text-faid-dark uppercase tracking-wide" data-i18n="termsHeader">FAID Seller Terms (Demo Overview)</div>
-            <ul class="text-xs sm:text-sm text-slate-700 space-y-1.5">
-              <li class="flex items-center gap-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-faid-dark"></span>
-                <span data-i18n="termComm"><strong>Platform Commission:</strong> 20% only upon successful sale.</span>
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-faid-dark"></span>
-                <span data-i18n="termDelivery"><strong>Delivery Options:</strong> Buyer pickup or FAID local delivery service.</span>
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-faid-amber"></span>
-                <span data-i18n="termFeatured"><strong>Featured Listing:</strong> Optional top-of-page highlight for faster clearance.</span>
-              </li>
-            </ul>
-          </div>
-
-          <button type="submit" class="w-full py-3.5 rounded-2xl bg-faid-dark hover:bg-emerald-900 text-white font-bold text-base shadow-sm transition-all" data-i18n="completeBizRegBtn">
-            Create Business Account & Add Products →
-          </button>
-        </form>
-      </div>
-
-      <!-- Step 2: Business Seller Dashboard (Add & Manage Surplus Products) -->
-      <div id="biz-dashboard" class="hidden space-y-8">
-        
-        <!-- Active Company Banner -->
-        <div class="rounded-3xl bg-gradient-to-r from-faid-dark to-emerald-800 text-white p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
-          <div>
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-bold mb-2">
-              <span>✓</span>
-              <span data-i18n="verifiedSellerBadge">Verified Surplus Seller</span>
+            <div>
+              <label data-i18n="lblCond">الحالة</label>
+              <select id="pCond">
+                <option value="newBox">جديد بكرتونه</option>
+                <option value="likeNew">شبه جديد</option>
+                <option value="surplus">فائض مخزون</option>
+              </select>
             </div>
-            <h1 id="active-biz-title" class="text-2xl sm:text-3xl font-extrabold">Al-Noor Packaging & Supplies LLC</h1>
-            <p id="active-biz-meta" class="text-emerald-100 text-sm mt-1">Muscat • Commission Rate: 20%</p>
+            <div>
+              <label data-i18n="lblPrice">السعر الحالي (OMR)</label>
+              <input id="pPrice" type="number" min="0.5" step="0.5" value="10" />
+            </div>
+            <div>
+              <label data-i18n="lblOldPrice">السعر الأصلي (OMR)</label>
+              <input id="pOldPrice" type="number" min="0.5" step="0.5" value="18" />
+            </div>
           </div>
-          <button onclick="switchToCustomerPreview()" class="px-5 py-3 rounded-2xl bg-faid-amber hover:bg-amber-400 text-slate-950 font-extrabold text-sm shadow-sm transition-all shrink-0" data-i18n="previewInStoreBtn">
-            View Live in Customer Store →
-          </button>
+
+          <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn" onclick="publishSelectedAndCustom()" data-i18n="btnPublishBatch">نشر السلع المختارة والمكتوبة</button>
+            <button class="btn btn-outline" onclick="resetDemoData()" data-i18n="btnReset">استعادة الافتراضي</button>
+          </div>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          
-          <!-- Left Column: Add Surplus Product Form -->
-          <div class="lg:col-span-5 rounded-3xl bg-white border border-slate-200 p-6 shadow-sm space-y-5">
-            <div class="border-b border-slate-100 pb-3">
-              <h2 class="text-xl font-extrabold text-slate-900" data-i18n="addProductHeading">Add Surplus Product</h2>
-              <p class="text-xs text-slate-500 mt-0.5" data-i18n="addProductSub">Published items immediately appear in the Customer Marketplace.</p>
-            </div>
-
-            <form onsubmit="handleAddProduct(event)" class="space-y-4">
-              <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="prodNameEnLabel">Product Name (English) *</label>
-                <input type="text" id="new-prod-en" required placeholder="e.g., Heavy Duty Carton Boxes (Pack of 25)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-faid-dark outline-none" />
-              </div>
-
-              <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="prodNameArLabel">Product Name (Arabic) *</label>
-                <input type="text" id="new-prod-ar" required placeholder="مثال: كراتين تغليف مقواة (25 حبة)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-faid-dark outline-none" dir="rtl" />
-              </div>
-
-              <div class="grid grid-cols-2 gap-3">
-                <div>
-                  <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="prodPriceLabel">Surplus Price (OMR) *</label>
-                  <input type="number" id="new-prod-price" step="0.5" min="0.5" required placeholder="4.500" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-faid-dark outline-none" dir="ltr" />
-                </div>
-                <div>
-                  <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="prodQtyLabel">Available Qty *</label>
-                  <input type="number" id="new-prod-qty" min="1" required value="15" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-faid-dark outline-none" dir="ltr" />
-                </div>
-              </div>
-
-              <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="prodCategoryLabel">Category *</label>
-                <select id="new-prod-cat" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-faid-dark outline-none bg-white">
-                  <option value="packaging">Packaging / التغليف والكراتين</option>
-                  <option value="office">Office Furniture / أثاث مكتبي</option>
-                  <option value="electronics">Electronics / إلكترونيات</option>
-                  <option value="supplies">Storage & Supplies / تخزين ومستلزمات</option>
-                </select>
-              </div>
-
-              <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="prodDescLabel">Description</label>
-                <textarea id="new-prod-desc" rows="2" placeholder="Unused excess warehouse stock in original packaging..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 focus:border-faid-dark outline-none"></textarea>
-              </div>
-
-              <!-- Optional Photo Upload or Default Icon -->
-              <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="prodImageLabel">Product Photo (Optional)</label>
-                <input type="file" id="new-prod-img" accept="image/*" class="w-full text-xs text-slate-500 file:me-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-emerald-50 file:text-faid-dark hover:file:bg-emerald-100" />
-              </div>
-
-              <!-- Featured Listing Option -->
-              <label class="flex items-center justify-between p-3 rounded-xl bg-amber-50/70 border border-amber-200 cursor-pointer">
-                <div class="text-xs">
-                  <span class="font-extrabold text-slate-800 block" data-i18n="featuredOptTitle">Featured Listing Boost</span>
-                  <span class="text-slate-500" data-i18n="featuredOptSub">Highlight at top of Home & Marketplace</span>
-                </div>
-                <input type="checkbox" id="new-prod-featured" checked class="w-5 h-5 accent-faid-dark rounded" />
-              </label>
-
-              <button type="submit" class="w-full py-3.5 rounded-2xl bg-faid-dark hover:bg-emerald-900 text-white font-bold text-sm shadow-sm transition-all" data-i18n="publishProdBtn">
-                + Publish Surplus Product
-              </button>
-            </form>
-          </div>
-
-          <!-- Right Column: Listed Products Inventory -->
-          <div class="lg:col-span-7 space-y-4">
-            <div class="flex items-center justify-between">
-              <h2 class="text-xl font-extrabold text-slate-900" data-i18n="myListingsHeading">Listed Surplus Inventory</h2>
-              <span id="biz-listing-count" class="px-3 py-1 rounded-full bg-emerald-50 text-faid-dark text-xs font-extrabold">6 Items</span>
-            </div>
-
-            <div id="biz-products-list" class="space-y-3">
-              <!-- Populated dynamically -->
-            </div>
-          </div>
-
+        <div class="form-card">
+          <h3 style="margin:0 0 10px" data-i18n="myStockTitle">السلع المعروضة حالياً في السوق</h3>
+          <div id="companyStockList"></div>
         </div>
       </div>
     </section>
-
-    <!-- ==================== VIEW 4: HOW IT WORKS & ABOUT FAID ==================== -->
-    <section id="view-about" class="hidden fade-in space-y-10">
-      
-      <!-- About Hero -->
-      <div class="rounded-3xl bg-gradient-to-br from-emerald-50 via-white to-emerald-50/40 border border-emerald-100 p-6 sm:p-10 text-center max-w-4xl mx-auto space-y-4">
-        <span class="inline-block px-3.5 py-1 rounded-full bg-white border border-emerald-200 text-xs font-extrabold text-faid-dark" data-i18n="aboutBadge">Circular Economy Initiative • Oman</span>
-        <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900" data-i18n="aboutTitle">About FAID (فايض)</h1>
-        <p class="text-base sm:text-lg text-slate-600 leading-relaxed" data-i18n="aboutMission">
-          Every year, businesses accumulate usable surplus stock, packaging, and equipment that sit idle in warehouses. FAID bridges the gap between businesses with surplus inventory and budget-conscious customers—turning potential waste into sustainable value aligned with Oman Vision 2040.
-        </p>
-      </div>
-
-      <!-- How It Works 3-Step Process -->
-      <div class="space-y-6">
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-center text-slate-900" data-i18n="howItWorksTitle">How FAID Works</h2>
-        
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div class="rounded-3xl bg-white border border-slate-200 p-6 space-y-3 shadow-2xs">
-            <div class="w-11 h-11 rounded-2xl bg-amber-100 text-faid-amberDark font-extrabold text-lg flex items-center justify-center">1</div>
-            <h3 class="text-lg font-extrabold text-slate-900" data-i18n="step1Title">Businesses List Surplus</h3>
-            <p class="text-sm text-slate-600 leading-relaxed" data-i18n="step1Desc">Companies register on FAID and upload excess stock, over-ordered packaging, or refurbished equipment at discounted prices.</p>
-          </div>
-
-          <div class="rounded-3xl bg-white border border-slate-200 p-6 space-y-3 shadow-2xs">
-            <div class="w-11 h-11 rounded-2xl bg-emerald-100 text-faid-dark font-extrabold text-lg flex items-center justify-center">2</div>
-            <h3 class="text-lg font-extrabold text-slate-900" data-i18n="step2Title">Smart Matching & Verification</h3>
-            <p class="text-sm text-slate-600 leading-relaxed" data-i18n="step2Desc">FAID organizes items by category and highlights top deals with transparent pricing (20% seller commission, zero hidden fees for buyers).</p>
-          </div>
-
-          <div class="rounded-3xl bg-white border border-slate-200 p-6 space-y-3 shadow-2xs">
-            <div class="w-11 h-11 rounded-2xl bg-emerald-600 text-white font-extrabold text-lg flex items-center justify-center">3</div>
-            <h3 class="text-lg font-extrabold text-slate-900" data-i18n="step3Title">Buy, Pick Up, or Deliver</h3>
-            <p class="text-sm text-slate-600 leading-relaxed" data-i18n="step3Desc">Customers order online and choose free direct pickup or convenient local delivery across Oman—saving money and protecting the environment.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Contact Card -->
-      <div class="max-w-3xl mx-auto rounded-3xl bg-faid-dark text-white p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
-        <div class="space-y-1.5 text-center sm:text-start">
-          <h3 class="text-xl font-extrabold" data-i18n="contactTitle">Have Questions About FAID?</h3>
-          <p class="text-sm text-emerald-100" data-i18n="contactSub">University Entrepreneurship Project Demo • Sultanate of Oman</p>
-          <p class="text-xs text-emerald-200 pt-1" dir="ltr">hello@faid-oman.demo • +968 2400 0000</p>
-        </div>
-        <button onclick="navigateTo('customer')" class="px-6 py-3 rounded-2xl bg-white text-faid-dark hover:bg-emerald-50 font-extrabold text-sm shrink-0 transition-all" data-i18n="exploreDemoBtn">
-          Explore Marketplace
-        </button>
-      </div>
-
-    </section>
-
   </main>
 
-  <!-- ==================== MOBILE BOTTOM NAVIGATION BAR (iOS & Android) ==================== -->
-  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 mobile-bottom-bar">
-    <div class="grid grid-cols-4 gap-1 px-2 pt-1.5">
-      <button onclick="navigateTo('home')" id="mob-home" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-faid-dark font-bold">
-        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
-        </svg>
-        <span class="text-[11px]" data-i18n="navHome">Home</span>
-      </button>
-
-      <button onclick="navigateTo('customer')" id="mob-customer" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 font-semibold">
-        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
-        </svg>
-        <span class="text-[11px]" data-i18n="navCustomer">Customer</span>
-      </button>
-
-      <button onclick="navigateTo('business')" id="mob-business" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 font-semibold">
-        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5"/>
-        </svg>
-        <span class="text-[11px]" data-i18n="navBusiness">Business</span>
-      </button>
-
-      <button onclick="navigateTo('about')" id="mob-about" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 font-semibold">
-        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-        </svg>
-        <span class="text-[11px]" data-i18n="navAboutShort">About</span>
-      </button>
-    </div>
-  </nav>
-
-  <!-- ==================== PRODUCT DETAILS MODAL ==================== -->
-  <div id="product-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="bg-white w-full sm:max-w-xl rounded-t-3xl sm:rounded-3xl overflow-hidden shadow-2xl max-h-[90dvh] flex flex-col fade-in">
-      <div class="flex items-center justify-between px-6 py-4 border-b border-slate-100">
-        <span class="text-xs font-extrabold uppercase tracking-wider text-faid-primary" data-i18n="prodDetailsHeader">Surplus Item Details</span>
-        <button onclick="closeProductModal()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold">✕</button>
+  <div id="cartBackdrop" class="drawer-backdrop hidden" onclick="if(event.target===this)toggleCart(false)">
+    <aside class="drawer">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h3 style="margin:0" data-i18n="cartTitle">سلة المشتريات</h3>
+        <button class="btn btn-outline btn-sm" onclick="toggleCart(false)">✕</button>
       </div>
-      
-      <div id="product-modal-body" class="p-6 overflow-y-auto space-y-5">
-        <!-- Populated dynamically -->
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== CART & CHECKOUT DRAWER ==================== -->
-  <div id="cart-drawer" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex justify-end">
-    <div class="bg-white w-full max-w-md h-full flex flex-col shadow-2xl fade-in">
-      
-      <!-- Drawer Header -->
-      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
-        <h2 class="text-lg font-extrabold text-slate-900" data-i18n="cartDrawerTitle">Your Surplus Cart</h2>
-        <button onclick="closeCartDrawer()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold">✕</button>
-      </div>
-
-      <!-- Cart Items & Checkout Form -->
-      <div id="cart-body" class="flex-1 overflow-y-auto p-6 space-y-6">
-        <!-- Populated dynamically -->
-      </div>
-
-    </div>
-  </div>
-
-  <!-- ==================== PRESENTATION QR CODE MODAL ==================== -->
-  <div id="qr-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white w-full max-w-sm rounded-3xl p-6 text-center space-y-5 shadow-2xl fade-in">
-      <div class="flex items-center justify-between">
-        <span class="text-xs font-extrabold uppercase tracking-wider text-faid-primary" data-i18n="qrBadge">Scan on iOS & Android</span>
-        <button onclick="closeQRModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold">✕</button>
-      </div>
-
-      <div>
-        <h3 class="text-xl font-extrabold text-slate-900" data-i18n="qrTitle">Try FAID Live Demo</h3>
-        <p class="text-xs text-slate-500 mt-1" data-i18n="qrSubtitle">Scan with your phone camera to explore Customer & Business modes.</p>
-      </div>
-
-      <div class="p-4 bg-emerald-50/60 border border-emerald-100 rounded-2xl flex items-center justify-center">
-        <div id="qrcode-container" class="bg-white p-3 rounded-xl shadow-2xs"></div>
-      </div>
-
-      <div class="space-y-2">
-        <label class="block text-[11px] font-bold text-slate-500 text-start" data-i18n="qrUrlLabel">Demo Link (Editable if hosting online):</label>
-        <div class="flex gap-2">
-          <input type="text" id="qr-url-input" oninput="regenerateQR()" class="flex-1 px-3 py-2 rounded-xl border border-slate-200 text-xs text-slate-700" dir="ltr" />
-          <button onclick="copyDemoLink()" class="px-3 py-2 rounded-xl bg-emerald-50 text-faid-dark font-bold text-xs hover:bg-emerald-100" data-i18n="copyBtn">Copy</button>
+      <div id="cartItems" style="display:flex;flex-direction:column;gap:10px;flex:1"></div>
+      <div style="border-top:1px solid var(--border);padding-top:12px">
+        <div style="display:flex;justify-content:space-between;font-weight:800;margin-bottom:10px">
+          <span data-i18n="total">الإجمالي</span>
+          <span id="cartTotal">0.00 OMR</span>
         </div>
+        <button class="btn" style="width:100%;justify-content:center" onclick="checkoutDemo()" data-i18n="checkout">
+          إتمام الطلب (تجريبي)
+        </button>
       </div>
-
-      <button onclick="downloadQRImage()" class="w-full py-3 rounded-2xl bg-faid-dark hover:bg-emerald-900 text-white font-bold text-sm transition-all" data-i18n="downloadQrBtn">
-        Download QR Image for Slides
-      </button>
-    </div>
+    </aside>
   </div>
 
-  <!-- ==================== TOAST NOTIFICATION ==================== -->
-  <div id="toast" class="fixed top-20 inset-x-4 sm:inset-x-auto sm:end-6 z-50 pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-2">
-    <div class="bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-lg flex items-center gap-2.5 text-sm font-semibold max-w-sm mx-auto">
-      <span class="w-2.5 h-2.5 rounded-full bg-faid-leaf shrink-0"></span>
-      <span id="toast-msg">Added to cart</span>
-    </div>
-  </div>
+  <div id="toast" class="toast hidden"></div>
 
-  <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
   <script>
-    // -------------------- 1. BILINGUAL DICTIONARY (EN / AR) --------------------
-    const i18n = {
-      en: {
-        brandSub: "FAID • Oman",
-        navHome: "Home",
-        navCustomer: "Customer",
-        navBusiness: "Business",
-        navAbout: "How It Works & About",
-        navAboutShort: "About",
-        cartBtn: "Cart",
-        heroBadge: "Sustainable Surplus Marketplace • Oman",
-        heroTitle: "Welcome to FAID",
-        heroSubtitle: "Give Surplus Products a Second Chance.",
-        heroDesc: "Buy More. Spend Less. Reduce Waste. FAID connects businesses with surplus inventory directly to smart shoppers and SMEs across Oman at unbeatable prices.",
-        statPartners: "Partner Businesses",
-        statUsers: "Active Buyers",
-        statSavings: "Avg. Savings",
-        roleCustomerTitle: "I'm a Customer",
-        roleCustomerDesc: "I want to buy surplus products at discounted prices.",
-        shopNowBtn: "Shop Now",
-        roleBusinessTitle: "I'm a Business",
-        roleBusinessDesc: "I want to list and sell my surplus inventory.",
-        registerBizBtn: "Register Your Business",
-        featuredTag: "Top Surplus Deals",
-        featuredHeading: "Featured Products",
-        viewAllProducts: "View All Marketplace Products",
-        marketTitle: "Surplus Marketplace",
-        marketSubtitle: "Browse verified surplus items from local businesses in Oman.",
-        searchPlaceholder: "Search surplus products...",
-        noProductsFound: "No matching surplus products found.",
-        resetFiltersBtn: "Show All Products",
-        catAll: "All Items",
-        catPackaging: "Packaging",
-        catOffice: "Office Furniture",
-        catElectronics: "Electronics",
-        catSupplies: "Storage & Supplies",
-        addToCart: "+ Add to Cart",
-        viewDetails: "Details",
-        featuredPill: "Featured",
-        leftInStock: "in stock",
-        sellerLabel: "Seller",
-        conditionLabel: "Condition",
-        prodDetailsHeader: "Surplus Item Details",
-        bizBadge: "FAID Partner Portal",
-        bizRegTitle: "Register Your Business",
-        bizRegDesc: "Turn your slow-moving or surplus inventory into recovered revenue while reducing waste.",
-        companyNameLabel: "Company Name *",
-        crNumberLabel: "CR Number / Sector *",
-        bizPhoneLabel: "Business Phone (+968) *",
-        bizCityLabel: "Governorate / City *",
-        termsHeader: "FAID Seller Terms (Demo Overview)",
-        termComm: "Platform Commission: 20% only upon successful sale.",
-        termDelivery: "Delivery Options: Buyer pickup or FAID local delivery service.",
-        termFeatured: "Featured Listing: Optional top-of-page highlight for faster clearance.",
-        completeBizRegBtn: "Create Business Account & Add Products →",
-        verifiedSellerBadge: "Verified Surplus Seller",
-        previewInStoreBtn: "View Live in Customer Store →",
-        addProductHeading: "Add Surplus Product",
-        addProductSub: "Published items immediately appear in the Customer Marketplace.",
-        prodNameEnLabel: "Product Name (English) *",
-        prodNameArLabel: "Product Name (Arabic) *",
-        prodPriceLabel: "Surplus Price (OMR) *",
-        prodQtyLabel: "Available Qty *",
-        prodCategoryLabel: "Category *",
-        prodDescLabel: "Description",
-        prodImageLabel: "Product Photo (Optional)",
-        featuredOptTitle: "Featured Listing Boost",
-        featuredOptSub: "Highlight at top of Home & Marketplace",
-        publishProdBtn: "+ Publish Surplus Product",
-        myListingsHeading: "Listed Surplus Inventory",
-        deleteBtn: "Remove",
-        aboutBadge: "Circular Economy Initiative • Oman",
-        aboutTitle: "About FAID (فايض)",
-        aboutMission: "Every year, businesses accumulate usable surplus stock, packaging, and equipment that sit idle in warehouses. FAID bridges the gap between businesses with surplus inventory and budget-conscious customers—turning potential waste into sustainable value aligned with Oman Vision 2040.",
-        howItWorksTitle: "How FAID Works",
-        step1Title: "Businesses List Surplus",
-        step1Desc: "Companies register on FAID and upload excess stock, over-ordered packaging, or refurbished equipment at discounted prices.",
-        step2Title: "Smart Matching & Verification",
-        step2Desc: "FAID organizes items by category and highlights top deals with transparent pricing (20% seller commission, zero hidden fees for buyers).",
-        step3Title: "Buy, Pick Up, or Deliver",
-        step3Desc: "Customers order online and choose free direct pickup or convenient local delivery across Oman—saving money and protecting the environment.",
-        contactTitle: "Have Questions About FAID?",
-        contactSub: "University Entrepreneurship Project Demo • Sultanate of Oman",
-        exploreDemoBtn: "Explore Marketplace",
-        cartDrawerTitle: "Your Surplus Cart",
-        emptyCartTitle: "Your cart is empty",
-        emptyCartSub: "Explore discounted surplus items from local businesses.",
-        browseBtn: "Browse Products",
-        deliveryMethodLabel: "Delivery / Pickup Option",
-        pickupOpt: "Self Pickup (Free)",
-        deliveryOpt: "Local Delivery (+1.500 OMR)",
-        buyerNameLabel: "Full Name *",
-        buyerPhoneLabel: "Phone Number (+968) *",
-        buyerCityLabel: "City / Governorate",
-        subtotalLabel: "Subtotal",
-        deliveryFeeLabel: "Delivery Fee",
-        totalLabel: "Total (OMR)",
-        checkoutBtn: "Complete Demo Order",
-        orderSuccessTitle: "Demo Order Confirmed!",
-        orderSuccessDesc: "Thank you for helping reduce waste with FAID. Your surplus items are reserved.",
-        continueShoppingBtn: "Continue Browsing",
-        qrBadge: "Scan on iOS & Android",
-        qrTitle: "Try FAID Live Demo",
-        qrSubtitle: "Scan with your phone camera to explore Customer & Business modes.",
-        qrUrlLabel: "Demo Link (Editable if hosting online):",
-        copyBtn: "Copy",
-        downloadQrBtn: "Download QR Image for Slides",
-        toastAdded: "Added to your cart!",
-        toastPublished: "Product published live to Marketplace!",
-        toastBizRegistered: "Business registered! You can now add products.",
-        toastCopied: "Demo link copied!"
-      },
-      ar: {
-        brandSub: "فايض • عُمان",
-        navHome: "الرئيسية",
-        navCustomer: "المتسوق (Customer)",
-        navBusiness: "الشركات (Business)",
-        navAbout: "كيف نعمل وعن فايض",
-        navAboutShort: "عن فايض",
-        cartBtn: "السلة",
-        heroBadge: "سوق المنتجات الفائضة المستدام • عُمان",
-        heroTitle: "مرحباً بك في فايض (FAID)",
-        heroSubtitle: "امنح المنتجات الفائضة فرصة ثانية.",
-        heroDesc: "اشترِ أكثر، أنفق أقل، وقلّل الهدر. تربط منصة فايض الشركات التي لديها مخزون فائض بالمتسوقين وأصحاب المشاريع في سلطنة عُمان بأسعار مخفضة.",
-        statPartners: "شركة شريكة",
-        statUsers: "مستخدم نشط",
-        statSavings: "متوسط التوفير",
-        roleCustomerTitle: "أنا متسوق (Customer)",
-        roleCustomerDesc: "أرغب في تصفح وشراء المنتجات الفائضة بأسعار مخفضة.",
-        shopNowBtn: "تسوق الآن",
-        roleBusinessTitle: "أنا صاحب شركة (Business)",
-        roleBusinessDesc: "أرغب في تسجيل شركتي وبيع المنتجات الفائضة لدينا.",
-        registerBizBtn: "سجّل شركتك",
-        featuredTag: "أفضل عروض الفائض",
-        featuredHeading: "منتجات مختارة",
-        viewAllProducts: "عرض جميع منتجات السوق",
-        marketTitle: "سوق المنتجات الفائضة",
-        marketSubtitle: "تصفح منتجات فائضة موثوقة من شركات محلية في سلطنة عُمان.",
-        searchPlaceholder: "ابحث عن منتج فائض...",
-        noProductsFound: "لم يتم العثور على منتجات مطابقة.",
-        resetFiltersBtn: "عرض جميع المنتجات",
-        catAll: "الكل",
-        catPackaging: "التغليف والكراتين",
-        catOffice: "أثاث مكتبي",
-        catElectronics: "إلكترونيات",
-        catSupplies: "تخزين ومستلزمات",
-        addToCart: "+ أضف للسلة",
-        viewDetails: "التفاصيل",
-        featuredPill: "مميز",
-        leftInStock: "متوفر",
-        sellerLabel: "البائع",
-        conditionLabel: "الحالة",
-        prodDetailsHeader: "تفاصيل المنتج الفائض",
-        bizBadge: "بوابة الشركات والشركاء",
-        bizRegTitle: "تسجيل حساب شركة",
-        bizRegDesc: "حوّل المخزون الفائض أو بطيء الحركة إلى عوائد مالية مع تقليل الهدر البيئي.",
-        companyNameLabel: "اسم الشركة *",
-        crNumberLabel: "السجل التجاري / القطاع *",
-        bizPhoneLabel: "هاتف الشركة (+968) *",
-        bizCityLabel: "المحافظة / المدينة *",
-        termsHeader: "شروط البيع في منصة فايض (عرض تجريبي)",
-        termComm: "عمولة المنصة: 20% فقط عند إتمام عملية البيع بنجاح.",
-        termDelivery: "خيارات الاستلام: استلام مباشر من المشتري أو توصيل محلي عبر فايض.",
-        termFeatured: "الإعلان المميز (Featured): إبراز المنتج في أعلى الصفحة لسرعة البيع.",
-        completeBizRegBtn: "إنشاء حساب الشركة وإضافة منتجات ←",
-        verifiedSellerBadge: "بائع فائض معتمد",
-        previewInStoreBtn: "معاينة المنتجات في واجهة المتسوق ←",
-        addProductHeading: "إضافة منتج فائض",
-        addProductSub: "تظهر المنتجات المنشورة فوراً في صفحة المتسوقين.",
-        prodNameEnLabel: "اسم المنتج (بالإنجليزية) *",
-        prodNameArLabel: "اسم المنتج (بالعربية) *",
-        prodPriceLabel: "سعر الفائض (ر.ع) *",
-        prodQtyLabel: "الكمية المتوفرة *",
-        prodCategoryLabel: "التصنيف *",
-        prodDescLabel: "وصف المنتج",
-        prodImageLabel: "صورة المنتج (اختياري)",
-        featuredOptTitle: "تمييز المنتج (Featured Listing)",
-        featuredOptSub: "إظهار المنتج في مقدمة الصفحة الرئيسية والسوق",
-        publishProdBtn: "+ نشر المنتج في السوق",
-        myListingsHeading: "قائمة المنتجات الفائضة المعروضة",
-        deleteBtn: "حذف",
-        aboutBadge: "مبادرة الاقتصاد الدائري • عُمان",
-        aboutTitle: "عن مشروع فايض (FAID)",
-        aboutMission: "تتراكم لدى الشركات سنوياً كميات كبيرة من المنتجات ومواد التغليف والأجهزة الفائضة الصالحة للاستخدام. تعمل منصة فايض كحلقة وصل ذكية تربط الشركات بالمستهلكين بأسعار مخفضة، مما يقلل الهدر ويدعم الاستدامة ورؤية عُمان 2040.",
-        howItWorksTitle: "كيف تعمل منصة فايض؟",
-        step1Title: "1. الشركات تعرض الفائض",
-        step1Desc: "تقوم الشركات بالتسجيل وإضافة المنتجات الزائدة عن حاجتها أو مخزون التغليف والمعدات بأسعار مخفضة.",
-        step2Title: "2. الربط والتوثيق الذكي",
-        step2Desc: "تنظم المنصة المنتجات حسب الفئة وتعرضها بشفافية تامة (عمولة 20% على البائع وبدون رسوم خفية على المشتري).",
-        step3Title: "3. الشراء والاستلام أو التوصيل",
-        step3Desc: "يختار المشتري المنتجات ويحدد الاستلام المباشر المجاني أو التوصيل المحلي داخل عُمان.",
-        contactTitle: "هل لديك استفسار حول فايض؟",
-        contactSub: "عرض تجريبي لمشروع ريادة الأعمال الجامعي • سلطنة عُمان",
-        exploreDemoBtn: "استكشف السوق الآن",
-        cartDrawerTitle: "سلة المشتريات",
-        emptyCartTitle: "سلة المشتريات فارغة",
-        emptyCartSub: "تصفح المنتجات الفائضة بأسعار مخفضة من الشركات المحلية.",
-        browseBtn: "تصفح المنتجات",
-        deliveryMethodLabel: "طريقة الاستلام أو التوصيل",
-        pickupOpt: "استلام مباشر (مجاني)",
-        deliveryOpt: "توصيل محلي (+1.500 ر.ع)",
-        buyerNameLabel: "الاسم الكامل *",
-        buyerPhoneLabel: "رقم الهاتف (+968) *",
-        buyerCityLabel: "المدينة / المحافظة",
-        subtotalLabel: "المجموع الفرعي",
-        deliveryFeeLabel: "رسوم التوصيل",
-        totalLabel: "الإجمالي (ر.ع)",
-        checkoutBtn: "إتمام الطلب التجريبي",
-        orderSuccessTitle: "تم تأكيد طلبك التجريبي!",
-        orderSuccessDesc: "شكراً لمساهمتك في تقليل الهدر مع فايض. تم حجز منتجاتك بنجاح.",
-        continueShoppingBtn: "متابعة التصفح",
-        qrBadge: "امسح الرمز عبر iOS أو Android",
-        qrTitle: "جرّب موقع فايض مباشرة",
-        qrSubtitle: "امسح الرمز بكاميرا الجوال لتجربة واجهة المتسوق وواجهة الشركات.",
-        qrUrlLabel: "رابط الموقع التجريبي:",
-        copyBtn: "نسخ",
-        downloadQrBtn: "تحميل صورة QR للعرض التقديمي",
-        toastAdded: "تمت الإضافة إلى السلة!",
-        toastPublished: "تم نشر المنتج بنجاح في السوق!",
-        toastBizRegistered: "تم تسجيل الشركة! يمكنك الآن إضافة المنتجات.",
-        toastCopied: "تم نسخ الرابط!"
-      }
-    };
-
-    // -------------------- 2. CRISP SVG ILLUSTRATIONS FOR PRODUCTS --------------------
-    const svgIllustrations = {
-      packaging: `<svg viewBox="0 0 200 140" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect width="200" height="140" fill="#ECFDF5"/>
-        <polygon points="100,28 152,52 100,76 48,52" fill="#FBBF24"/>
-        <polygon points="48,52 100,76 100,118 48,94" fill="#F59E0B"/>
-        <polygon points="152,52 100,76 100,118 152,94" fill="#D97706"/>
-        <polygon points="74,40 126,64 118,68 66,44" fill="#FEF3C7"/>
-        <circle cx="155" cy="32" r="14" fill="#22C55E" opacity="0.2"/>
-      </svg>`,
-      office: `<svg viewBox="0 0 200 140" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect width="200" height="140" fill="#F0FDF4"/>
-        <rect x="74" y="24" width="52" height="44" rx="12" fill="#146326"/>
-        <rect x="66" y="72" width="68" height="14" rx="7" fill="#166534"/>
-        <rect x="96" y="86" width="8" height="24" fill="#475569"/>
-        <path d="M74 112H126" stroke="#334155" stroke-width="6" stroke-linecap="round"/>
-        <circle cx="74" cy="116" r="4" fill="#0F172A"/>
-        <circle cx="126" cy="116" r="4" fill="#0F172A"/>
-      </svg>`,
-      electronics: `<svg viewBox="0 0 200 140" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect width="200" height="140" fill="#F8FAFC"/>
-        <rect x="54" y="28" width="92" height="58" rx="8" fill="#1E293B"/>
-        <rect x="60" y="34" width="80" height="46" rx="4" fill="#38BDF8" opacity="0.25"/>
-        <path d="M78 58L94 46L108 60L122 48" stroke="#4ADE80" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M40 88H160L152 102H48L40 88Z" fill="#94A3B8"/>
-      </svg>`,
-      supplies: `<svg viewBox="0 0 200 140" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect width="200" height="140" fill="#FFFBEB"/>
-        <rect x="58" y="42" width="84" height="30" rx="6" fill="#22C55E"/>
-        <rect x="54" y="36" width="92" height="8" rx="4" fill="#146326"/>
-        <rect x="58" y="80" width="84" height="30" rx="6" fill="#F59E0B"/>
-        <rect x="54" y="74" width="92" height="8" rx="4" fill="#B45309"/>
-      </svg>`
-    };
-
-    // -------------------- 3. INITIAL MOCK SURPLUS PRODUCTS --------------------
-    let products = [
-      {
-        id: 1,
-        nameEn: "Corrugated Packaging Boxes (Bundle of 50)",
-        nameAr: "صناديق تغليف كرتونية (ربطة 50 صندوق)",
-        category: "packaging",
-        price: 5.000,
-        originalPrice: 12.000,
-        qty: 40,
-        featured: true,
-        seller: "Oman Pack Co.",
-        conditionEn: "Brand New Overstock",
-        conditionAr: "جديد — فائض مخزون",
-        descEn: "Unused medium-sized shipping boxes from seasonal over-order. Ideal for e-commerce and retail stores.",
-        descAr: "كراتين شحن متوسطة الحجم غير مستخدمة نتيجة طلب زائد عن الحاجة. مثالية للمتاجر الإلكترونية.",
-        customImage: null
-      },
-      {
-        id: 2,
-        nameEn: "Ergonomic Mesh Office Chair",
-        nameAr: "كرسي مكتب شبكي مريح",
-        category: "office",
-        price: 12.000,
-        originalPrice: 35.000,
-        qty: 8,
-        featured: true,
-        seller: "Muscat Workspace Solutions",
-        conditionEn: "Like New Surplus",
-        conditionAr: "شبه جديد — فائض مشاريع",
-        descEn: "Excess office chairs from a corporate branch renovation. Adjustable height and lumbar support.",
-        descAr: "كراسي مكتبية فائضة من تجديد مقر شركة. مزودة بدعم للظهر وتحكم بالارتفاع.",
-        customImage: null
-      },
-      {
-        id: 3,
-        nameEn: "Business Laptop (Core i5, 16GB RAM)",
-        nameAr: "لابتوب أعمال (Core i5 - رام 16GB)",
-        category: "electronics",
-        price: 85.000,
-        originalPrice: 190.000,
-        qty: 5,
-        featured: true,
-        seller: "TechBridge Oman",
-        conditionEn: "Certified Surplus",
-        conditionAr: "فائض شركات مفحوص",
-        descEn: "Surplus corporate laptops, tested with fresh battery and charger. Great for students and startups.",
-        descAr: "أجهزة لابتوب فائضة من شركات، مفحوصة بالكامل مع الشاحن. ممتازة للطلاب والشركات الناشئة.",
-        customImage: null
-      },
-      {
-        id: 4,
-        nameEn: "Heavy-Duty Storage Containers (Set of 5)",
-        nameAr: "حاويات تخزين بلاستيكية متينة (طقم 5)",
-        category: "supplies",
-        price: 3.000,
-        originalPrice: 8.500,
-        qty: 25,
-        featured: true,
-        seller: "Al-Khoud Logistics",
-        conditionEn: "New Warehouse Surplus",
-        conditionAr: "جديد — فائض مستودعات",
-        descEn: "Stackable industrial storage bins with secure lids. Leftover stock from warehouse reorganization.",
-        descAr: "صناديق تخزين قابلة للتكديس بأغطية محكمة. فائضة من إعادة تنظيم المستودعات.",
-        customImage: null
-      },
-      {
-        id: 5,
-        nameEn: "Thermal POS Receipt Rolls (Box of 50)",
-        nameAr: "لفات ورق حراري للكاشير (كرتون 50 لفة)",
-        category: "supplies",
-        price: 6.500,
-        originalPrice: 14.000,
-        qty: 30,
-        featured: false,
-        seller: "Barka Mart Supplies",
-        conditionEn: "Brand New Sealed",
-        conditionAr: "جديد ومغلف",
-        descEn: "Standard 80mm thermal receipt paper rolls compatible with all POS machines.",
-        descAr: "لفات ورق كاشير قياس 80 ملم متوافقة مع جميع أجهزة نقاط البيع.",
-        customImage: null
-      },
-      {
-        id: 6,
-        nameEn: "Eco Kraft Paper Coffee Cups (500 Cups)",
-        nameAr: "أكواب قهوة ورقية صديقة للبيئة (500 كوب)",
-        category: "packaging",
-        price: 4.500,
-        originalPrice: 10.000,
-        qty: 18,
-        featured: false,
-        seller: "Qurm Roastery & Cafe",
-        conditionEn: "Unused Event Surplus",
-        conditionAr: "جديد — فائض فعاليات",
-        descEn: "Double-wall 8oz eco-friendly paper cups remaining from a canceled exhibition.",
-        descAr: "أكواب ورقية مزدوجة الجدار صديقة للبيئة متبقية من فعالية ملغاة.",
-        customImage: null
-      }
+    const STORAGE_KEY = 'faid_products_v2';
+    const DEFAULT_ITEMS = [
+      { id: 1, nameAr: 'صناديق تغليف كرتونية (50 قطعة)', nameEn: 'Packaging Boxes (50 pcs)', cat: 'packaging', cond: 'newBox', price: 5, oldPrice: 9 },
+      { id: 2, nameAr: 'كرسي مكتبي مريح', nameEn: 'Ergonomic Office Chair', cat: 'office', cond: 'likeNew', price: 12, oldPrice: 24 },
+      { id: 3, nameAr: 'لابتوب أعمال مجدد', nameEn: 'Refurbished Business Laptop', cat: 'tech', cond: 'likeNew', price: 85, oldPrice: 140 },
+      { id: 4, nameAr: 'حاويات تخزين شفافة', nameEn: 'Clear Storage Bins', cat: 'packaging', cond: 'surplus', price: 3, oldPrice: 6 },
+      { id: 5, nameAr: 'رف معدني متعدد الطبقات', nameEn: 'Multi-Tier Metal Rack', cat: 'office', cond: 'newBox', price: 18, oldPrice: 32 },
+      { id: 6, nameAr: 'شاشة عرض 24 بوصة', nameEn: '24-inch Display Monitor', cat: 'tech', cond: 'surplus', price: 42, oldPrice: 70 },
+      { id: 7, nameAr: 'كشافات LED للمستودعات', nameEn: 'Warehouse LED Floodlights', cat: 'lighting', cond: 'newBox', price: 14, oldPrice: 25 },
+      { id: 8, nameAr: 'ماسح باركود لاسلكي', nameEn: 'Wireless Barcode Scanner', cat: 'tech', cond: 'likeNew', price: 19, oldPrice: 35 }
     ];
 
-    // -------------------- 4. APPLICATION STATE --------------------
-    let currentLang = 'en';
-    let currentView = 'home';
-    let selectedCategory = 'all';
-    let cart = []; // { productId, qty }
-    let deliveryMethod = 'pickup'; // 'pickup' (0 OMR) or 'delivery' (1.500 OMR)
-    let registeredBusiness = null;
-    let qrInstance = null;
+    const PRESET_GOODS = [
+      { key: 'boxes', ar: 'صناديق تغليف', en: 'Packaging Boxes', cat: 'packaging', price: 5, oldPrice: 9 },
+      { key: 'chairs', ar: 'كراسي مكتبية', en: 'Office Chairs', cat: 'office', price: 12, oldPrice: 22 },
+      { key: 'laptops', ar: 'لابتوبات', en: 'Laptops', cat: 'tech', price: 80, oldPrice: 130 },
+      { key: 'bins', ar: 'حاويات تخزين', en: 'Storage Bins', cat: 'packaging', price: 4, oldPrice: 8 },
+      { key: 'racks', ar: 'رفوف عرض', en: 'Display Racks', cat: 'office', price: 16, oldPrice: 28 },
+      { key: 'printers', ar: 'طابعات مكتبية', en: 'Office Printers', cat: 'tech', price: 35, oldPrice: 60 },
+      { key: 'lights', ar: 'وحدات إضاءة LED', en: 'LED Lights', cat: 'lighting', price: 11, oldPrice: 19 }
+    ];
 
-    // -------------------- 5. CORE NAVIGATION & LANGUAGE --------------------
-    function navigateTo(view) {
-      currentView = view;
-      ['home', 'customer', 'business', 'about'].forEach(v => {
-        const el = document.getElementById(`view-${v}`);
-        if (el) el.classList.toggle('hidden', v !== view);
-
-        // Desktop nav styling
-        const navBtn = document.getElementById(`nav-${v}`);
-        if (navBtn) {
-          if (v === view) {
-            navBtn.classList.add('text-faid-dark', 'bg-emerald-50');
-            navBtn.classList.remove('text-slate-600');
-          } else {
-            navBtn.classList.remove('text-faid-dark', 'bg-emerald-50');
-            navBtn.classList.add('text-slate-600');
-          }
-        }
-
-        // Mobile bottom bar styling
-        const mobBtn = document.getElementById(`mob-${v}`);
-        if (mobBtn) {
-          if (v === view) {
-            mobBtn.classList.add('text-faid-dark', 'font-bold');
-            mobBtn.classList.remove('text-slate-500', 'font-semibold');
-          } else {
-            mobBtn.classList.remove('text-faid-dark', 'font-bold');
-            mobBtn.classList.add('text-slate-500', 'font-semibold');
-          }
-        }
-      });
-
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-
-      if (view === 'home') renderFeaturedHome();
-      if (view === 'customer') {
-        renderCategoryFilters();
-        renderMarketplace();
+    const I18N = {
+      ar: {
+        badge: 'سوق الفائض التجاري في عُمان',
+        heroTitle: 'أعطِ المنتجات الفائضة فرصة ثانية',
+        heroSub: 'في كل مرة تفتح فيها المنصة أو تبدّل الدور، يمكنك اختيار الدخول كـ زبون لتصفح العروض أو كـ شركة لتحديد وإضافة السلع الموجودة عندك.',
+        custCardTitle: 'أنا زبون (Customer)',
+        custCardDesc: 'تصفح المنتجات الفائضة بخصومات حقيقية، فلتر حسب الفئة، وأضف للسلة.',
+        bizCardTitle: 'أنا شركة (Business)',
+        bizCardDesc: 'اختر السلع الجاهزة الموجودة عندك أو اكتب قائمتك يدوياً وانشرها في السوق.',
+        statItems: 'منتج فائض نشط',
+        statSave: 'متوسط التوفير',
+        statFee: 'عمولة المنصة',
+        statCurr: 'العملة المعتمدة',
+        switchRole: 'تبديل الدور',
+        roleUnset: 'اختر دورك',
+        roleCust: 'وضع الزبون',
+        roleBiz: 'وضع الشركة',
+        cart: 'السلة',
+        cartTitle: 'سلة المشتريات',
+        total: 'الإجمالي',
+        checkout: 'إتمام الطلب (تجريبي)',
+        custTitle: 'المنتجات الفائضة المتاحة',
+        custHint: 'اختر الفئة أو ابحث عن منتج محدد',
+        bizTitle: 'إدارة سلع الشركة الفائضة',
+        bizHint: 'اختر السلع الموجودة عندك أو اكتبها يدوياً — عمولة المنصة 20%',
+        goBiz: 'واجهة الشركة',
+        goCust: 'واجهة الزبون',
+        quickPickTitle: '1. اختر السلع الموجودة عندك',
+        quickPickHint: 'اضغط على أي سلعة لتحديدها، ثم انشرها دفعة واحدة',
+        customListLbl: '2. أو اكتب السلع الموجودة عندك (كل سلعة في سطر أو بفاصلة)',
+        lblCat: 'الفئة',
+        lblCond: 'الحالة',
+        lblPrice: 'السعر الحالي (OMR)',
+        lblOldPrice: 'السعر الأصلي (OMR)',
+        btnPublishBatch: 'نشر السلع المختارة والمكتوبة',
+        btnReset: 'استعادة الافتراضي',
+        myStockTitle: 'السلع المعروضة حالياً في السوق',
+        addCart: 'أضف للسلة',
+        remove: 'حذف',
+        searchPh: 'ابحث عن منتج...',
+        allCats: 'الكل',
+        cats: { packaging: 'تغليف وتخزين', office: 'أثاث ومكاتب', tech: 'إلكترونيات', lighting: 'إضاءة ومعدات' },
+        conds: { newBox: 'جديد بكرتونه', likeNew: 'شبه جديد', surplus: 'فائض مخزون' },
+        emptyCart: 'السلة فارغة حالياً.',
+        addedToast: 'تمت الإضافة إلى السلة',
+        publishedToast: 'تمت إضافة السلع إلى السوق',
+        pickFirstToast: 'اختر سلعة أو اكتب اسم سلعة أولاً',
+        checkoutToast: 'تم استلام الطلب التجريبي بنجاح'
+      },
+      en: {
+        badge: 'Commercial Surplus Marketplace in Oman',
+        heroTitle: 'Give Surplus Products a Second Chance',
+        heroSub: 'Every time you open or switch roles, pick Customer to browse deals or Business to select and write your available goods.',
+        custCardTitle: "I'm a Customer",
+        custCardDesc: 'Browse surplus items at real discounts, filter by category, and add to cart.',
+        bizCardTitle: "I'm a Business",
+        bizCardDesc: 'Pick ready presets or type your own stock list and publish immediately.',
+        statItems: 'Active Surplus Items',
+        statSave: 'Avg. Savings',
+        statFee: 'Platform Fee',
+        statCurr: 'Currency',
+        switchRole: 'Switch Role',
+        roleUnset: 'Choose Role',
+        roleCust: 'Customer Mode',
+        roleBiz: 'Business Mode',
+        cart: 'Cart',
+        cartTitle: 'Shopping Cart',
+        total: 'Total',
+        checkout: 'Checkout (Demo)',
+        custTitle: 'Available Surplus Products',
+        custHint: 'Filter by category or search for an item',
+        bizTitle: 'Manage Business Surplus Goods',
+        bizHint: 'Pick available goods or type them manually — 20% platform fee',
+        goBiz: 'Business View',
+        goCust: 'Customer View',
+        quickPickTitle: '1. Select Goods You Have',
+        quickPickHint: 'Tap items to select them, then publish in one batch',
+        customListLbl: '2. Or Write Your Goods (one per line or comma-separated)',
+        lblCat: 'Category',
+        lblCond: 'Condition',
+        lblPrice: 'Current Price (OMR)',
+        lblOldPrice: 'Original Price (OMR)',
+        btnPublishBatch: 'Publish Selected & Typed Goods',
+        btnReset: 'Restore Default',
+        myStockTitle: 'Currently Listed in Marketplace',
+        addCart: 'Add to Cart',
+        remove: 'Remove',
+        searchPh: 'Search products...',
+        allCats: 'All',
+        cats: { packaging: 'Packaging & Storage', office: 'Office Furniture', tech: 'Electronics', lighting: 'Lighting & Gear' },
+        conds: { newBox: 'New in Box', likeNew: 'Like New', surplus: 'Stock Surplus' },
+        emptyCart: 'Your cart is currently empty.',
+        addedToast: 'Added to cart',
+        publishedToast: 'Goods added to marketplace',
+        pickFirstToast: 'Select or write at least one item first',
+        checkoutToast: 'Demo order placed'
       }
-      if (view === 'business') renderBusinessProducts();
+    };
+
+    let lang = 'ar';
+    let currentRole = null;
+    let activeCat = 'all';
+    let selectedPresets = new Set();
+    let products = loadProducts();
+    let cart = [];
+
+    function loadProducts() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [...DEFAULT_ITEMS];
+      } catch {
+        return [...DEFAULT_ITEMS];
+      }
     }
 
-    function toggleLanguage() {
-      currentLang = currentLang === 'en' ? 'ar' : 'en';
-      const html = document.documentElement;
-      html.lang = currentLang;
-      html.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
-
-      document.getElementById('lang-label').textContent = currentLang === 'en' ? 'العربية' : 'English';
-      document.getElementById('search-input').placeholder = i18n[currentLang].searchPlaceholder;
-
-      // Update static data-i18n elements
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        if (i18n[currentLang][key]) {
-          el.textContent = i18n[currentLang][key];
-        }
-      });
-
-      // Re-render dynamic sections
-      renderFeaturedHome();
-      renderCategoryFilters();
-      renderMarketplace();
-      renderBusinessProducts();
-      renderCartDrawer();
-    }
-
-    function formatOMR(val) {
-      return Number(val).toFixed(3) + (currentLang === 'ar' ? ' ر.ع' : ' OMR');
+    function saveProducts() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
+      document.getElementById('statItems').textContent = products.length;
     }
 
     function showToast(msg) {
-      const toast = document.getElementById('toast');
-      document.getElementById('toast-msg').textContent = msg;
-      toast.classList.remove('opacity-0', '-translate-y-2');
-      toast.classList.add('opacity-100', 'translate-y-0');
-
-      setTimeout(() => {
-        toast.classList.add('opacity-0', '-translate-y-2');
-        toast.classList.remove('opacity-100', 'translate-y-0');
-      }, 2500);
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add('hidden'), 2200);
     }
 
-    // -------------------- 6. PRODUCT RENDERING --------------------
-    function getProductVisual(prod) {
-      if (prod.customImage) {
-        return `<img src="${prod.customImage}" alt="${prod.nameEn}" class="w-full h-full object-cover" />`;
+    function openRoleGate() {
+      currentRole = null;
+      document.getElementById('roleGate').classList.remove('hidden');
+      document.getElementById('customerView').classList.add('hidden');
+      document.getElementById('businessView').classList.add('hidden');
+      updateRoleBadge();
+    }
+
+    function selectRole(role) {
+      currentRole = role;
+      document.getElementById('roleGate').classList.add('hidden');
+      document.getElementById('customerView').classList.toggle('hidden', role !== 'customer');
+      document.getElementById('businessView').classList.toggle('hidden', role !== 'business');
+      updateRoleBadge();
+      if (role === 'customer') renderProducts();
+      if (role === 'business') {
+        renderPresets();
+        renderCompanyStock();
       }
-      return svgIllustrations[prod.category] || svgIllustrations.packaging;
     }
 
-    function createProductCardHTML(prod) {
-      const name = currentLang === 'ar' ? prod.nameAr : prod.nameEn;
-      const cond = currentLang === 'ar' ? prod.conditionAr : prod.conditionEn;
-      const discount = Math.round(((prod.originalPrice - prod.price) / prod.originalPrice) * 100);
-
-      return `
-        <div class="group rounded-3xl bg-white border border-slate-200/90 hover:border-faid-dark/40 overflow-hidden shadow-2xs hover:shadow-md transition-all flex flex-col justify-between">
-          <div>
-            <!-- Product Visual Header -->
-            <div onclick="openProductModal(${prod.id})" class="cursor-pointer relative h-44 bg-slate-50 overflow-hidden">
-              ${getProductVisual(prod)}
-              <div class="absolute top-3 start-3 flex flex-wrap gap-1.5">
-                ${prod.featured ? `<span class="px-2.5 py-1 rounded-full bg-faid-amber text-slate-950 text-[11px] font-extrabold shadow-2xs">${i18n[currentLang].featuredPill}</span>` : ''}
-                ${discount > 0 ? `<span class="px-2.5 py-1 rounded-full bg-faid-dark text-white text-[11px] font-extrabold">-${discount}%</span>` : ''}
-              </div>
-              <span class="absolute bottom-2.5 end-2.5 px-2.5 py-1 rounded-lg bg-white/90 backdrop-blur-xs text-[11px] font-bold text-slate-700 border border-slate-100">
-                ${prod.qty} ${i18n[currentLang].leftInStock}
-              </span>
-            </div>
-
-            <!-- Product Body -->
-            <div class="p-5 space-y-2">
-              <div class="text-[11px] font-bold text-faid-primary">${prod.seller} • ${cond}</div>
-              <h3 onclick="openProductModal(${prod.id})" class="cursor-pointer text-base font-extrabold text-slate-900 group-hover:text-faid-dark line-clamp-2 leading-snug">
-                ${name}
-              </h3>
-            </div>
-          </div>
-
-          <!-- Footer: Price & Buttons -->
-          <div class="px-5 pb-5 pt-2 flex items-center justify-between gap-2 border-t border-slate-50">
-            <div>
-              <div class="text-lg font-extrabold text-faid-dark">${formatOMR(prod.price)}</div>
-              ${prod.originalPrice > prod.price ? `<div class="text-xs text-slate-400 line-through">${formatOMR(prod.originalPrice)}</div>` : ''}
-            </div>
-
-            <div class="flex items-center gap-1.5">
-              <button onclick="openProductModal(${prod.id})" class="px-3 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-bold text-slate-700 transition-colors min-h-[38px]">
-                ${i18n[currentLang].viewDetails}
-              </button>
-              <button onclick="addToCart(${prod.id})" class="px-3.5 py-2 rounded-xl bg-faid-dark hover:bg-emerald-900 text-white text-xs font-bold shadow-2xs transition-colors min-h-[38px]">
-                ${i18n[currentLang].addToCart}
-              </button>
-            </div>
-          </div>
-        </div>
-      `;
+    function updateRoleBadge() {
+      const t = I18N[lang];
+      const badge = document.getElementById('roleBadge');
+      badge.textContent = currentRole === 'customer' ? t.roleCust : currentRole === 'business' ? t.roleBiz : t.roleUnset;
     }
 
-    function renderFeaturedHome() {
-      const grid = document.getElementById('home-featured-grid');
-      const featured = products.filter(p => p.featured).slice(0, 4);
-      grid.innerHTML = featured.map(createProductCardHTML).join('');
+    function toggleLang() {
+      lang = lang === 'ar' ? 'en' : 'ar';
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      applyI18n();
+      renderFilters();
+      renderProducts();
+      renderPresets();
+      renderCompanyStock();
+      renderCart();
     }
 
-    function renderCategoryFilters() {
-      const cats = [
-        { id: 'all', label: i18n[currentLang].catAll },
-        { id: 'packaging', label: i18n[currentLang].catPackaging },
-        { id: 'office', label: i18n[currentLang].catOffice },
-        { id: 'electronics', label: i18n[currentLang].catElectronics },
-        { id: 'supplies', label: i18n[currentLang].catSupplies }
-      ];
+    function applyI18n() {
+      const t = I18N[lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        if (t[key]) el.textContent = t[key];
+      });
+      document.getElementById('searchInput').placeholder = t.searchPh;
+      updateRoleBadge();
+    }
 
-      const container = document.getElementById('category-filters');
-      container.innerHTML = cats.map(c => {
-        const active = selectedCategory === c.id;
-        return `
-          <button onclick="setCategory('${c.id}')" class="shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all min-h-[40px] ${
-            active
-              ? 'bg-faid-dark text-white shadow-2xs'
-              : 'bg-white text-slate-600 border border-slate-200 hover:bg-emerald-50'
-          }">
-            ${c.label}
-          </button>
-        `;
+    function renderPresets() {
+      const box = document.getElementById('presetChips');
+      box.innerHTML = PRESET_GOODS.map(g => {
+        const active = selectedPresets.has(g.key);
+        return `<button type="button" class="preset-btn ${active ? 'selected' : ''}" onclick="togglePreset('${g.key}')">
+          ${active ? '✓ ' : '+ '}${lang === 'ar' ? g.ar : g.en}
+        </button>`;
       }).join('');
     }
 
-    function setCategory(catId) {
-      selectedCategory = catId;
-      renderCategoryFilters();
-      renderMarketplace();
+    function togglePreset(key) {
+      if (selectedPresets.has(key)) selectedPresets.delete(key);
+      else selectedPresets.add(key);
+      renderPresets();
     }
 
-    function resetFilters() {
-      selectedCategory = 'all';
-      document.getElementById('search-input').value = '';
-      renderCategoryFilters();
-      renderMarketplace();
-    }
+    function publishSelectedAndCustom() {
+      const t = I18N[lang];
+      const fallbackCat = document.getElementById('pCat').value;
+      const cond = document.getElementById('pCond').value;
+      const price = Math.max(0.5, Number(document.getElementById('pPrice').value) || 10);
+      const oldPrice = Number(document.getElementById('pOldPrice').value) || price * 1.6;
 
-    function renderMarketplace() {
-      const query = document.getElementById('search-input').value.trim().toLowerCase();
-      const filtered = products.filter(p => {
-        const matchesCat = selectedCategory === 'all' || p.category === selectedCategory;
-        const matchesText =
-          !query ||
-          p.nameEn.toLowerCase().includes(query) ||
-          p.nameAr.includes(query) ||
-          p.seller.toLowerCase().includes(query);
-        return matchesCat && matchesText;
+      const added = [];
+
+      selectedPresets.forEach(key => {
+        const p = PRESET_GOODS.find(x => x.key === key);
+        if (p) {
+          added.push({
+            id: Date.now() + Math.random(),
+            nameAr: p.ar,
+            nameEn: p.en,
+            cat: p.cat || fallbackCat,
+            cond,
+            price: p.price,
+            oldPrice: p.oldPrice
+          });
+        }
       });
 
-      // Sort featured items first
-      filtered.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
+      const rawText = document.getElementById('customItemsText').value || '';
+      const typedNames = rawText
+        .split(/[\n،,]+/)
+        .map(s => s.trim())
+        .filter(Boolean);
 
-      const grid = document.getElementById('marketplace-grid');
-      const empty = document.getElementById('marketplace-empty');
+      typedNames.forEach(name => {
+        added.push({
+          id: Date.now() + Math.random(),
+          nameAr: name,
+          nameEn: name,
+          cat: fallbackCat,
+          cond,
+          price,
+          oldPrice
+        });
+      });
 
-      if (filtered.length === 0) {
-        grid.innerHTML = '';
-        empty.classList.remove('hidden');
-      } else {
-        empty.classList.add('hidden');
-        grid.innerHTML = filtered.map(createProductCardHTML).join('');
-      }
-    }
-
-    // -------------------- 7. PRODUCT DETAILS MODAL --------------------
-    function openProductModal(productId) {
-      const prod = products.find(p => p.id === productId);
-      if (!prod) return;
-
-      const name = currentLang === 'ar' ? prod.nameAr : prod.nameEn;
-      const desc = currentLang === 'ar' ? prod.descAr : prod.descEn;
-      const cond = currentLang === 'ar' ? prod.conditionAr : prod.conditionEn;
-
-      document.getElementById('product-modal-body').innerHTML = `
-        <div class="h-52 rounded-2xl overflow-hidden bg-slate-50 border border-slate-100">
-          ${getProductVisual(prod)}
-        </div>
-
-        <div class="space-y-3">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="px-3 py-1 rounded-full bg-emerald-50 text-faid-dark text-xs font-extrabold">${cond}</span>
-            <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold">${prod.qty} ${i18n[currentLang].leftInStock}</span>
-          </div>
-
-          <h2 class="text-2xl font-extrabold text-slate-900">${name}</h2>
-          <p class="text-sm text-slate-600 leading-relaxed">${desc}</p>
-
-          <div class="p-4 rounded-2xl bg-faid-surface border border-slate-200/80 flex items-center justify-between">
-            <div>
-              <div class="text-xs text-slate-500 font-semibold">${i18n[currentLang].sellerLabel}</div>
-              <div class="text-sm font-extrabold text-slate-900">${prod.seller}</div>
-            </div>
-            <div class="text-end">
-              <div class="text-2xl font-extrabold text-faid-dark">${formatOMR(prod.price)}</div>
-              ${prod.originalPrice > prod.price ? `<div class="text-xs text-slate-400 line-through">${formatOMR(prod.originalPrice)}</div>` : ''}
-            </div>
-          </div>
-        </div>
-
-        <button onclick="addToCart(${prod.id}); closeProductModal();" class="w-full py-3.5 rounded-2xl bg-faid-dark hover:bg-emerald-900 text-white font-bold text-base shadow-sm transition-all">
-          ${i18n[currentLang].addToCart} • ${formatOMR(prod.price)}
-        </button>
-      `;
-
-      document.getElementById('product-modal').classList.remove('hidden');
-    }
-
-    function closeProductModal() {
-      document.getElementById('product-modal').classList.add('hidden');
-    }
-
-    // -------------------- 8. SHOPPING CART & CHECKOUT --------------------
-    function addToCart(productId) {
-      const existing = cart.find(item => item.productId === productId);
-      if (existing) {
-        existing.qty += 1;
-      } else {
-        cart.push({ productId, qty: 1 });
-      }
-      updateCartBadge();
-      showToast(i18n[currentLang].toastAdded);
-    }
-
-    function updateCartQty(productId, delta) {
-      const item = cart.find(i => i.productId === productId);
-      if (!item) return;
-      item.qty += delta;
-      if (item.qty <= 0) {
-        cart = cart.filter(i => i.productId !== productId);
-      }
-      updateCartBadge();
-      renderCartDrawer();
-    }
-
-    function updateCartBadge() {
-      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
-      document.getElementById('cart-badge').textContent = totalItems;
-    }
-
-    function setDeliveryMethod(method) {
-      deliveryMethod = method;
-      renderCartDrawer();
-    }
-
-    function openCartDrawer() {
-      renderCartDrawer();
-      document.getElementById('cart-drawer').classList.remove('hidden');
-    }
-
-    function closeCartDrawer() {
-      document.getElementById('cart-drawer').classList.add('hidden');
-    }
-
-    function renderCartDrawer() {
-      const body = document.getElementById('cart-body');
-
-      if (cart.length === 0) {
-        body.innerHTML = `
-          <div class="text-center py-14 space-y-4">
-            <div class="w-16 h-16 mx-auto rounded-full bg-emerald-50 text-faid-dark flex items-center justify-center">
-              <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
-              </svg>
-            </div>
-            <div>
-              <h3 class="text-lg font-extrabold text-slate-900">${i18n[currentLang].emptyCartTitle}</h3>
-              <p class="text-xs text-slate-500 mt-1">${i18n[currentLang].emptyCartSub}</p>
-            </div>
-            <button onclick="closeCartDrawer(); navigateTo('customer');" class="px-6 py-3 rounded-2xl bg-faid-dark text-white font-bold text-sm">
-              ${i18n[currentLang].browseBtn}
-            </button>
-          </div>
-        `;
+      if (!added.length) {
+        showToast(t.pickFirstToast);
         return;
       }
 
-      let subtotal = 0;
-      const itemsHTML = cart.map(item => {
-        const prod = products.find(p => p.id === item.productId);
-        if (!prod) return '';
-        const itemTotal = prod.price * item.qty;
-        subtotal += itemTotal;
-        const name = currentLang === 'ar' ? prod.nameAr : prod.nameEn;
-
-        return `
-          <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-slate-50 border border-slate-100">
-            <div class="flex-1 min-w-0">
-              <div class="text-sm font-bold text-slate-900 truncate">${name}</div>
-              <div class="text-xs font-extrabold text-faid-dark mt-0.5">${formatOMR(prod.price)}</div>
-            </div>
-            <div class="flex items-center gap-2 bg-white px-2 py-1 rounded-xl border border-slate-200">
-              <button onclick="updateCartQty(${prod.id}, -1)" class="w-7 h-7 rounded-lg hover:bg-slate-100 font-extrabold text-slate-700">-</button>
-              <span class="text-xs font-extrabold w-5 text-center">${item.qty}</span>
-              <button onclick="updateCartQty(${prod.id}, 1)" class="w-7 h-7 rounded-lg hover:bg-slate-100 font-extrabold text-slate-700">+</button>
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      const deliveryFee = deliveryMethod === 'delivery' ? 1.500 : 0.000;
-      const grandTotal = subtotal + deliveryFee;
-
-      body.innerHTML = `
-        <div class="space-y-3">${itemsHTML}</div>
-
-        <!-- Delivery Method Selection -->
-        <div class="space-y-2 pt-2">
-          <label class="block text-xs font-extrabold text-slate-700">${i18n[currentLang].deliveryMethodLabel}</label>
-          <div class="grid grid-cols-2 gap-2">
-            <button type="button" onclick="setDeliveryMethod('pickup')" class="p-3 rounded-2xl border text-xs font-bold text-start transition-all ${
-              deliveryMethod === 'pickup' ? 'border-faid-dark bg-emerald-50 text-faid-dark' : 'border-slate-200 text-slate-600'
-            }">
-              ${i18n[currentLang].pickupOpt}
-            </button>
-            <button type="button" onclick="setDeliveryMethod('delivery')" class="p-3 rounded-2xl border text-xs font-bold text-start transition-all ${
-              deliveryMethod === 'delivery' ? 'border-faid-dark bg-emerald-50 text-faid-dark' : 'border-slate-200 text-slate-600'
-            }">
-              ${i18n[currentLang].deliveryOpt}
-            </button>
-          </div>
-        </div>
-
-        <!-- Simulated Buyer Form -->
-        <form onsubmit="completeDemoOrder(event)" class="space-y-3 pt-2 border-t border-slate-100">
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">${i18n[currentLang].buyerNameLabel}</label>
-            <input type="text" required value="Ahmed Al-Harthy" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 outline-none focus:border-faid-dark" />
-          </div>
-          <div class="grid grid-cols-2 gap-2">
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">${i18n[currentLang].buyerPhoneLabel}</label>
-              <input type="tel" required value="+968 9900 1122" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 outline-none focus:border-faid-dark" dir="ltr" />
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">${i18n[currentLang].buyerCityLabel}</label>
-              <select class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-white outline-none">
-                <option>Muscat / مسقط</option>
-                <option>Ibri / عبري</option>
-                <option>Sohar / صحار</option>
-                <option>Salalah / صلالة</option>
-              </select>
-            </div>
-          </div>
-
-          <!-- Totals Box -->
-          <div class="p-4 rounded-2xl bg-faid-surface border border-slate-200 space-y-1.5 text-sm">
-            <div class="flex justify-between text-slate-600">
-              <span>${i18n[currentLang].subtotalLabel}</span>
-              <span class="font-bold">${formatOMR(subtotal)}</span>
-            </div>
-            <div class="flex justify-between text-slate-600">
-              <span>${i18n[currentLang].deliveryFeeLabel}</span>
-              <span class="font-bold">${formatOMR(deliveryFee)}</span>
-            </div>
-            <div class="flex justify-between text-base font-extrabold text-faid-dark pt-2 border-t border-slate-200">
-              <span>${i18n[currentLang].totalLabel}</span>
-              <span>${formatOMR(grandTotal)}</span>
-            </div>
-          </div>
-
-          <button type="submit" class="w-full py-3.5 rounded-2xl bg-faid-dark hover:bg-emerald-900 text-white font-bold text-base shadow-sm transition-all">
-            ${i18n[currentLang].checkoutBtn}
-          </button>
-        </form>
-      `;
-    }
-
-    function completeDemoOrder(e) {
-      e.preventDefault();
-      const orderNum = 'FAID-' + Math.floor(1000 + Math.random() * 9000);
-      cart = [];
-      updateCartBadge();
-
-      document.getElementById('cart-body').innerHTML = `
-        <div class="text-center py-10 space-y-4 fade-in">
-          <div class="w-16 h-16 mx-auto rounded-full bg-emerald-100 text-faid-dark flex items-center justify-center text-3xl font-extrabold">
-            ✓
-          </div>
-          <div class="inline-block px-3 py-1 rounded-full bg-amber-50 text-faid-amberDark text-xs font-extrabold">
-            #${orderNum}
-          </div>
-          <h3 class="text-2xl font-extrabold text-slate-900">${i18n[currentLang].orderSuccessTitle}</h3>
-          <p class="text-sm text-slate-600 leading-relaxed">${i18n[currentLang].orderSuccessDesc}</p>
-          <button onclick="closeCartDrawer(); navigateTo('customer');" class="w-full py-3.5 rounded-2xl bg-faid-dark text-white font-bold text-sm mt-4">
-            ${i18n[currentLang].continueShoppingBtn}
-          </button>
-        </div>
-      `;
-    }
-
-    // -------------------- 9. BUSINESS PORTAL LOGIC --------------------
-    function handleBusinessRegister(e) {
-      e.preventDefault();
-      const name = document.getElementById('biz-name').value.trim();
-      const city = document.getElementById('biz-city').value;
-
-      registeredBusiness = { name, city };
-      document.getElementById('active-biz-title').textContent = name;
-      document.getElementById('active-biz-meta').textContent = `${city} • Platform Commission: 20%`;
-
-      document.getElementById('biz-register-card').classList.add('hidden');
-      document.getElementById('biz-dashboard').classList.remove('hidden');
-
-      renderBusinessProducts();
-      showToast(i18n[currentLang].toastBizRegistered);
-    }
-
-    function handleAddProduct(e) {
-      e.preventDefault();
-      const nameEn = document.getElementById('new-prod-en').value.trim();
-      const nameAr = document.getElementById('new-prod-ar').value.trim();
-      const price = parseFloat(document.getElementById('new-prod-price').value);
-      const qty = parseInt(document.getElementById('new-prod-qty').value, 10);
-      const category = document.getElementById('new-prod-cat').value;
-      const desc = document.getElementById('new-prod-desc').value.trim();
-      const featured = document.getElementById('new-prod-featured').checked;
-      const fileInput = document.getElementById('new-prod-img');
-
-      const sellerName = registeredBusiness ? registeredBusiness.name : "Al-Noor Packaging & Supplies LLC";
-
-      const finalizeAdd = (imgDataUrl) => {
-        const newProd = {
-          id: Date.now(),
-          nameEn,
-          nameAr,
-          category,
-          price,
-          originalPrice: Number((price * 2.2).toFixed(3)),
-          qty,
-          featured,
-          seller: sellerName,
-          conditionEn: "New Surplus Stock",
-          conditionAr: "جديد — فائض مخزون",
-          descEn: desc || "Verified surplus inventory added via FAID Business Portal.",
-          descAr: desc || "مخزون فائض معتمد تمت إضافته عبر بوابة الشركات في فايض.",
-          customImage: imgDataUrl
-        };
-
-        products.unshift(newProd);
-        e.target.reset();
-        document.getElementById('new-prod-qty').value = 15;
-        document.getElementById('new-prod-featured').checked = true;
-
-        renderBusinessProducts();
-        renderFeaturedHome();
-        showToast(i18n[currentLang].toastPublished);
-      };
-
-      if (fileInput.files && fileInput.files[0]) {
-        const reader = new FileReader();
-        reader.onload = (ev) => finalizeAdd(ev.target.result);
-        reader.readAsDataURL(fileInput.files[0]);
-      } else {
-        finalizeAdd(null);
-      }
+      products = [...added, ...products];
+      saveProducts();
+      selectedPresets.clear();
+      document.getElementById('customItemsText').value = '';
+      renderPresets();
+      renderCompanyStock();
+      showToast(t.publishedToast);
     }
 
     function deleteProduct(id) {
       products = products.filter(p => p.id !== id);
-      renderBusinessProducts();
-      renderFeaturedHome();
+      cart = cart.filter(c => c.id !== id);
+      saveProducts();
+      renderCompanyStock();
+      renderProducts();
+      renderCart();
     }
 
-    function renderBusinessProducts() {
-      const list = document.getElementById('biz-products-list');
-      const countBadge = document.getElementById('biz-listing-count');
-      if (!list) return;
-
-      countBadge.textContent = `${products.length} ${currentLang === 'ar' ? 'منتجات' : 'Items'}`;
-
-      list.innerHTML = products.map(prod => {
-        const name = currentLang === 'ar' ? prod.nameAr : prod.nameEn;
-        return `
-          <div class="flex items-center justify-between gap-3 p-4 rounded-2xl bg-white border border-slate-200 shadow-2xs">
-            <div class="flex items-center gap-3 min-w-0">
-              <div class="w-14 h-14 rounded-xl overflow-hidden bg-slate-50 shrink-0 border border-slate-100">
-                ${getProductVisual(prod)}
-              </div>
-              <div class="min-w-0">
-                <div class="flex items-center gap-1.5">
-                  <h4 class="text-sm font-extrabold text-slate-900 truncate">${name}</h4>
-                  ${prod.featured ? `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-faid-amberDark text-[10px] font-extrabold shrink-0">${i18n[currentLang].featuredPill}</span>` : ''}
-                </div>
-                <div class="text-xs text-slate-500 mt-0.5">
-                  <span class="font-extrabold text-faid-dark">${formatOMR(prod.price)}</span> • ${prod.qty} ${i18n[currentLang].leftInStock}
-                </div>
-              </div>
-            </div>
-
-            <button onclick="deleteProduct(${prod.id})" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold shrink-0 transition-colors">
-              ${i18n[currentLang].deleteBtn}
-            </button>
+    function renderCompanyStock() {
+      const t = I18N[lang];
+      const box = document.getElementById('companyStockList');
+      box.innerHTML = products.map(p => `
+        <div class="my-item">
+          <div>
+            <strong>${lang === 'ar' ? p.nameAr : p.nameEn}</strong>
+            <div style="font-size:.82rem;color:var(--muted)">${t.cats[p.cat] || p.cat} • ${Number(p.price).toFixed(2)} OMR</div>
           </div>
-        `;
-      }).join('');
+          <button class="btn btn-danger btn-sm" onclick="deleteProduct(${p.id})">${t.remove}</button>
+        </div>
+      `).join('');
     }
 
-    function switchToCustomerPreview() {
-      selectedCategory = 'all';
-      navigateTo('customer');
+    function resetDemoData() {
+      products = [...DEFAULT_ITEMS];
+      saveProducts();
+      renderCompanyStock();
+      renderProducts();
+      showToast(I18N[lang].btnReset);
     }
 
-    // -------------------- 10. LIVE QR CODE MODAL FOR PRESENTATION --------------------
-    function openQRModal() {
-      const modal = document.getElementById('qr-modal');
-      const input = document.getElementById('qr-url-input');
-      if (!input.value) {
-        input.value = window.location.href.startsWith('http')
-          ? window.location.href
-          : 'https://faid-oman-demo.app';
-      }
-      regenerateQR();
-      modal.classList.remove('hidden');
+    function renderFilters() {
+      const t = I18N[lang];
+      const box = document.getElementById('categoryFilters');
+      const keys = ['all', 'packaging', 'office', 'tech', 'lighting'];
+      box.innerHTML = keys.map(k => `
+        <button class="chip ${activeCat === k ? 'active' : ''}" onclick="setCat('${k}')">
+          ${k === 'all' ? t.allCats : t.cats[k]}
+        </button>
+      `).join('');
     }
 
-    function closeQRModal() {
-      document.getElementById('qr-modal').classList.add('hidden');
+    function setCat(cat) {
+      activeCat = cat;
+      renderFilters();
+      renderProducts();
     }
 
-    function regenerateQR() {
-      const container = document.getElementById('qrcode-container');
-      const url = document.getElementById('qr-url-input').value.trim() || 'https://faid-oman-demo.app';
-      container.innerHTML = '';
-      qrInstance = new QRCode(container, {
-        text: url,
-        width: 180,
-        height: 180,
-        colorDark: '#146326',
-        colorLight: '#FFFFFF',
-        correctLevel: QRCode.CorrectLevel.H
+    function renderProducts() {
+      const t = I18N[lang];
+      const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+      const list = products.filter(p => {
+        const catOk = activeCat === 'all' || p.cat === activeCat;
+        const text = `${p.nameAr} ${p.nameEn}`.toLowerCase();
+        return catOk && (!q || text.includes(q));
       });
+
+      document.getElementById('productsGrid').innerHTML = list.map(p => `
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <span class="tag">${t.cats[p.cat] || p.cat}</span>
+              <span class="cond">${t.conds[p.cond] || p.cond}</span>
+            </div>
+            <h3 style="margin:10px 0 4px;font-size:1.02rem">${lang === 'ar' ? p.nameAr : p.nameEn}</h3>
+            <div class="price-row">
+              <span class="price">${Number(p.price).toFixed(2)} OMR</span>
+              ${p.oldPrice ? `<span class="old-price">${Number(p.oldPrice).toFixed(2)} OMR</span>` : ''}
+            </div>
+          </div>
+          <button class="btn btn-sm" onclick="addToCart(${p.id})">${t.addCart}</button>
+        </article>
+      `).join('');
     }
 
-    function copyDemoLink() {
-      const input = document.getElementById('qr-url-input');
-      input.select();
-      input.setSelectionRange(0, 99999);
-      document.execCommand('copy');
-      showToast(i18n[currentLang].toastCopied);
+    function addToCart(id) {
+      const item = products.find(p => p.id === id);
+      if (!item) return;
+      const found = cart.find(c => c.id === id);
+      if (found) found.qty += 1;
+      else cart.push({ ...item, qty: 1 });
+      renderCart();
+      showToast(I18N[lang].addedToast);
     }
 
-    function downloadQRImage() {
-      const img = document.querySelector('#qrcode-container img');
-      const canvas = document.querySelector('#qrcode-container canvas');
-      const dataUrl = img && img.src ? img.src : (canvas ? canvas.toDataURL('image/png') : null);
-      if (!dataUrl) return;
-
-      const link = document.createElement('a');
-      link.href = dataUrl;
-      link.download = 'FAID-Demo-QR.png';
-      link.click();
+    function changeQty(id, delta) {
+      const idx = cart.findIndex(c => c.id === id);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      renderCart();
     }
 
-    // -------------------- 11. INITIALIZE ON LOAD --------------------
-    window.addEventListener('DOMContentLoaded', () => {
-      renderFeaturedHome();
-      renderCategoryFilters();
-      renderMarketplace();
-    });
+    function renderCart() {
+      const t = I18N[lang];
+      const count = cart.reduce((s, i) => s + i.qty, 0);
+      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      document.getElementById('cartCount').textContent = count;
+      document.getElementById('cartTotal').textContent = `${total.toFixed(2)} OMR`;
+
+      const box = document.getElementById('cartItems');
+      if (!cart.length) {
+        box.innerHTML = `<p style="color:var(--muted)">${t.emptyCart}</p>`;
+        return;
+      }
+      box.innerHTML = cart.map(i => `
+        <div class="cart-item">
+          <div>
+            <div style="font-weight:700">${lang === 'ar' ? i.nameAr : i.nameEn}</div>
+            <small style="color:var(--muted)">${(i.price * i.qty).toFixed(2)} OMR</small>
+          </div>
+          <div style="display:flex;gap:6px;align-items:center">
+            <button class="btn btn-outline btn-sm" onclick="changeQty(${i.id}, -1)">-</button>
+            <strong>${i.qty}</strong>
+            <button class="btn btn-outline btn-sm" onclick="changeQty(${i.id}, 1)">+</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleCart(open) {
+      document.getElementById('cartBackdrop').classList.toggle('hidden', !open);
+    }
+
+    function checkoutDemo() {
+      if (!cart.length) return;
+      cart = [];
+      renderCart();
+      toggleCart(false);
+      showToast(I18N[lang].checkoutToast);
+    }
+
+    applyI18n();
+    renderFilters();
+    renderProducts();
+    renderPresets();
+    renderCompanyStock();
+    renderCart();
+    document.getElementById('statItems').textContent = products.length;
   </script>
 </body>
-</html>
+  </html>
