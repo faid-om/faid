@@ -521,6 +521,7 @@
     }
     .cart-item { border: 1px solid var(--border); border-radius: 12px; padding: 11px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
     .delivery-box { border: 1px solid var(--border); border-radius: 14px; padding: 12px; background: var(--surface-soft); }
+    .pay-hint { margin-top: 6px; font-size: 0.78rem; color: var(--muted); }
     .route-preview { margin-top: 8px; padding: 8px 10px; border-radius: 10px; background: #fff; border: 1px dashed var(--primary); font-size: 0.82rem; color: var(--primary-dark); line-height: 1.55; }
 
     .toast {
@@ -749,6 +750,10 @@
       </div>
       <div id="cartItems" style="display:flex;flex-direction:column;gap:10px"></div>
       <div class="delivery-box">
+        <div style="margin-bottom:8px">
+          <label data-i18n="lblRecipientPhone">رقم المستلم للتواصل</label>
+          <input id="recipientPhone" type="tel" inputmode="tel" oninput="renderCart()" placeholder="+968 9xxxxxxx" />
+        </div>
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
           <strong style="font-size:.9rem" data-i18n="delivLocTitle">موقع التوصيل</strong>
           <button type="button" class="btn btn-outline btn-sm" onclick="detectCustomerLocation()" data-i18n="autoDetect">تحديد تلقائي</button>
@@ -759,6 +764,16 @@
           <option value="express|2.5" data-i18n="delivExpress">سريع بين الولايات (2.50 OMR)</option>
           <option value="pickup|0" data-i18n="delivPickup">استلام من الشركة (0.00 OMR)</option>
         </select>
+        <div style="margin-top:8px">
+          <label data-i18n="lblPayMethod">طريقة الدفع</label>
+          <select id="paymentMethod" onchange="renderCart()">
+            <option value="apple_pay" data-i18n="payApple">Apple Pay</option>
+            <option value="google_pay" data-i18n="payGoogle">Google Pay</option>
+            <option value="card" data-i18n="payCard">بطاقة / تحويل</option>
+            <option value="cod" data-i18n="payCod">الدفع عند الاستلام</option>
+          </select>
+          <div id="payHint" class="pay-hint"></div>
+        </div>
         <small id="locStatus" style="display:block;margin-top:6px;color:var(--muted)"></small>
         <div id="routePreview" class="route-preview hidden"></div>
       </div>
@@ -774,9 +789,9 @@
   <div id="toast" class="toast hidden"></div>
 
   <script>
-    const STORAGE_KEY = 'faid_products_v9';
-    const SETTINGS_KEY = 'faid_settings_v9';
-    const AUDIT_KEY = 'faid_audit_v9';
+    const STORAGE_KEY = 'faid_products_v10';
+    const SETTINGS_KEY = 'faid_settings_v10';
+    const AUDIT_KEY = 'faid_audit_v10';
     const ADMIN_EMAIL = 'admin@faid.om';
     const ADMIN_PASS = 'Faid@2026';
 
@@ -833,11 +848,21 @@
         loginBtn: 'دخول',
         loginErr: 'بيانات الدخول غير صحيحة.',
         cartDrawerTitle: 'السلة والتوصيل',
+        lblRecipientPhone: 'رقم المستلم للتواصل',
+        recipientPhonePh: '+968 9xxxxxxx',
         delivLocTitle: 'موقع التوصيل',
         custLocPh: 'مثال: عبري / مسقط',
         delivCourier: 'مندوب فايض (1.50 OMR)',
         delivExpress: 'سريع بين الولايات (2.50 OMR)',
         delivPickup: 'استلام من الشركة (0.00 OMR)',
+        lblPayMethod: 'طريقة الدفع',
+        payApple: 'Apple Pay',
+        payGoogle: 'Google Pay',
+        payCard: 'بطاقة / تحويل',
+        payCod: 'الدفع عند الاستلام',
+        payHintIos: 'مناسب لأجهزة iPhone (يُفضّل Apple Pay).',
+        payHintAndroid: 'مناسب لأجهزة Android (يُفضّل Google Pay).',
+        payHintOther: 'اختر وسيلة الدفع المناسبة لجهازك.',
         subTotal: 'المنتجات:',
         delivFee: 'التوصيل:',
         grandTotal: 'الإجمالي:',
@@ -846,8 +871,11 @@
         fromPrefix: 'من:',
         emptyCart: 'السلة فارغة.',
         routeLabel: 'المسار:',
+        phoneLabel: 'المستلم:',
+        payLabel: 'الدفع:',
         toLabel: 'إلى',
         noDest: 'لم يُحدد بعد',
+        noPhone: 'غير مدخل',
         blocked: 'محجوبة',
         highPrice: 'سعر مرتفع',
         updateBtn: 'تحديث',
@@ -875,6 +903,7 @@
         toastAdded: 'تمت الإضافة',
         toastPublished: 'تم النشر',
         toastPickFirst: 'اختر أو اكتب سلعة أولاً',
+        toastNeedPhone: 'أدخل رقم المستلم للتواصل',
         toastSaved: 'تم الحفظ',
         toastUpdated: 'تم التحديث',
         toastCopied: 'تم النسخ',
@@ -935,11 +964,21 @@
         loginBtn: 'Sign In',
         loginErr: 'Invalid credentials.',
         cartDrawerTitle: 'Cart & Delivery',
+        lblRecipientPhone: 'Recipient Contact Number',
+        recipientPhonePh: '+968 9xxxxxxx',
         delivLocTitle: 'Delivery Location',
         custLocPh: 'e.g. Ibri / Muscat',
         delivCourier: 'FAID Courier (1.50 OMR)',
         delivExpress: 'Intercity Express (2.50 OMR)',
         delivPickup: 'Company Pickup (0.00 OMR)',
+        lblPayMethod: 'Payment Method',
+        payApple: 'Apple Pay',
+        payGoogle: 'Google Pay',
+        payCard: 'Card / Transfer',
+        payCod: 'Cash on Delivery',
+        payHintIos: 'Best for iPhone (Apple Pay recommended).',
+        payHintAndroid: 'Best for Android (Google Pay recommended).',
+        payHintOther: 'Choose the payment option for your device.',
         subTotal: 'Subtotal:',
         delivFee: 'Delivery:',
         grandTotal: 'Total:',
@@ -948,8 +987,11 @@
         fromPrefix: 'From:',
         emptyCart: 'Your cart is empty.',
         routeLabel: 'Route:',
+        phoneLabel: 'Recipient:',
+        payLabel: 'Payment:',
         toLabel: 'to',
         noDest: 'Not set yet',
+        noPhone: 'Not entered',
         blocked: 'Blocked',
         highPrice: 'High Price',
         updateBtn: 'Update',
@@ -977,6 +1019,7 @@
         toastAdded: 'Added to cart',
         toastPublished: 'Items published',
         toastPickFirst: 'Pick or enter an item first',
+        toastNeedPhone: 'Enter recipient contact number',
         toastSaved: 'Settings saved',
         toastUpdated: 'Updated',
         toastCopied: 'Copied',
@@ -1018,6 +1061,22 @@
     let auditLog = JSON.parse(localStorage.getItem(AUDIT_KEY) || '["System ready — 20% fee"]');
     let cart = [];
 
+    function detectPlatformPayment() {
+      const ua = navigator.userAgent || '';
+      const isIos = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      const isAndroid = /Android/i.test(ua);
+      const paySelect = document.getElementById('paymentMethod');
+      if (isIos) {
+        paySelect.value = 'apple_pay';
+        document.getElementById('payHint').textContent = t('payHintIos');
+      } else if (isAndroid) {
+        paySelect.value = 'google_pay';
+        document.getElementById('payHint').textContent = t('payHintAndroid');
+      } else {
+        document.getElementById('payHint').textContent = t('payHintOther');
+      }
+    }
+
     function t(key) { return (I18N[lang] && I18N[lang][key]) || key; }
 
     function applyTranslations() {
@@ -1029,7 +1088,14 @@
       });
       document.getElementById('searchInput').placeholder = t('searchPh');
       document.getElementById('customItemsText').placeholder = t('customPh');
+      document.getElementById('recipientPhone').placeholder = t('recipientPhonePh');
       document.getElementById('customerLoc').placeholder = t('custLocPh');
+
+      const ua = navigator.userAgent || '';
+      const isIos = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      const isAndroid = /Android/i.test(ua);
+      document.getElementById('payHint').textContent =
+        isIos ? t('payHintIos') : isAndroid ? t('payHintAndroid') : t('payHintOther');
 
       const badge = document.getElementById('roleBadge');
       badge.textContent =
@@ -1348,6 +1414,11 @@
       renderCart();
     }
 
+    function payLabelText(val) {
+      const map = { apple_pay: t('payApple'), google_pay: t('payGoogle'), card: t('payCard'), cod: t('payCod') };
+      return map[val] || val;
+    }
+
     function renderCart() {
       const sub = cart.reduce((s, i) => s + i.price * i.qty, 0);
       const fee = cart.length ? Number(document.getElementById('deliveryMethod').value.split('|')[1] || 0) : 0;
@@ -1365,14 +1436,28 @@
       }).join('');
       const origins = [...new Set(cart.map(i => lang === 'ar' ? i.originAr : (i.originEn || i.originAr)))].join(' + ');
       const dest = (document.getElementById('customerLoc').value || '').trim() || t('noDest');
+      const phone = (document.getElementById('recipientPhone').value || '').trim() || t('noPhone');
+      const payVal = document.getElementById('paymentMethod').value;
       route.classList.remove('hidden');
-      route.innerHTML = `<strong>${t('routeLabel')}</strong> ${origins} ⬅️ ${t('toLabel')} ${dest}`;
+      route.innerHTML = `<strong>${t('routeLabel')}</strong> ${origins} ⬅️ ${t('toLabel')} ${dest}<br><strong>${t('phoneLabel')}</strong> <bdi>${phone}</bdi> • <strong>${t('payLabel')}</strong> ${payLabelText(payVal)}`;
     }
 
     function toggleCart(open) { document.getElementById('cartBackdrop').classList.toggle('hidden', !open); if (open) renderCart(); }
-    function checkoutDemo() { if (!cart.length) return; addAudit(`Order ${document.getElementById('cartTotal').textContent}`); cart = []; renderCart(); toggleCart(false); showToast(t('toastOrdered')); }
+
+    function checkoutDemo() {
+      if (!cart.length) return;
+      const phone = (document.getElementById('recipientPhone').value || '').trim();
+      if (!phone) return showToast(t('toastNeedPhone'));
+      const payVal = document.getElementById('paymentMethod').value;
+      addAudit(`Order ${document.getElementById('cartTotal').textContent} • ${phone} • ${payLabelText(payVal)}`);
+      cart = [];
+      renderCart();
+      toggleCart(false);
+      showToast(t('toastOrdered'));
+    }
 
     renderLogos();
+    detectPlatformPayment();
     applyTranslations();
     renderFilters();
     renderProducts();
