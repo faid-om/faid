@@ -6,36 +6,50 @@
   <title>فايض | FAID Marketplace</title>
   <style>
     :root {
-      --bg: #f3f7f4;
+      --bg: #eef5f0;
       --surface: #ffffff;
-      --surface-soft: #eef5f0;
+      --surface-soft: #f4f9f5;
       --primary: #14532d;
-      --primary-dark: #0f3d21;
+      --primary-dark: #0c361d;
       --accent: #ea580c;
       --accent-dark: #c2410c;
-      --text: #132a1e;
-      --muted: #52665b;
-      --border: #d7e3da;
-      --shadow: 0 10px 28px rgba(20, 83, 45, 0.08);
+      --text: #12281c;
+      --muted: #566b60;
+      --border: #d7e5dc;
+      --shadow: 0 18px 42px rgba(12, 54, 29, 0.09);
     }
 
     * { box-sizing: border-box; }
     bdi, .brand-ar { unicode-bidi: isolate; direction: rtl; }
 
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.55; transform: scale(1); }
+      50% { opacity: 0.85; transform: scale(1.06); }
+    }
+
     body {
       margin: 0;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top right, #e5f1e8 0%, var(--bg) 55%);
+      background:
+        radial-gradient(circle at 12% 12%, rgba(234, 88, 12, 0.11), transparent 34%),
+        radial-gradient(circle at 88% 18%, rgba(20, 83, 45, 0.14), transparent 38%),
+        var(--bg);
       color: var(--text);
       min-height: 100vh;
+      overflow-x: hidden;
     }
 
     header {
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(20, 83, 45, 0.96);
-      backdrop-filter: blur(10px);
+      background: rgba(12, 54, 29, 0.94);
+      backdrop-filter: blur(12px);
       color: #fff;
       padding: 12px 18px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.12);
@@ -60,14 +74,22 @@
       cursor: pointer;
     }
 
-    .brand-badge {
-      width: 36px;
-      height: 36px;
-      border-radius: 11px;
-      background: var(--accent);
-      display: grid;
-      place-items: center;
-      box-shadow: 0 4px 12px rgba(234, 88, 12, 0.35);
+    .brand-logo-wrap {
+      height: 40px;
+      padding: 4px 8px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .brand-logo-wrap svg {
+      height: 100%;
+      width: auto;
+      display: block;
     }
 
     .nav-actions {
@@ -82,17 +104,19 @@
       align-items: center;
       gap: 6px;
       border: none;
-      border-radius: 10px;
+      border-radius: 11px;
       padding: 9px 14px;
       font-weight: 700;
       font-size: 0.9rem;
       cursor: pointer;
       background: var(--accent);
       color: #fff;
-      transition: transform 0.15s ease, background 0.15s ease;
+      transition: transform 0.16s ease, background 0.16s ease;
     }
 
     .btn:hover { background: var(--accent-dark); transform: translateY(-1px); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
     .btn-ghost {
       background: rgba(255, 255, 255, 0.12);
       color: #fff;
@@ -104,13 +128,9 @@
       color: var(--primary);
       border: 1.5px solid var(--primary);
     }
-    .btn-outline:hover { background: var(--surface-soft); }
-    .btn-danger {
-      background: #fee2e2;
-      color: #991b1b;
-      border: 1px solid #fecaca;
-    }
-    .btn-sm { padding: 7px 11px; font-size: 0.82rem; border-radius: 8px; }
+    .btn-warn { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+    .btn-danger { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+    .btn-sm { padding: 7px 11px; font-size: 0.82rem; border-radius: 9px; }
 
     .role-pill {
       background: #dcfce7;
@@ -123,90 +143,168 @@
 
     .wrap {
       max-width: 1120px;
-      margin: 24px auto 56px;
+      margin: 28px auto 88px;
       padding: 0 16px;
     }
 
     .hidden { display: none !important; }
 
     .hero {
-      background: var(--surface);
+      position: relative;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
       border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 28px 22px;
+      border-radius: 28px;
+      padding: 36px 24px 30px;
       box-shadow: var(--shadow);
       text-align: center;
+      overflow: hidden;
     }
 
-    .hero h1 {
-      margin: 10px 0 8px;
-      font-size: clamp(1.5rem, 3vw, 2.2rem);
+    .hero-orb {
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      filter: blur(42px);
+      pointer-events: none;
+      animation: pulseGlow 6s ease-in-out infinite;
+    }
+
+    .hero-orb.one { top: -80px; inset-inline-start: -60px; background: rgba(20, 83, 45, 0.16); }
+    .hero-orb.two { bottom: -90px; inset-inline-end: -60px; background: rgba(234, 88, 12, 0.16); }
+
+    .hero-logo {
+      position: relative;
+      width: min(260px, 84vw);
+      height: 92px;
+      margin: 0 auto 14px;
+      padding: 10px 16px;
+      border-radius: 24px;
+      background: #ffffff;
+      border: 2px solid var(--border);
+      box-shadow: 0 14px 28px rgba(12, 54, 29, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      animation: floatY 4.2s ease-in-out infinite;
+    }
+
+    .hero-logo svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .tag {
+      position: relative;
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #e7f3eb;
       color: var(--primary-dark);
     }
 
-    .hero p {
-      margin: 0 auto 22px;
-      max-width: 640px;
-      color: var(--muted);
-      line-height: 1.65;
+    .tag-blocked { background: #fee2e2; color: #991b1b; }
+    .tag-flagged { background: #fef3c7; color: #92400e; }
+
+    .hero h1 {
+      position: relative;
+      margin: 12px 0 8px;
+      font-size: clamp(1.7rem, 3.6vw, 2.5rem);
+      color: var(--primary-dark);
+      letter-spacing: -0.02em;
     }
 
-    .role-cards {
+    .hero-lead {
+      position: relative;
+      margin: 0 auto 26px;
+      max-width: 520px;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .floating-tabs {
+      position: relative;
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-      margin-top: 12px;
+      gap: 18px;
       text-align: start;
     }
 
-    .role-card {
-      background: var(--surface-soft);
-      border: 2px solid transparent;
-      border-radius: 18px;
-      padding: 20px;
-      cursor: pointer;
-      transition: all 0.18s ease;
-    }
-
-    .role-card:hover {
-      border-color: var(--primary);
+    .float-tab {
+      position: relative;
       background: #fff;
-      box-shadow: var(--shadow);
-      transform: translateY(-2px);
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      padding: 22px;
+      cursor: pointer;
+      box-shadow: 0 12px 26px rgba(12, 54, 29, 0.07);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      animation: floatY 5s ease-in-out infinite;
     }
 
-    .role-card.biz:hover { border-color: var(--accent); }
+    .float-tab.biz { animation-delay: 1.1s; }
 
-    .role-icon {
-      width: 46px;
-      height: 46px;
-      border-radius: 13px;
+    .float-tab:hover {
+      transform: translateY(-8px);
+      border-color: var(--primary);
+      box-shadow: 0 20px 36px rgba(12, 54, 29, 0.14);
+    }
+
+    .float-tab.biz:hover { border-color: var(--accent); }
+
+    .tab-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .tab-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
       display: grid;
       place-items: center;
       background: var(--primary);
       color: #fff;
-      margin-bottom: 12px;
     }
 
-    .role-card.biz .role-icon { background: var(--accent); }
+    .float-tab.biz .tab-icon { background: var(--accent); }
+
+    .tab-arrow {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      background: var(--surface-soft);
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
 
     .stats {
+      position: relative;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
       gap: 12px;
-      margin-top: 20px;
+      margin-top: 24px;
     }
 
     .stat {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 14px;
       text-align: center;
     }
 
-    .stat strong { display: block; font-size: 1.35rem; color: var(--primary); }
-    .stat span { font-size: 0.84rem; color: var(--muted); }
+    .stat strong { display: block; font-size: 1.3rem; color: var(--primary); }
+    .stat span { font-size: 0.82rem; color: var(--muted); }
 
     .toolbar {
       display: flex;
@@ -257,22 +355,7 @@
       gap: 12px;
     }
 
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .tag {
-      font-size: 0.76rem;
-      font-weight: 700;
-      padding: 4px 9px;
-      border-radius: 999px;
-      background: var(--surface-soft);
-      color: var(--primary);
-    }
-
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .origin-badge {
       display: inline-flex;
       align-items: center;
@@ -285,13 +368,12 @@
       border-radius: 8px;
       margin-top: 6px;
     }
-
     .cond { font-size: 0.76rem; color: var(--muted); font-weight: 600; }
     .price-row { display: flex; align-items: baseline; gap: 8px; margin-top: 8px; }
     .price { font-size: 1.15rem; font-weight: 800; color: var(--primary-dark); }
     .old-price { font-size: 0.85rem; color: #94a3b8; text-decoration: line-through; }
 
-    .biz-layout {
+    .biz-layout, .admin-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
       gap: 18px;
@@ -322,16 +404,9 @@
       color: var(--text);
       font-family: inherit;
     }
-
     textarea { min-height: 82px; resize: vertical; }
 
-    .preset-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 10px 0 14px;
-    }
-
+    .preset-grid { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; }
     .preset-btn {
       border: 1.5px solid var(--border);
       background: var(--surface-soft);
@@ -342,34 +417,84 @@
       font-weight: 700;
       cursor: pointer;
     }
+    .preset-btn.selected { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-    .preset-btn.selected {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
+    .profit-box {
+      margin-top: 14px;
+      background: #f0fdf4;
+      border: 1.5px solid #86efac;
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .profit-row { display: flex; justify-content: space-between; align-items: center; padding: 5px 0; font-size: 0.9rem; }
+    .profit-row.net {
+      border-top: 1px dashed #4ade80;
+      margin-top: 6px;
+      padding-top: 8px;
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--primary-dark);
     }
 
     .my-item {
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
       margin-bottom: 10px;
       background: var(--surface-soft);
     }
 
-    .drawer-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.45);
-      z-index: 50;
+    .admin-item {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: var(--surface);
       display: flex;
-      justify-content: flex-end;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .admin-item.is-blocked { background: #fef2f2; border-color: #fecaca; }
+    .admin-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .mini-price-input { width: 92px; padding: 7px 9px; font-weight: 700; }
+
+    .audit-item {
+      font-size: 0.82rem;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
     }
 
+    .staff-dock {
+      position: fixed;
+      bottom: 16px;
+      inset-inline-start: 16px;
+      z-index: 35;
+      background: rgba(12, 54, 29, 0.92);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+    }
+
+    .modal-backdrop, .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      z-index: 50;
+      display: flex;
+    }
+    .modal-backdrop { align-items: center; justify-content: center; padding: 16px; }
+    .modal-card { width: min(410px, 100%); background: var(--surface); border-radius: 18px; padding: 22px; }
+    .drawer-backdrop { justify-content: flex-end; }
     .drawer {
       width: min(430px, 100%);
       height: 100%;
@@ -380,34 +505,9 @@
       gap: 12px;
       overflow-y: auto;
     }
-
-    .cart-item {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 11px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .delivery-box {
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-      background: var(--surface-soft);
-    }
-
-    .route-preview {
-      margin-top: 8px;
-      padding: 8px 10px;
-      border-radius: 10px;
-      background: #fff;
-      border: 1px dashed var(--primary);
-      font-size: 0.82rem;
-      color: var(--primary-dark);
-      line-height: 1.55;
-    }
+    .cart-item { border: 1px solid var(--border); border-radius: 12px; padding: 11px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .delivery-box { border: 1px solid var(--border); border-radius: 14px; padding: 12px; background: var(--surface-soft); }
+    .route-preview { margin-top: 8px; padding: 8px 10px; border-radius: 10px; background: #fff; border: 1px dashed var(--primary); font-size: 0.82rem; color: var(--primary-dark); line-height: 1.55; }
 
     .toast {
       position: fixed;
@@ -421,7 +521,6 @@
       font-weight: 700;
       font-size: 0.9rem;
       z-index: 70;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
     }
   </style>
 </head>
@@ -429,25 +528,16 @@
   <header>
     <div class="nav-inner">
       <div class="brand" onclick="openRoleGate()">
-        <span class="brand-badge" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/>
-            <path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>
-          </svg>
-        </span>
-        <span><bdi class="brand-ar">فايض</bdi> | FAID</span>
+        <span class="brand-logo-wrap" id="headerLogoBox"></span>
+        <span style="opacity:.92"><bdi class="brand-ar">فايض</bdi></span>
       </div>
 
       <div class="nav-actions">
-        <span id="roleBadge" class="role-pill" data-i18n="roleUnset">اختر دورك</span>
-        <button class="btn btn-ghost btn-sm" onclick="openRoleGate()" data-i18n="switchRole">تبديل الدور</button>
+        <span id="roleBadge" class="role-pill">اختر دورك</span>
+        <button class="btn btn-ghost btn-sm" onclick="openRoleGate()">الرئيسية</button>
         <button class="btn btn-ghost btn-sm" onclick="toggleLang()">EN / عربي</button>
         <button class="btn btn-sm" onclick="toggleCart(true)">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
-            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
-          </svg>
-          <span data-i18n="cart">السلة</span> (<span id="cartCount">0</span>)
+          السلة (<span id="cartCount">0</span>)
         </button>
       </div>
     </div>
@@ -455,61 +545,64 @@
 
   <main class="wrap">
     <section id="roleGate" class="hero">
-      <span class="tag" data-i18n="badge">سوق الفائض التجاري في عُمان</span>
-      <h1 data-i18n="heroTitle">أعطِ المنتجات الفائضة فرصة ثانية</h1>
-      <p data-i18n="heroSub">
-        في كل مرة تفتح فيها المنصة أو تبدّل الدور، يمكنك اختيار الدخول كـ <strong>زبون</strong> لتصفح العروض وتحديد موقع التوصيل، أو كـ <strong>شركة</strong> لإضافة السلع الموجودة عندك.
-      </p>
+      <div class="hero-orb one"></div>
+      <div class="hero-orb two"></div>
 
-      <div class="role-cards">
-        <div class="role-card" onclick="selectRole('customer')">
-          <div class="role-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
-              <line x1="3" y1="6" x2="21" y2="6"/>
-              <path d="M16 10a4 4 0 0 1-8 0"/>
-            </svg>
+      <div class="hero-logo" id="heroLogoBox"></div>
+      <span class="tag">سوق الفائض الذكي • عُمان</span>
+      <h1><bdi class="brand-ar">فايض</bdi></h1>
+      <p class="hero-lead">إعادة تدوير الفائض التجاري بسرعة وشفافية.</p>
+
+      <div class="floating-tabs">
+        <div class="float-tab" onclick="selectRole('customer')">
+          <div class="tab-head">
+            <div class="tab-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+                <line x1="3" y1="6" x2="21" y2="6"/>
+                <path d="M16 10a4 4 0 0 1-8 0"/>
+              </svg>
+            </div>
+            <span class="tab-arrow">←</span>
           </div>
-          <h3 style="margin:0 0 6px" data-i18n="custCardTitle">أنا زبون (Customer)</h3>
-          <p style="margin:0;color:var(--muted);font-size:.92rem" data-i18n="custCardDesc">
-            تصفح المنتجات الفائضة، حدّد موقعك تلقائياً، واطلب التوصيل من موقع الشركة لباب بيتك.
-          </p>
+          <h3 style="margin:0 0 4px">زبون</h3>
+          <p style="margin:0;color:var(--muted);font-size:.9rem">تصفح العروض والتوصيل</p>
         </div>
 
-        <div class="role-card biz" onclick="selectRole('business')">
-          <div class="role-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <rect x="2" y="7" width="20" height="14" rx="2"/>
-              <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
-            </svg>
+        <div class="float-tab biz" onclick="selectRole('business')">
+          <div class="tab-head">
+            <div class="tab-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <rect x="2" y="7" width="20" height="14" rx="2"/>
+                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+              </svg>
+            </div>
+            <span class="tab-arrow">←</span>
           </div>
-          <h3 style="margin:0 0 6px" data-i18n="bizCardTitle">أنا شركة (Business)</h3>
-          <p style="margin:0;color:var(--muted);font-size:.92rem" data-i18n="bizCardDesc">
-            اختر السلع الجاهزة الموجودة عندك أو اكتبها يدوياً وحدّد مقر انطلاق الشحنة.
-          </p>
+          <h3 style="margin:0 0 4px">شركة</h3>
+          <p style="margin:0;color:var(--muted);font-size:.9rem">عرض الفائض وحساب الربح</p>
         </div>
       </div>
 
       <div class="stats">
-        <div class="stat"><strong id="statItems">8</strong><span data-i18n="statItems">منتج فائض نشط</span></div>
-        <div class="stat"><strong>45%</strong><span data-i18n="statSave">متوسط التوفير</span></div>
-        <div class="stat"><strong>20%</strong><span data-i18n="statFee">عمولة المنصة</span></div>
-        <div class="stat"><strong>OMR</strong><span data-i18n="statCurr">العملة المعتمدة</span></div>
+        <div class="stat"><strong id="statItems">8</strong><span>منتج نشط</span></div>
+        <div class="stat"><strong id="statBizShare">80%</strong><span>ربح الشركة</span></div>
+        <div class="stat"><strong id="statFee">20%</strong><span>عمولة فايض</span></div>
+        <div class="stat"><strong>OMR</strong><span>العملة</span></div>
       </div>
     </section>
 
     <section id="customerView" class="hidden">
       <div class="toolbar">
         <div>
-          <h2 style="margin:0" data-i18n="custTitle">المنتجات الفائضة المتاحة</h2>
-          <small style="color:var(--muted)" data-i18n="custHint">تظهر على كل سلعة نقطة انطلاق الشحنة (موقع الشركة البائعة)</small>
+          <h2 style="margin:0">المنتجات الفائضة</h2>
+          <small style="color:var(--muted)">نقطة انطلاق الشحنة ظاهرة على كل منتج</small>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <input id="searchInput" class="search-input" oninput="renderProducts()" placeholder="ابحث عن منتج..." />
-          <button class="btn btn-outline btn-sm" onclick="selectRole('business')" data-i18n="goBiz">واجهة الشركة</button>
+          <input id="searchInput" class="search-input" oninput="renderProducts()" placeholder="ابحث عن منتج أو مدينة..." />
+          <button class="btn btn-outline btn-sm" onclick="selectRole('business')">شركة</button>
         </div>
       </div>
-
       <div class="filters" id="categoryFilters"></div>
       <div class="grid" id="productsGrid"></div>
     </section>
@@ -517,32 +610,31 @@
     <section id="businessView" class="hidden">
       <div class="toolbar">
         <div>
-          <h2 style="margin:0" data-i18n="bizTitle">إدارة سلع الشركة الفائضة</h2>
-          <small style="color:var(--muted)" data-i18n="bizHint">حدّد موقع شركتك والسلع الموجودة عندك — عمولة المنصة 20%</small>
+          <h2 style="margin:0">لوحة الشركة وحاسبة الربح</h2>
+          <small style="color:var(--muted)" id="bizHintText">عمولة فايض 20% وصافي ربح الشركة 80%</small>
         </div>
-        <button class="btn btn-outline btn-sm" onclick="selectRole('customer')" data-i18n="goCust">واجهة الزبون</button>
+        <button class="btn btn-outline btn-sm" onclick="selectRole('customer')">زبون</button>
       </div>
 
       <div class="biz-layout">
         <div class="form-card">
-          <h3 style="margin:0 0 6px" data-i18n="quickPickTitle">1. اختر السلع الموجودة عندك</h3>
-          <small style="color:var(--muted)" data-i18n="quickPickHint">اضغط على أي سلعة لتحديدها، ثم انشرها دفعة واحدة</small>
+          <h3 style="margin:0 0 6px">1. اختر السلع الموجودة عندك</h3>
           <div class="preset-grid" id="presetChips"></div>
 
-          <label data-i18n="customListLbl">2. أو اكتب السلع الموجودة عندك (كل سلعة في سطر أو بفاصلة)</label>
-          <textarea id="customItemsText" placeholder="مثال: كراتين شحن، طابعات حرارية&#10;مكاتب استقبال"></textarea>
+          <label>2. أو اكتب السلع الموجودة عندك</label>
+          <textarea id="customItemsText" placeholder="كراتين شحن، طابعات حرارية"></textarea>
 
           <div style="margin-top:12px">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px">
-              <label style="margin:0" data-i18n="bizLocLbl">3. موقع الشركة (من وين تطلع الشحنة؟)</label>
-              <button type="button" class="btn btn-outline btn-sm" onclick="detectBusinessLocation()" data-i18n="detectBtn">تحديد تلقائي</button>
+              <label style="margin:0">3. موقع الشركة (نقطة الانطلاق)</label>
+              <button type="button" class="btn btn-outline btn-sm" onclick="detectBusinessLocation()">تحديد تلقائي</button>
             </div>
-            <input id="bizLocation" value="عبري - المنطقة الصناعية" placeholder="مثال: عبري / مسقط - غلا" />
+            <input id="bizLocation" value="عبري - المنطقة الصناعية" />
           </div>
 
           <div class="form-grid" style="margin-top:12px">
             <div>
-              <label data-i18n="lblCat">الفئة</label>
+              <label>الفئة</label>
               <select id="pCat">
                 <option value="packaging">تغليف وتخزين</option>
                 <option value="office">أثاث ومكاتب</option>
@@ -551,7 +643,7 @@
               </select>
             </div>
             <div>
-              <label data-i18n="lblCond">الحالة</label>
+              <label>الحالة</label>
               <select id="pCond">
                 <option value="newBox">جديد بكرتونه</option>
                 <option value="likeNew">شبه جديد</option>
@@ -559,74 +651,108 @@
               </select>
             </div>
             <div>
-              <label data-i18n="lblPrice">السعر الحالي (OMR)</label>
-              <input id="pPrice" type="number" min="0.5" step="0.5" value="10" />
+              <label>سعر البيع (OMR)</label>
+              <input id="pPrice" type="number" min="0.5" step="0.5" value="10" oninput="updateProfitPreview()" />
             </div>
             <div>
-              <label data-i18n="lblOldPrice">السعر الأصلي (OMR)</label>
+              <label>السعر الأصلي (OMR)</label>
               <input id="pOldPrice" type="number" min="0.5" step="0.5" value="18" />
             </div>
           </div>
 
-          <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
-            <button class="btn" onclick="publishSelectedAndCustom()" data-i18n="btnPublishBatch">نشر السلع المختارة والمكتوبة</button>
-            <button class="btn btn-outline" onclick="resetDemoData()" data-i18n="btnReset">استعادة الافتراضي</button>
+          <div class="profit-box">
+            <div class="profit-row"><span>سعر العرض:</span><strong id="calcSellVal">10.00 OMR</strong></div>
+            <div class="profit-row" style="color:#b45309"><span id="calcFeeLbl">استقطاع فايض (20%):</span><strong id="calcFeeVal">- 2.00 OMR</strong></div>
+            <div class="profit-row net"><span id="calcNetLbl">صافي ربحك (80%):</span><strong id="calcNetVal">8.00 OMR</strong></div>
           </div>
+
+          <button class="btn" style="margin-top:14px" onclick="publishSelectedAndCustom()">نشر السلع</button>
         </div>
 
         <div class="form-card">
-          <h3 style="margin:0 0 10px" data-i18n="myStockTitle">السلع المعروضة حالياً في السوق</h3>
+          <h3 style="margin:0 0 8px">سلع الشركة والأرباح</h3>
+          <div id="bizTotalsSummary" class="profit-box" style="margin:0 0 12px"></div>
           <div id="companyStockList"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="adminView" class="hidden">
+      <div class="toolbar">
+        <div>
+          <h2 style="margin:0">إدارة فايض (الستاف)</h2>
+          <small style="color:var(--muted)">تخفيض الأسعار • حجب السلع والمواقع • تعديل العمولة</small>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-outline btn-sm" onclick="exportSnapshot()">تصدير JSON</button>
+          <button class="btn btn-outline btn-sm" onclick="resetDemoData()">استعادة الافتراضي</button>
+          <button class="btn btn-danger btn-sm" onclick="logoutAdmin()">خروج</button>
+        </div>
+      </div>
+
+      <div class="stats" style="margin-bottom:18px" id="adminStatsBox"></div>
+      <div class="admin-grid">
+        <div class="form-card">
+          <h3 style="margin:0 0 10px">إعدادات العمولة والسقف السعري</h3>
+          <div class="form-grid">
+            <div><label>العمولة (%)</label><input id="adminCommInput" type="number" min="0" max="60" value="20" /></div>
+            <div><label>سقف السعر (OMR)</label><input id="adminCapInput" type="number" min="1" value="100" /></div>
+          </div>
+          <button class="btn btn-primary btn-sm" style="margin-top:10px" onclick="saveAdminSettings()">حفظ</button>
+          <hr style="border:none;border-top:1px solid var(--border);margin:16px 0" />
+          <div id="adminItemsList"></div>
+        </div>
+        <div class="form-card">
+          <h3 style="margin:0 0 10px">سجل الإجراءات</h3>
+          <div id="auditLogBox"></div>
         </div>
       </div>
     </section>
   </main>
 
+  <button class="staff-dock" onclick="openAdminGate()">🔐 الستاف</button>
+
+  <div id="adminLoginModal" class="modal-backdrop hidden" onclick="if(event.target===this)closeAdminModal()">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <h3 style="margin:0">دخول ستاف فايض</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeAdminModal()">✕</button>
+      </div>
+      <label>البريد الإلكتروني</label>
+      <input id="adminEmailInput" type="email" placeholder="admin@faid.om" style="margin-bottom:10px" />
+      <label>كلمة المرور</label>
+      <input id="adminPassInput" type="password" placeholder="••••••••" style="margin-bottom:12px" />
+      <small id="adminLoginError" style="display:block;color:#b91c1c;margin-bottom:10px"></small>
+      <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="submitAdminLogin()">دخول</button>
+    </div>
+  </div>
+
   <div id="cartBackdrop" class="drawer-backdrop hidden" onclick="if(event.target===this)toggleCart(false)">
     <aside class="drawer">
       <div style="display:flex;justify-content:space-between;align-items:center">
-        <h3 style="margin:0" data-i18n="cartTitle">سلة المشتريات والتوصيل</h3>
+        <h3 style="margin:0">السلة والتوصيل</h3>
         <button class="btn btn-outline btn-sm" onclick="toggleCart(false)">✕</button>
       </div>
-
       <div id="cartItems" style="display:flex;flex-direction:column;gap:10px"></div>
-
       <div class="delivery-box">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
-          <strong style="font-size:.92rem" data-i18n="delivTitle">موقع الزبون وجهات التوصيل</strong>
-          <button type="button" class="btn btn-outline btn-sm" onclick="detectCustomerLocation()" data-i18n="detectBtn">تحديد تلقائي</button>
+          <strong style="font-size:.9rem">موقع التوصيل</strong>
+          <button type="button" class="btn btn-outline btn-sm" onclick="detectCustomerLocation()">تحديد تلقائي</button>
         </div>
-
-        <label style="font-size:.82rem" data-i18n="custLocLbl">موقعك (تلقائي عبر GPS أو اكتب منطقتك)</label>
-        <input id="customerLoc" oninput="renderCart()" placeholder="مثال: عبري - المرتفع / مسقط - الخوير" style="margin-bottom:8px" />
-
-        <label style="font-size:.82rem" data-i18n="delivMethodLbl">طريقة التوصيل</label>
+        <input id="customerLoc" oninput="renderCart()" placeholder="مثال: عبري / مسقط" style="margin-bottom:8px" />
         <select id="deliveryMethod" onchange="renderCart()">
-          <option value="courier|1.5">توصيل مندوب فايض لباب البيت (1.50 OMR)</option>
-          <option value="express|2.5">توصيل سريع بين الولايات (2.50 OMR)</option>
-          <option value="pickup|0">استلام مباشر من موقع الشركة (0.00 OMR)</option>
+          <option value="courier|1.5">مندوب فايض (1.50 OMR)</option>
+          <option value="express|2.5">سريع بين الولايات (2.50 OMR)</option>
+          <option value="pickup|0">استلام من الشركة (0.00 OMR)</option>
         </select>
-
         <small id="locStatus" style="display:block;margin-top:6px;color:var(--muted)"></small>
         <div id="routePreview" class="route-preview hidden"></div>
       </div>
-
       <div style="border-top:1px solid var(--border);padding-top:12px;margin-top:auto">
-        <div style="display:flex;justify-content:space-between;font-size:.88rem;color:var(--muted);margin-bottom:4px">
-          <span data-i18n="subTotal">قيمة المنتجات</span>
-          <span id="cartSubTotal">0.00 OMR</span>
-        </div>
-        <div style="display:flex;justify-content:space-between;font-size:.88rem;color:var(--muted);margin-bottom:8px">
-          <span data-i18n="delivFee">رسوم التوصيل</span>
-          <span id="cartDelivFee">0.00 OMR</span>
-        </div>
-        <div style="display:flex;justify-content:space-between;font-weight:800;font-size:1.05rem;margin-bottom:10px">
-          <span data-i18n="total">الإجمالي النهائي</span>
-          <span id="cartTotal">0.00 OMR</span>
-        </div>
-        <button class="btn" style="width:100%;justify-content:center" onclick="checkoutDemo()" data-i18n="checkout">
-          تأكيد الطلب والتوصيل (تجريبي)
-        </button>
+        <div class="profit-row"><span>المنتجات:</span><strong id="cartSubTotal">0.00 OMR</strong></div>
+        <div class="profit-row"><span>التوصيل:</span><strong id="cartDelivFee">0.00 OMR</strong></div>
+        <div class="profit-row net"><span>الإجمالي:</span><strong id="cartTotal">0.00 OMR</strong></div>
+        <button class="btn" style="width:100%;justify-content:center;margin-top:8px" onclick="checkoutDemo()">تأكيد الطلب</button>
       </div>
     </aside>
   </div>
@@ -634,16 +760,21 @@
   <div id="toast" class="toast hidden"></div>
 
   <script>
-    const STORAGE_KEY = 'faid_products_v3';
+    const STORAGE_KEY = 'faid_products_v7';
+    const SETTINGS_KEY = 'faid_settings_v7';
+    const AUDIT_KEY = 'faid_audit_v7';
+    const ADMIN_EMAIL = 'admin@faid.om';
+    const ADMIN_PASS = 'Faid@2026';
+
     const DEFAULT_ITEMS = [
-      { id: 1, nameAr: 'صناديق تغليف كرتونية (50 قطعة)', nameEn: 'Packaging Boxes (50 pcs)', cat: 'packaging', cond: 'newBox', price: 5, oldPrice: 9, originAr: 'عبري - المنطقة الصناعية', originEn: 'Ibri Industrial Area' },
-      { id: 2, nameAr: 'كرسي مكتبي مريح', nameEn: 'Ergonomic Office Chair', cat: 'office', cond: 'likeNew', price: 12, oldPrice: 24, originAr: 'مسقط - غلا', originEn: 'Muscat - Ghala' },
-      { id: 3, nameAr: 'لابتوب أعمال مجدد', nameEn: 'Refurbished Business Laptop', cat: 'tech', cond: 'likeNew', price: 85, oldPrice: 140, originAr: 'مسقط - الخوير', originEn: 'Muscat - Al Khuwair' },
-      { id: 4, nameAr: 'حاويات تخزين شفافة', nameEn: 'Clear Storage Bins', cat: 'packaging', cond: 'surplus', price: 3, oldPrice: 6, originAr: 'عبري - السوق', originEn: 'Ibri Market' },
-      { id: 5, nameAr: 'رف معدني متعدد الطبقات', nameEn: 'Multi-Tier Metal Rack', cat: 'office', cond: 'newBox', price: 18, oldPrice: 32, originAr: 'صحار - المنطقة الصناعية', originEn: 'Sohar Industrial' },
-      { id: 6, nameAr: 'شاشة عرض 24 بوصة', nameEn: '24-inch Display Monitor', cat: 'tech', cond: 'surplus', price: 42, oldPrice: 70, originAr: 'نزوى - فرق', originEn: 'Nizwa - Firq' },
-      { id: 7, nameAr: 'كشافات LED للمستودعات', nameEn: 'Warehouse LED Floodlights', cat: 'lighting', cond: 'newBox', price: 14, oldPrice: 25, originAr: 'عبري - المنطقة الصناعية', originEn: 'Ibri Industrial Area' },
-      { id: 8, nameAr: 'ماسح باركود لاسلكي', nameEn: 'Wireless Barcode Scanner', cat: 'tech', cond: 'likeNew', price: 19, oldPrice: 35, originAr: 'مسقط - السيب', originEn: 'Muscat - Seeb' }
+      { id: 1, nameAr: 'صناديق تغليف كرتونية (50 قطعة)', nameEn: 'Packaging Boxes (50 pcs)', cat: 'packaging', cond: 'newBox', price: 5, oldPrice: 9, originAr: 'عبري - المنطقة الصناعية', blocked: false },
+      { id: 2, nameAr: 'كرسي مكتبي مريح', nameEn: 'Ergonomic Office Chair', cat: 'office', cond: 'likeNew', price: 12, oldPrice: 24, originAr: 'مسقط - غلا', blocked: false },
+      { id: 3, nameAr: 'لابتوب أعمال مجدد', nameEn: 'Refurbished Business Laptop', cat: 'tech', cond: 'likeNew', price: 85, oldPrice: 140, originAr: 'مسقط - الخوير', blocked: false },
+      { id: 4, nameAr: 'حاويات تخزين شفافة', nameEn: 'Clear Storage Bins', cat: 'packaging', cond: 'surplus', price: 3, oldPrice: 6, originAr: 'عبري - السوق', blocked: false },
+      { id: 5, nameAr: 'رف معدني متعدد الطبقات', nameEn: 'Multi-Tier Metal Rack', cat: 'office', cond: 'newBox', price: 18, oldPrice: 32, originAr: 'صحار - المنطقة الصناعية', blocked: false },
+      { id: 6, nameAr: 'شاشة عرض 24 بوصة', nameEn: '24-inch Display Monitor', cat: 'tech', cond: 'surplus', price: 42, oldPrice: 70, originAr: 'نزوى - فرق', blocked: false },
+      { id: 7, nameAr: 'كشافات LED للمستودعات', nameEn: 'Warehouse LED Floodlights', cat: 'lighting', cond: 'newBox', price: 14, oldPrice: 25, originAr: 'عبري - المنطقة الصناعية', blocked: false },
+      { id: 8, nameAr: 'ماسح باركود لاسلكي', nameEn: 'Wireless Barcode Scanner', cat: 'tech', cond: 'likeNew', price: 19, oldPrice: 35, originAr: 'مسقط - السيب', blocked: false }
     ];
 
     const PRESET_GOODS = [
@@ -656,140 +787,63 @@
       { key: 'lights', ar: 'وحدات إضاءة LED', en: 'LED Lights', cat: 'lighting', price: 11, oldPrice: 19 }
     ];
 
-    const I18N = {
-      ar: {
-        badge: 'سوق الفائض التجاري في عُمان',
-        heroTitle: 'أعطِ المنتجات الفائضة فرصة ثانية',
-        heroSub: 'في كل مرة تفتح فيها المنصة أو تبدّل الدور، يمكنك اختيار الدخول كـ زبون لتصفح العروض وتحديد موقع التوصيل، أو كـ شركة لإضافة السلع الموجودة عندك.',
-        custCardTitle: 'أنا زبون (Customer)',
-        custCardDesc: 'تصفح المنتجات الفائضة، حدّد موقعك تلقائياً، واطلب التوصيل من موقع الشركة لباب بيتك.',
-        bizCardTitle: 'أنا شركة (Business)',
-        bizCardDesc: 'اختر السلع الجاهزة الموجودة عندك أو اكتبها يدوياً وحدّد مقر انطلاق الشحنة.',
-        statItems: 'منتج فائض نشط',
-        statSave: 'متوسط التوفير',
-        statFee: 'عمولة المنصة',
-        statCurr: 'العملة المعتمدة',
-        switchRole: 'تبديل الدور',
-        roleUnset: 'اختر دورك',
-        roleCust: 'وضع الزبون',
-        roleBiz: 'وضع الشركة',
-        cart: 'السلة',
-        cartTitle: 'سلة المشتريات والتوصيل',
-        subTotal: 'قيمة المنتجات',
-        delivFee: 'رسوم التوصيل',
-        total: 'الإجمالي النهائي',
-        checkout: 'تأكيد الطلب والتوصيل (تجريبي)',
-        custTitle: 'المنتجات الفائضة المتاحة',
-        custHint: 'تظهر على كل سلعة نقطة انطلاق الشحنة (موقع الشركة البائعة)',
-        bizTitle: 'إدارة سلع الشركة الفائضة',
-        bizHint: 'حدّد موقع شركتك والسلع الموجودة عندك — عمولة المنصة 20%',
-        goBiz: 'واجهة الشركة',
-        goCust: 'واجهة الزبون',
-        quickPickTitle: '1. اختر السلع الموجودة عندك',
-        quickPickHint: 'اضغط على أي سلعة لتحديدها، ثم انشرها دفعة واحدة',
-        customListLbl: '2. أو اكتب السلع الموجودة عندك (كل سلعة في سطر أو بفاصلة)',
-        bizLocLbl: '3. موقع الشركة (من وين تطلع الشحنة؟)',
-        detectBtn: 'تحديد تلقائي',
-        lblCat: 'الفئة',
-        lblCond: 'الحالة',
-        lblPrice: 'السعر الحالي (OMR)',
-        lblOldPrice: 'السعر الأصلي (OMR)',
-        btnPublishBatch: 'نشر السلع المختارة والمكتوبة',
-        btnReset: 'استعادة الافتراضي',
-        myStockTitle: 'السلع المعروضة حالياً في السوق',
-        delivTitle: 'موقع الزبون وجهات التوصيل',
-        custLocLbl: 'موقعك (تلقائي عبر GPS أو اكتب منطقتك)',
-        delivMethodLbl: 'طريقة التوصيل',
-        addCart: 'أضف للسلة',
-        remove: 'حذف',
-        fromPrefix: 'من:',
-        searchPh: 'ابحث عن منتج أو مدينة...',
-        allCats: 'الكل',
-        cats: { packaging: 'تغليف وتخزين', office: 'أثاث ومكاتب', tech: 'إلكترونيات', lighting: 'إضاءة ومعدات' },
-        conds: { newBox: 'جديد بكرتونه', likeNew: 'شبه جديد', surplus: 'فائض مخزون' },
-        emptyCart: 'السلة فارغة حالياً.',
-        addedToast: 'تمت الإضافة إلى السلة',
-        publishedToast: 'تمت إضافة السلع مع موقع الانطلاق',
-        pickFirstToast: 'اختر سلعة أو اكتب اسم سلعة أولاً',
-        checkoutToast: 'تم تأكيد الطلب وجدولة التوصيل من موقع الشركة إليك'
-      },
-      en: {
-        badge: 'Commercial Surplus Marketplace in Oman',
-        heroTitle: 'Give Surplus Products a Second Chance',
-        heroSub: 'Every time you open or switch roles, pick Customer to browse deals and set delivery location, or Business to list your available goods.',
-        custCardTitle: "I'm a Customer",
-        custCardDesc: 'Browse surplus deals, auto-detect your location, and get delivery from the seller warehouse to your door.',
-        bizCardTitle: "I'm a Business",
-        bizCardDesc: 'Select or write your surplus goods and set the pickup origin location.',
-        statItems: 'Active Surplus Items',
-        statSave: 'Avg. Savings',
-        statFee: 'Platform Fee',
-        statCurr: 'Currency',
-        switchRole: 'Switch Role',
-        roleUnset: 'Choose Role',
-        roleCust: 'Customer Mode',
-        roleBiz: 'Business Mode',
-        cart: 'Cart',
-        cartTitle: 'Cart & Delivery',
-        subTotal: 'Items Subtotal',
-        delivFee: 'Delivery Fee',
-        total: 'Grand Total',
-        checkout: 'Confirm Order & Delivery (Demo)',
-        custTitle: 'Available Surplus Products',
-        custHint: 'Each product shows the seller origin location where shipment starts',
-        bizTitle: 'Manage Business Surplus Goods',
-        bizHint: 'Set your company origin location and available goods — 20% platform fee',
-        goBiz: 'Business View',
-        goCust: 'Customer View',
-        quickPickTitle: '1. Select Goods You Have',
-        quickPickHint: 'Tap items to select them, then publish in one batch',
-        customListLbl: '2. Or Write Your Goods (one per line or comma-separated)',
-        bizLocLbl: '3. Company Location (Shipment Origin)',
-        detectBtn: 'Auto-Detect',
-        lblCat: 'Category',
-        lblCond: 'Condition',
-        lblPrice: 'Current Price (OMR)',
-        lblOldPrice: 'Original Price (OMR)',
-        btnPublishBatch: 'Publish Selected & Typed Goods',
-        btnReset: 'Restore Default',
-        myStockTitle: 'Currently Listed in Marketplace',
-        delivTitle: 'Customer Location & Delivery',
-        custLocLbl: 'Your Location (Auto GPS or type area)',
-        delivMethodLbl: 'Delivery Option',
-        addCart: 'Add to Cart',
-        remove: 'Remove',
-        fromPrefix: 'From:',
-        searchPh: 'Search product or city...',
-        allCats: 'All',
-        cats: { packaging: 'Packaging & Storage', office: 'Office Furniture', tech: 'Electronics', lighting: 'Lighting & Gear' },
-        conds: { newBox: 'New in Box', likeNew: 'Like New', surplus: 'Stock Surplus' },
-        emptyCart: 'Your cart is currently empty.',
-        addedToast: 'Added to cart',
-        publishedToast: 'Goods published with origin location',
-        pickFirstToast: 'Select or write at least one item first',
-        checkoutToast: 'Order confirmed! Shipment scheduled from seller to your location'
-      }
-    };
-
     let lang = 'ar';
     let currentRole = null;
+    let isAdminLoggedIn = false;
     let activeCat = 'all';
     let selectedPresets = new Set();
-    let products = loadProducts();
+    let settings = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{"commissionPct":20,"priceCap":100}');
+    let products = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || [...DEFAULT_ITEMS];
+    let auditLog = JSON.parse(localStorage.getItem(AUDIT_KEY) || '["تهيئة النظام — العمولة 20%"]');
     let cart = [];
 
-    function loadProducts() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        return raw ? JSON.parse(raw) : [...DEFAULT_ITEMS];
-      } catch {
-        return [...DEFAULT_ITEMS];
-      }
+    function renderLogos() {
+      const logoSvg = `
+        <svg viewBox="0 0 380 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="FAID Logo">
+          <defs>
+            <linearGradient id="faidGreen" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#4ea828"/>
+              <stop offset="100%" stop-color="#0d5b24"/>
+            </linearGradient>
+            <linearGradient id="boxOrange" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ff9a1f"/>
+              <stop offset="100%" stop-color="#ea580c"/>
+            </linearGradient>
+          </defs>
+          <!-- Recycling ring -->
+          <path d="M98 28 A42 42 0 0 1 131 62 L141 60 L127 78 L111 65 L120 63 A31 31 0 0 0 94 39 Z" fill="url(#faidGreen)"/>
+          <path d="M128 86 A42 42 0 0 1 56 97 L47 104 L47 83 L67 86 L61 91 A31 31 0 0 0 118 82 Z" fill="#156b2a"/>
+          <path d="M48 76 A42 42 0 0 1 82 20 L85 11 L97 29 L78 36 L80 29 A31 31 0 0 0 58 72 Z" fill="#1f7d32"/>
+          <!-- Orange box -->
+          <polygon points="88,43 108,53 88,63 68,53" fill="url(#boxOrange)"/>
+          <polygon points="68,53 88,63 88,84 68,74" fill="#d95d0a"/>
+          <polygon points="108,53 88,63 88,84 108,74" fill="#f5820d"/>
+          <!-- Leaves inside ring -->
+          <path d="M84 86 Q95 66 114 68 Q106 89 84 86 Z" fill="#2d8a2f"/>
+          <path d="M84 86 Q72 72 60 77 Q69 92 84 86 Z" fill="#46a32a"/>
+          <!-- FAID wordmark -->
+          <text x="156" y="88" font-family="system-ui, -apple-system, Arial, sans-serif" font-size="64" font-weight="900" fill="#0c5922" letter-spacing="1">FAID</text>
+          <!-- Leaf above I -->
+          <path d="M294 33 Q305 12 325 14 Q316 36 294 33 Z" fill="#3a9b2c"/>
+        </svg>
+      `;
+      document.getElementById('headerLogoBox').innerHTML = logoSvg;
+      document.getElementById('heroLogoBox').innerHTML = logoSvg;
+    }
+
+    function addAudit(text) {
+      const t = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      auditLog = [`[${t}] ${text}`, ...auditLog].slice(0, 25);
+      localStorage.setItem(AUDIT_KEY, JSON.stringify(auditLog));
     }
 
     function saveProducts() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
-      document.getElementById('statItems').textContent = products.length;
+      const pct = Number(settings.commissionPct) || 20;
+      document.getElementById('statItems').textContent = products.filter(p => !p.blocked).length;
+      document.getElementById('statFee').textContent = `${pct}%`;
+      document.getElementById('statBizShare').textContent = `${100 - pct}%`;
+      document.getElementById('bizHintText').textContent = `عمولة فايض ${pct}% وصافي ربح الشركة ${100 - pct}%`;
     }
 
     function showToast(msg) {
@@ -797,341 +851,269 @@
       el.textContent = msg;
       el.classList.remove('hidden');
       clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => el.classList.add('hidden'), 2400);
+      showToast._t = setTimeout(() => el.classList.add('hidden'), 2200);
     }
 
     function openRoleGate() {
       currentRole = null;
-      document.getElementById('roleGate').classList.remove('hidden');
-      document.getElementById('customerView').classList.add('hidden');
-      document.getElementById('businessView').classList.add('hidden');
-      updateRoleBadge();
+      ['roleGate', 'customerView', 'businessView', 'adminView'].forEach(id => document.getElementById(id).classList.toggle('hidden', id !== 'roleGate'));
+      document.getElementById('roleBadge').textContent = lang === 'ar' ? 'اختر دورك' : 'Choose Role';
     }
 
     function selectRole(role) {
+      if (role === 'admin' && !isAdminLoggedIn) return openAdminGate();
       currentRole = role;
-      document.getElementById('roleGate').classList.add('hidden');
-      document.getElementById('customerView').classList.toggle('hidden', role !== 'customer');
-      document.getElementById('businessView').classList.toggle('hidden', role !== 'business');
-      updateRoleBadge();
+      const map = { roleGate: null, customerView: 'customer', businessView: 'business', adminView: 'admin' };
+      Object.keys(map).forEach(id => document.getElementById(id).classList.toggle('hidden', map[id] !== role));
+      document.getElementById('roleBadge').textContent = role === 'customer' ? 'زبون' : role === 'business' ? 'شركة' : 'إدارة فايض';
       if (role === 'customer') renderProducts();
-      if (role === 'business') {
-        renderPresets();
-        renderCompanyStock();
+      if (role === 'business') { renderPresets(); updateProfitPreview(); renderCompanyStock(); }
+      if (role === 'admin') renderAdminPanel();
+    }
+
+    function openAdminGate() {
+      if (isAdminLoggedIn) return selectRole('admin');
+      document.getElementById('adminLoginError').textContent = '';
+      document.getElementById('adminLoginModal').classList.remove('hidden');
+    }
+
+    function closeAdminModal() { document.getElementById('adminLoginModal').classList.add('hidden'); }
+
+    function submitAdminLogin() {
+      const email = (document.getElementById('adminEmailInput').value || '').trim().toLowerCase();
+      const pass = (document.getElementById('adminPassInput').value || '').trim();
+      if (email === ADMIN_EMAIL && pass === ADMIN_PASS) {
+        isAdminLoggedIn = true;
+        closeAdminModal();
+        addAudit(`دخول الستاف (${email})`);
+        selectRole('admin');
+      } else {
+        document.getElementById('adminLoginError').textContent = 'بيانات الدخول غير صحيحة.';
       }
     }
 
-    function updateRoleBadge() {
-      const t = I18N[lang];
-      const badge = document.getElementById('roleBadge');
-      badge.textContent = currentRole === 'customer' ? t.roleCust : currentRole === 'business' ? t.roleBiz : t.roleUnset;
-    }
+    function logoutAdmin() { isAdminLoggedIn = false; addAudit('خروج الستاف'); openRoleGate(); }
 
     function toggleLang() {
       lang = lang === 'ar' ? 'en' : 'ar';
       document.documentElement.lang = lang;
       document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-      applyI18n();
-      renderFilters();
       renderProducts();
-      renderPresets();
       renderCompanyStock();
+      if (currentRole === 'admin') renderAdminPanel();
       renderCart();
     }
 
-    function applyI18n() {
-      const t = I18N[lang];
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.dataset.i18n;
-        if (t[key]) el.textContent = t[key];
-      });
-      document.getElementById('searchInput').placeholder = t.searchPh;
-      updateRoleBadge();
+    function updateProfitPreview() {
+      const pct = Number(settings.commissionPct) || 20;
+      const sell = Math.max(0, Number(document.getElementById('pPrice').value) || 0);
+      const fee = sell * (pct / 100);
+      document.getElementById('calcFeeLbl').textContent = `استقطاع فايض (${pct}%):`;
+      document.getElementById('calcNetLbl').textContent = `صافي ربحك (${100 - pct}%):`;
+      document.getElementById('calcSellVal').textContent = `${sell.toFixed(2)} OMR`;
+      document.getElementById('calcFeeVal').textContent = `- ${fee.toFixed(2)} OMR`;
+      document.getElementById('calcNetVal').textContent = `${(sell - fee).toFixed(2)} OMR`;
     }
 
     function detectBusinessLocation() {
-      const input = document.getElementById('bizLocation');
-      if (!navigator.geolocation) {
-        input.value = lang === 'ar' ? 'عبري - المنطقة الصناعية' : 'Ibri Industrial Area';
-        return;
-      }
-      navigator.geolocation.getCurrentPosition(
-        pos => {
-          input.value = `GPS (${pos.coords.latitude.toFixed(4)}, ${pos.coords.longitude.toFixed(4)})`;
-          showToast(lang === 'ar' ? 'تم تحديد موقع الشركة تلقائياً' : 'Business location detected');
-        },
-        () => {
-          showToast(lang === 'ar' ? 'تعذر GPS؛ يمكنك كتابة مقر الشركة' : 'GPS unavailable; type company location');
-        },
-        { enableHighAccuracy: true, timeout: 7000 }
+      navigator.geolocation?.getCurrentPosition(
+        pos => { document.getElementById('bizLocation').value = `GPS (${pos.coords.latitude.toFixed(4)}, ${pos.coords.longitude.toFixed(4)})`; showToast('تم تحديد موقع الشركة'); },
+        () => showToast('تعذر GPS')
       );
     }
 
     function detectCustomerLocation() {
       const status = document.getElementById('locStatus');
-      const input = document.getElementById('customerLoc');
-      if (!navigator.geolocation) {
-        status.textContent = lang === 'ar' ? 'المتصفح لا يدعم GPS؛ اكتب ولايتك.' : 'GPS unsupported; type your city.';
-        return;
-      }
-      status.textContent = lang === 'ar' ? 'جاري تحديد موقعك تلقائياً...' : 'Detecting your location...';
-      navigator.geolocation.getCurrentPosition(
-        pos => {
-          input.value = `GPS (${pos.coords.latitude.toFixed(4)}, ${pos.coords.longitude.toFixed(4)})`;
-          status.textContent = lang === 'ar' ? 'تم تحديد موقع التوصيل بنجاح.' : 'Delivery location detected.';
-          renderCart();
-        },
-        () => {
-          status.textContent = lang === 'ar' ? 'تعذر الوصول للموقع؛ اكتب منطقتك يدوياً.' : 'Location denied; enter area manually.';
-        },
-        { enableHighAccuracy: true, timeout: 7000 }
+      navigator.geolocation?.getCurrentPosition(
+        pos => { document.getElementById('customerLoc').value = `GPS (${pos.coords.latitude.toFixed(4)}, ${pos.coords.longitude.toFixed(4)})`; status.textContent = 'تم التحديد تلقائياً'; renderCart(); },
+        () => { status.textContent = 'اكتب موقعك يدوياً'; }
       );
     }
 
     function renderPresets() {
-      const box = document.getElementById('presetChips');
-      box.innerHTML = PRESET_GOODS.map(g => {
-        const active = selectedPresets.has(g.key);
-        return `<button type="button" class="preset-btn ${active ? 'selected' : ''}" onclick="togglePreset('${g.key}')">
-          ${active ? '✓ ' : '+ '}${lang === 'ar' ? g.ar : g.en}
-        </button>`;
-      }).join('');
+      document.getElementById('presetChips').innerHTML = PRESET_GOODS.map(g =>
+        `<button type="button" class="preset-btn ${selectedPresets.has(g.key) ? 'selected' : ''}" onclick="togglePreset('${g.key}')">${selectedPresets.has(g.key) ? '✓ ' : '+ '}${lang === 'ar' ? g.ar : g.en}</button>`
+      ).join('');
     }
 
-    function togglePreset(key) {
-      if (selectedPresets.has(key)) selectedPresets.delete(key);
-      else selectedPresets.add(key);
-      renderPresets();
-    }
+    function togglePreset(key) { selectedPresets.has(key) ? selectedPresets.delete(key) : selectedPresets.add(key); renderPresets(); }
 
     function publishSelectedAndCustom() {
-      const t = I18N[lang];
-      const fallbackCat = document.getElementById('pCat').value;
+      const cat = document.getElementById('pCat').value;
       const cond = document.getElementById('pCond').value;
       const price = Math.max(0.5, Number(document.getElementById('pPrice').value) || 10);
-      const oldPrice = Number(document.getElementById('pOldPrice').value) || price * 1.6;
-      const originText = (document.getElementById('bizLocation').value || '').trim() || (lang === 'ar' ? 'عبري' : 'Ibri');
-
+      const oldPrice = Number(document.getElementById('pOldPrice').value) || price * 1.5;
+      const origin = (document.getElementById('bizLocation').value || '').trim() || 'عبري';
       const added = [];
-
-      selectedPresets.forEach(key => {
-        const p = PRESET_GOODS.find(x => x.key === key);
-        if (p) {
-          added.push({
-            id: Date.now() + Math.random(),
-            nameAr: p.ar,
-            nameEn: p.en,
-            cat: p.cat || fallbackCat,
-            cond,
-            price: p.price,
-            oldPrice: p.oldPrice,
-            originAr: originText,
-            originEn: originText
-          });
-        }
-      });
-
-      const rawText = document.getElementById('customItemsText').value || '';
-      const typedNames = rawText
-        .split(/[\n،,]+/)
-        .map(s => s.trim())
-        .filter(Boolean);
-
-      typedNames.forEach(name => {
-        added.push({
-          id: Date.now() + Math.random(),
-          nameAr: name,
-          nameEn: name,
-          cat: fallbackCat,
-          cond,
-          price,
-          oldPrice,
-          originAr: originText,
-          originEn: originText
-        });
-      });
-
-      if (!added.length) {
-        showToast(t.pickFirstToast);
-        return;
-      }
-
+      selectedPresets.forEach(k => { const p = PRESET_GOODS.find(x => x.key === k); if (p) added.push({ id: Date.now() + Math.random(), nameAr: p.ar, nameEn: p.en, cat: p.cat, cond, price: p.price, oldPrice: p.oldPrice, originAr: origin, blocked: false }); });
+      (document.getElementById('customItemsText').value || '').split(/[\n،,]+/).map(s => s.trim()).filter(Boolean).forEach(name => added.push({ id: Date.now() + Math.random(), nameAr: name, nameEn: name, cat, cond, price, oldPrice, originAr: origin, blocked: false }));
+      if (!added.length) return showToast('اختر أو اكتب سلعة أولاً');
       products = [...added, ...products];
+      addAudit(`إضافة ${added.length} سلعة من ${origin}`);
       saveProducts();
       selectedPresets.clear();
       document.getElementById('customItemsText').value = '';
       renderPresets();
       renderCompanyStock();
-      showToast(t.publishedToast);
-    }
-
-    function deleteProduct(id) {
-      products = products.filter(p => p.id !== id);
-      cart = cart.filter(c => c.id !== id);
-      saveProducts();
-      renderCompanyStock();
-      renderProducts();
-      renderCart();
+      showToast('تم النشر');
     }
 
     function renderCompanyStock() {
-      const t = I18N[lang];
-      const box = document.getElementById('companyStockList');
-      box.innerHTML = products.map(p => `
-        <div class="my-item">
+      const rate = (Number(settings.commissionPct) || 20) / 100;
+      const active = products.filter(p => !p.blocked);
+      const gross = active.reduce((s, p) => s + Number(p.price), 0);
+      const fee = gross * rate;
+      document.getElementById('bizTotalsSummary').innerHTML =
+        `<div class="profit-row"><span>إجمالي السلع:</span><strong>${gross.toFixed(2)} OMR</strong></div>
+         <div class="profit-row" style="color:#b45309"><span>عمولة فايض (${settings.commissionPct}%):</span><strong>- ${fee.toFixed(2)} OMR</strong></div>
+         <div class="profit-row net"><span>صافي الربح (${100 - settings.commissionPct}%):</span><strong>${(gross - fee).toFixed(2)} OMR</strong></div>`;
+      document.getElementById('companyStockList').innerHTML = products.map(p => {
+        const itemFee = Number(p.price) * rate;
+        return `<div class="my-item"><strong>${lang === 'ar' ? p.nameAr : p.nameEn}</strong> ${p.blocked ? '<span class="tag tag-blocked">محجوبة</span>' : ''}<div style="font-size:.82rem;color:var(--muted)">📍 ${p.originAr} • سعر: ${Number(p.price).toFixed(2)} • صافي: ${(p.price - itemFee).toFixed(2)} OMR</div></div>`;
+      }).join('');
+    }
+
+    function saveAdminSettings() {
+      settings = { commissionPct: Math.min(60, Math.max(0, Number(document.getElementById('adminCommInput').value) || 20)), priceCap: Math.max(1, Number(document.getElementById('adminCapInput').value) || 100) };
+      localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+      addAudit(`تحديث العمولة ${settings.commissionPct}%`);
+      saveProducts(); updateProfitPreview(); renderCompanyStock(); renderAdminPanel(); showToast('تم الحفظ');
+    }
+
+    function renderAdminPanel() {
+      const rate = (Number(settings.commissionPct) || 20) / 100;
+      document.getElementById('adminCommInput').value = settings.commissionPct;
+      document.getElementById('adminCapInput').value = settings.priceCap;
+      const active = products.filter(p => !p.blocked);
+      document.getElementById('adminStatsBox').innerHTML = `
+        <div class="stat"><strong>${products.length}</strong><span>الكل</span></div>
+        <div class="stat"><strong>${active.length}</strong><span>نشط</span></div>
+        <div class="stat"><strong>${products.length - active.length}</strong><span>محجوب</span></div>
+        <div class="stat"><strong>${(active.reduce((s, p) => s + Number(p.price) * rate, 0)).toFixed(2)} OMR</strong><span>عمولة متوقعة</span></div>
+      `;
+      document.getElementById('adminItemsList').innerHTML = products.map(p => `
+        <div class="admin-item ${p.blocked ? 'is-blocked' : ''}">
           <div>
-            <strong>${lang === 'ar' ? p.nameAr : p.nameEn}</strong>
-            <div style="font-size:.82rem;color:var(--muted)">
-              ${t.cats[p.cat] || p.cat} • ${Number(p.price).toFixed(2)} OMR • ${t.fromPrefix} ${lang === 'ar' ? p.originAr : p.originEn}
-            </div>
+            <strong>${p.nameAr}</strong>
+            ${p.blocked ? '<span class="tag tag-blocked">محجوبة</span>' : ''}
+            ${Number(p.price) > Number(settings.priceCap) ? '<span class="tag tag-flagged">سعر مرتفع</span>' : ''}
+            <div style="font-size:.82rem;color:var(--muted)">📍 ${p.originAr} • ${Number(p.price).toFixed(2)} OMR</div>
           </div>
-          <button class="btn btn-danger btn-sm" onclick="deleteProduct(${p.id})">${t.remove}</button>
+          <div class="admin-controls">
+            <input id="adminPrice_${p.id}" class="mini-price-input" type="number" step="0.5" value="${p.price}" />
+            <button class="btn btn-primary btn-sm" onclick="adminUpdatePrice(${p.id})">تحديث</button>
+            <button class="btn btn-warn btn-sm" onclick="adminToggleBlock(${p.id})">${p.blocked ? 'إظهار' : 'حجب'}</button>
+            <button class="btn btn-outline btn-sm" onclick="adminBlockOrigin('${encodeURIComponent(p.originAr)}')">حجب الموقع</button>
+            <button class="btn btn-danger btn-sm" onclick="adminDeleteProduct(${p.id})">حذف</button>
+          </div>
         </div>
       `).join('');
+      document.getElementById('auditLogBox').innerHTML = auditLog.map(l => `<div class="audit-item">${l}</div>`).join('');
     }
 
-    function resetDemoData() {
-      products = [...DEFAULT_ITEMS];
-      saveProducts();
-      renderCompanyStock();
-      renderProducts();
-      showToast(I18N[lang].btnReset);
+    function adminUpdatePrice(id) {
+      const val = Number(document.getElementById(`adminPrice_${id}`).value);
+      const item = products.find(p => p.id === id);
+      if (!val || !item) return;
+      if (val < item.price && !item.oldPrice) item.oldPrice = item.price;
+      addAudit(`تعديل سعر (${item.nameAr}) إلى ${val} OMR`);
+      item.price = val; saveProducts(); renderAdminPanel(); renderProducts(); showToast('تم التحديث');
     }
+
+    function adminToggleBlock(id) {
+      const item = products.find(p => p.id === id);
+      if (!item) return;
+      item.blocked = !item.blocked;
+      cart = cart.filter(c => c.id !== id);
+      addAudit(`${item.blocked ? 'حجب' : 'إظهار'} (${item.nameAr})`);
+      saveProducts(); renderAdminPanel(); renderProducts(); renderCart();
+    }
+
+    function adminBlockOrigin(enc) {
+      const origin = decodeURIComponent(enc);
+      products.forEach(p => { if (p.originAr === origin) p.blocked = true; });
+      addAudit(`حجب سلع (${origin})`);
+      saveProducts(); renderAdminPanel(); renderProducts();
+    }
+
+    function adminDeleteProduct(id) {
+      const item = products.find(p => p.id === id);
+      products = products.filter(p => p.id !== id);
+      cart = cart.filter(c => c.id !== id);
+      addAudit(`حذف (${item ? item.nameAr : id})`);
+      saveProducts(); renderAdminPanel(); renderProducts(); renderCart();
+    }
+
+    function exportSnapshot() { navigator.clipboard?.writeText(JSON.stringify({ settings, products, auditLog }, null, 2)); addAudit('تصدير JSON'); renderAdminPanel(); showToast('تم النسخ'); }
+    function resetDemoData() { products = [...DEFAULT_ITEMS]; addAudit('استعادة الافتراضي'); saveProducts(); renderCompanyStock(); renderProducts(); if (currentRole === 'admin') renderAdminPanel(); }
 
     function renderFilters() {
-      const t = I18N[lang];
-      const box = document.getElementById('categoryFilters');
-      const keys = ['all', 'packaging', 'office', 'tech', 'lighting'];
-      box.innerHTML = keys.map(k => `
-        <button class="chip ${activeCat === k ? 'active' : ''}" onclick="setCat('${k}')">
-          ${k === 'all' ? t.allCats : t.cats[k]}
-        </button>
-      `).join('');
+      const cats = { all: 'الكل', packaging: 'تغليف', office: 'مكاتب', tech: 'إلكترونيات', lighting: 'إضاءة' };
+      document.getElementById('categoryFilters').innerHTML = Object.keys(cats).map(k => `<button class="chip ${activeCat === k ? 'active' : ''}" onclick="setCat('${k}')">${cats[k]}</button>`).join('');
     }
-
-    function setCat(cat) {
-      activeCat = cat;
-      renderFilters();
-      renderProducts();
-    }
+    function setCat(cat) { activeCat = cat; renderFilters(); renderProducts(); }
 
     function renderProducts() {
-      const t = I18N[lang];
       const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
-      const list = products.filter(p => {
-        const catOk = activeCat === 'all' || p.cat === activeCat;
-        const text = `${p.nameAr} ${p.nameEn} ${p.originAr} ${p.originEn}`.toLowerCase();
-        return catOk && (!q || text.includes(q));
-      });
-
+      const list = products.filter(p => !p.blocked && (activeCat === 'all' || p.cat === activeCat) && (!q || `${p.nameAr} ${p.nameEn} ${p.originAr}`.toLowerCase().includes(q)));
       document.getElementById('productsGrid').innerHTML = list.map(p => `
         <article class="card">
           <div>
-            <div class="card-top">
-              <span class="tag">${t.cats[p.cat] || p.cat}</span>
-              <span class="cond">${t.conds[p.cond] || p.cond}</span>
-            </div>
-            <h3 style="margin:10px 0 4px;font-size:1.02rem">${lang === 'ar' ? p.nameAr : p.nameEn}</h3>
-            <div class="origin-badge">
-              <span>📍</span>
-              <span>${t.fromPrefix} ${lang === 'ar' ? p.originAr : p.originEn}</span>
-            </div>
-            <div class="price-row">
-              <span class="price">${Number(p.price).toFixed(2)} OMR</span>
-              ${p.oldPrice ? `<span class="old-price">${Number(p.oldPrice).toFixed(2)} OMR</span>` : ''}
-            </div>
+            <div class="card-top"><span class="tag">${p.cat}</span><span class="cond">${p.cond}</span></div>
+            <h3 style="margin:10px 0 4px">${lang === 'ar' ? p.nameAr : p.nameEn}</h3>
+            <div class="origin-badge">📍 من: ${p.originAr}</div>
+            <div class="price-row"><span class="price">${Number(p.price).toFixed(2)} OMR</span>${p.oldPrice ? `<span class="old-price">${Number(p.oldPrice).toFixed(2)} OMR</span>` : ''}</div>
           </div>
-          <button class="btn btn-sm" onclick="addToCart(${p.id})">${t.addCart}</button>
+          <button class="btn btn-sm" onclick="addToCart(${p.id})">أضف للسلة</button>
         </article>
       `).join('');
     }
 
     function addToCart(id) {
-      const item = products.find(p => p.id === id);
+      const item = products.find(p => p.id === id && !p.blocked);
       if (!item) return;
       const found = cart.find(c => c.id === id);
-      if (found) found.qty += 1;
-      else cart.push({ ...item, qty: 1 });
-      renderCart();
-      showToast(I18N[lang].addedToast);
+      if (found) found.qty += 1; else cart.push({ ...item, qty: 1 });
+      renderCart(); showToast('تمت الإضافة');
     }
 
-    function changeQty(id, delta) {
-      const idx = cart.findIndex(c => c.id === id);
-      if (idx === -1) return;
-      cart[idx].qty += delta;
-      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+    function changeQty(id, d) {
+      const i = cart.findIndex(c => c.id === id);
+      if (i === -1) return;
+      cart[i].qty += d;
+      if (cart[i].qty <= 0) cart.splice(i, 1);
       renderCart();
-    }
-
-    function getDeliveryFee() {
-      const sel = document.getElementById('deliveryMethod');
-      return sel ? Number(sel.value.split('|')[1] || 0) : 0;
     }
 
     function renderCart() {
-      const t = I18N[lang];
-      const count = cart.reduce((s, i) => s + i.qty, 0);
-      const subTotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
-      const delivFee = cart.length ? getDeliveryFee() : 0;
-      const grandTotal = subTotal + delivFee;
-
-      document.getElementById('cartCount').textContent = count;
-      document.getElementById('cartSubTotal').textContent = `${subTotal.toFixed(2)} OMR`;
-      document.getElementById('cartDelivFee').textContent = `${delivFee.toFixed(2)} OMR`;
-      document.getElementById('cartTotal').textContent = `${grandTotal.toFixed(2)} OMR`;
+      const sub = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const fee = cart.length ? Number(document.getElementById('deliveryMethod').value.split('|')[1] || 0) : 0;
+      document.getElementById('cartCount').textContent = cart.reduce((s, i) => s + i.qty, 0);
+      document.getElementById('cartSubTotal').textContent = `${sub.toFixed(2)} OMR`;
+      document.getElementById('cartDelivFee').textContent = `${fee.toFixed(2)} OMR`;
+      document.getElementById('cartTotal').textContent = `${(sub + fee).toFixed(2)} OMR`;
 
       const box = document.getElementById('cartItems');
-      const routeBox = document.getElementById('routePreview');
-
-      if (!cart.length) {
-        box.innerHTML = `<p style="color:var(--muted);margin:4px 0">${t.emptyCart}</p>`;
-        routeBox.classList.add('hidden');
-        return;
-      }
-
-      box.innerHTML = cart.map(i => `
-        <div class="cart-item">
-          <div>
-            <div style="font-weight:700">${lang === 'ar' ? i.nameAr : i.nameEn}</div>
-            <small style="color:var(--muted)">📍 ${t.fromPrefix} ${lang === 'ar' ? i.originAr : i.originEn} • ${(i.price * i.qty).toFixed(2)} OMR</small>
-          </div>
-          <div style="display:flex;gap:6px;align-items:center">
-            <button class="btn btn-outline btn-sm" onclick="changeQty(${i.id}, -1)">-</button>
-            <strong>${i.qty}</strong>
-            <button class="btn btn-outline btn-sm" onclick="changeQty(${i.id}, 1)">+</button>
-          </div>
-        </div>
-      `).join('');
-
-      const origins = [...new Set(cart.map(i => lang === 'ar' ? i.originAr : i.originEn))].join(' + ');
-      const dest = (document.getElementById('customerLoc').value || '').trim() || (lang === 'ar' ? 'لم يُحدد موقعك بعد' : 'Destination not set yet');
-      routeBox.classList.remove('hidden');
-      routeBox.innerHTML = lang === 'ar'
-        ? `<strong>مسار الشحنة:</strong><br>من موقع الشركة: ${origins}<br>إلى موقع الزبون: ${dest}`
-        : `<strong>Shipment Route:</strong><br>From Seller: ${origins}<br>To Customer: ${dest}`;
+      const route = document.getElementById('routePreview');
+      if (!cart.length) { box.innerHTML = '<p style="color:var(--muted)">السلة فارغة.</p>'; route.classList.add('hidden'); return; }
+      box.innerHTML = cart.map(i => `<div class="cart-item"><div><strong>${i.nameAr}</strong><br><small style="color:var(--muted)">📍 ${i.originAr}</small></div><div style="display:flex;gap:6px;align-items:center"><button class="btn btn-outline btn-sm" onclick="changeQty(${i.id},-1)">-</button><strong>${i.qty}</strong><button class="btn btn-outline btn-sm" onclick="changeQty(${i.id},1)">+</button></div></div>`).join('');
+      const origins = [...new Set(cart.map(i => i.originAr))].join(' + ');
+      const dest = (document.getElementById('customerLoc').value || '').trim() || 'لم يُحدد بعد';
+      route.classList.remove('hidden');
+      route.innerHTML = `<strong>المسار:</strong> من ${origins} ⬅️ إلى ${dest}`;
     }
 
-    function toggleCart(open) {
-      document.getElementById('cartBackdrop').classList.toggle('hidden', !open);
-      if (open) renderCart();
-    }
+    function toggleCart(open) { document.getElementById('cartBackdrop').classList.toggle('hidden', !open); if (open) renderCart(); }
+    function checkoutDemo() { if (!cart.length) return; addAudit(`طلب ${document.getElementById('cartTotal').textContent}`); cart = []; renderCart(); toggleCart(false); showToast('تم تأكيد الطلب'); }
 
-    function checkoutDemo() {
-      if (!cart.length) return;
-      cart = [];
-      renderCart();
-      toggleCart(false);
-      showToast(I18N[lang].checkoutToast);
-    }
-
-    applyI18n();
+    renderLogos();
     renderFilters();
     renderProducts();
     renderPresets();
+    updateProfitPreview();
     renderCompanyStock();
     renderCart();
-    document.getElementById('statItems').textContent = products.length;
+    saveProducts();
   </script>
 </body>
-  </html>
+</html>
