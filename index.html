@@ -241,7 +241,7 @@
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
       gap: 16px;
     }
 
@@ -273,8 +273,21 @@
       color: var(--primary);
     }
 
+    .origin-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      padding: 4px 8px;
+      border-radius: 8px;
+      margin-top: 6px;
+    }
+
     .cond { font-size: 0.76rem; color: var(--muted); font-weight: 600; }
-    .price-row { display: flex; align-items: baseline; gap: 8px; margin-top: 6px; }
+    .price-row { display: flex; align-items: baseline; gap: 8px; margin-top: 8px; }
     .price { font-size: 1.15rem; font-weight: 800; color: var(--primary-dark); }
     .old-price { font-size: 0.85rem; color: #94a3b8; text-decoration: line-through; }
 
@@ -310,7 +323,7 @@
       font-family: inherit;
     }
 
-    textarea { min-height: 86px; resize: vertical; }
+    textarea { min-height: 82px; resize: vertical; }
 
     .preset-grid {
       display: flex;
@@ -358,24 +371,42 @@
     }
 
     .drawer {
-      width: min(410px, 100%);
+      width: min(430px, 100%);
       height: 100%;
       background: var(--surface);
       padding: 20px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
       overflow-y: auto;
     }
 
     .cart-item {
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 12px;
+      padding: 11px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
+    }
+
+    .delivery-box {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      background: var(--surface-soft);
+    }
+
+    .route-preview {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: #fff;
+      border: 1px dashed var(--primary);
+      font-size: 0.82rem;
+      color: var(--primary-dark);
+      line-height: 1.55;
     }
 
     .toast {
@@ -427,7 +458,7 @@
       <span class="tag" data-i18n="badge">سوق الفائض التجاري في عُمان</span>
       <h1 data-i18n="heroTitle">أعطِ المنتجات الفائضة فرصة ثانية</h1>
       <p data-i18n="heroSub">
-        في كل مرة تفتح فيها المنصة أو تبدّل الدور، يمكنك اختيار الدخول كـ <strong>زبون</strong> لتصفح العروض أو كـ <strong>شركة</strong> لتحديد وإضافة السلع الموجودة عندك.
+        في كل مرة تفتح فيها المنصة أو تبدّل الدور، يمكنك اختيار الدخول كـ <strong>زبون</strong> لتصفح العروض وتحديد موقع التوصيل، أو كـ <strong>شركة</strong> لإضافة السلع الموجودة عندك.
       </p>
 
       <div class="role-cards">
@@ -441,7 +472,7 @@
           </div>
           <h3 style="margin:0 0 6px" data-i18n="custCardTitle">أنا زبون (Customer)</h3>
           <p style="margin:0;color:var(--muted);font-size:.92rem" data-i18n="custCardDesc">
-            تصفح المنتجات الفائضة بخصومات حقيقية، فلتر حسب الفئة، وأضف للسلة.
+            تصفح المنتجات الفائضة، حدّد موقعك تلقائياً، واطلب التوصيل من موقع الشركة لباب بيتك.
           </p>
         </div>
 
@@ -454,7 +485,7 @@
           </div>
           <h3 style="margin:0 0 6px" data-i18n="bizCardTitle">أنا شركة (Business)</h3>
           <p style="margin:0;color:var(--muted);font-size:.92rem" data-i18n="bizCardDesc">
-            اختر السلع الجاهزة الموجودة عندك أو اكتب قائمتك يدوياً وانشرها في السوق.
+            اختر السلع الجاهزة الموجودة عندك أو اكتبها يدوياً وحدّد مقر انطلاق الشحنة.
           </p>
         </div>
       </div>
@@ -471,7 +502,7 @@
       <div class="toolbar">
         <div>
           <h2 style="margin:0" data-i18n="custTitle">المنتجات الفائضة المتاحة</h2>
-          <small style="color:var(--muted)" data-i18n="custHint">اختر الفئة أو ابحث عن منتج محدد</small>
+          <small style="color:var(--muted)" data-i18n="custHint">تظهر على كل سلعة نقطة انطلاق الشحنة (موقع الشركة البائعة)</small>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <input id="searchInput" class="search-input" oninput="renderProducts()" placeholder="ابحث عن منتج..." />
@@ -487,7 +518,7 @@
       <div class="toolbar">
         <div>
           <h2 style="margin:0" data-i18n="bizTitle">إدارة سلع الشركة الفائضة</h2>
-          <small style="color:var(--muted)" data-i18n="bizHint">اختر السلع الموجودة عندك أو اكتبها يدوياً — عمولة المنصة 20%</small>
+          <small style="color:var(--muted)" data-i18n="bizHint">حدّد موقع شركتك والسلع الموجودة عندك — عمولة المنصة 20%</small>
         </div>
         <button class="btn btn-outline btn-sm" onclick="selectRole('customer')" data-i18n="goCust">واجهة الزبون</button>
       </div>
@@ -500,6 +531,14 @@
 
           <label data-i18n="customListLbl">2. أو اكتب السلع الموجودة عندك (كل سلعة في سطر أو بفاصلة)</label>
           <textarea id="customItemsText" placeholder="مثال: كراتين شحن، طابعات حرارية&#10;مكاتب استقبال"></textarea>
+
+          <div style="margin-top:12px">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px">
+              <label style="margin:0" data-i18n="bizLocLbl">3. موقع الشركة (من وين تطلع الشحنة؟)</label>
+              <button type="button" class="btn btn-outline btn-sm" onclick="detectBusinessLocation()" data-i18n="detectBtn">تحديد تلقائي</button>
+            </div>
+            <input id="bizLocation" value="عبري - المنطقة الصناعية" placeholder="مثال: عبري / مسقط - غلا" />
+          </div>
 
           <div class="form-grid" style="margin-top:12px">
             <div>
@@ -546,17 +585,47 @@
   <div id="cartBackdrop" class="drawer-backdrop hidden" onclick="if(event.target===this)toggleCart(false)">
     <aside class="drawer">
       <div style="display:flex;justify-content:space-between;align-items:center">
-        <h3 style="margin:0" data-i18n="cartTitle">سلة المشتريات</h3>
+        <h3 style="margin:0" data-i18n="cartTitle">سلة المشتريات والتوصيل</h3>
         <button class="btn btn-outline btn-sm" onclick="toggleCart(false)">✕</button>
       </div>
-      <div id="cartItems" style="display:flex;flex-direction:column;gap:10px;flex:1"></div>
-      <div style="border-top:1px solid var(--border);padding-top:12px">
-        <div style="display:flex;justify-content:space-between;font-weight:800;margin-bottom:10px">
-          <span data-i18n="total">الإجمالي</span>
+
+      <div id="cartItems" style="display:flex;flex-direction:column;gap:10px"></div>
+
+      <div class="delivery-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
+          <strong style="font-size:.92rem" data-i18n="delivTitle">موقع الزبون وجهات التوصيل</strong>
+          <button type="button" class="btn btn-outline btn-sm" onclick="detectCustomerLocation()" data-i18n="detectBtn">تحديد تلقائي</button>
+        </div>
+
+        <label style="font-size:.82rem" data-i18n="custLocLbl">موقعك (تلقائي عبر GPS أو اكتب منطقتك)</label>
+        <input id="customerLoc" oninput="renderCart()" placeholder="مثال: عبري - المرتفع / مسقط - الخوير" style="margin-bottom:8px" />
+
+        <label style="font-size:.82rem" data-i18n="delivMethodLbl">طريقة التوصيل</label>
+        <select id="deliveryMethod" onchange="renderCart()">
+          <option value="courier|1.5">توصيل مندوب فايض لباب البيت (1.50 OMR)</option>
+          <option value="express|2.5">توصيل سريع بين الولايات (2.50 OMR)</option>
+          <option value="pickup|0">استلام مباشر من موقع الشركة (0.00 OMR)</option>
+        </select>
+
+        <small id="locStatus" style="display:block;margin-top:6px;color:var(--muted)"></small>
+        <div id="routePreview" class="route-preview hidden"></div>
+      </div>
+
+      <div style="border-top:1px solid var(--border);padding-top:12px;margin-top:auto">
+        <div style="display:flex;justify-content:space-between;font-size:.88rem;color:var(--muted);margin-bottom:4px">
+          <span data-i18n="subTotal">قيمة المنتجات</span>
+          <span id="cartSubTotal">0.00 OMR</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:.88rem;color:var(--muted);margin-bottom:8px">
+          <span data-i18n="delivFee">رسوم التوصيل</span>
+          <span id="cartDelivFee">0.00 OMR</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-weight:800;font-size:1.05rem;margin-bottom:10px">
+          <span data-i18n="total">الإجمالي النهائي</span>
           <span id="cartTotal">0.00 OMR</span>
         </div>
         <button class="btn" style="width:100%;justify-content:center" onclick="checkoutDemo()" data-i18n="checkout">
-          إتمام الطلب (تجريبي)
+          تأكيد الطلب والتوصيل (تجريبي)
         </button>
       </div>
     </aside>
@@ -565,16 +634,16 @@
   <div id="toast" class="toast hidden"></div>
 
   <script>
-    const STORAGE_KEY = 'faid_products_v2';
+    const STORAGE_KEY = 'faid_products_v3';
     const DEFAULT_ITEMS = [
-      { id: 1, nameAr: 'صناديق تغليف كرتونية (50 قطعة)', nameEn: 'Packaging Boxes (50 pcs)', cat: 'packaging', cond: 'newBox', price: 5, oldPrice: 9 },
-      { id: 2, nameAr: 'كرسي مكتبي مريح', nameEn: 'Ergonomic Office Chair', cat: 'office', cond: 'likeNew', price: 12, oldPrice: 24 },
-      { id: 3, nameAr: 'لابتوب أعمال مجدد', nameEn: 'Refurbished Business Laptop', cat: 'tech', cond: 'likeNew', price: 85, oldPrice: 140 },
-      { id: 4, nameAr: 'حاويات تخزين شفافة', nameEn: 'Clear Storage Bins', cat: 'packaging', cond: 'surplus', price: 3, oldPrice: 6 },
-      { id: 5, nameAr: 'رف معدني متعدد الطبقات', nameEn: 'Multi-Tier Metal Rack', cat: 'office', cond: 'newBox', price: 18, oldPrice: 32 },
-      { id: 6, nameAr: 'شاشة عرض 24 بوصة', nameEn: '24-inch Display Monitor', cat: 'tech', cond: 'surplus', price: 42, oldPrice: 70 },
-      { id: 7, nameAr: 'كشافات LED للمستودعات', nameEn: 'Warehouse LED Floodlights', cat: 'lighting', cond: 'newBox', price: 14, oldPrice: 25 },
-      { id: 8, nameAr: 'ماسح باركود لاسلكي', nameEn: 'Wireless Barcode Scanner', cat: 'tech', cond: 'likeNew', price: 19, oldPrice: 35 }
+      { id: 1, nameAr: 'صناديق تغليف كرتونية (50 قطعة)', nameEn: 'Packaging Boxes (50 pcs)', cat: 'packaging', cond: 'newBox', price: 5, oldPrice: 9, originAr: 'عبري - المنطقة الصناعية', originEn: 'Ibri Industrial Area' },
+      { id: 2, nameAr: 'كرسي مكتبي مريح', nameEn: 'Ergonomic Office Chair', cat: 'office', cond: 'likeNew', price: 12, oldPrice: 24, originAr: 'مسقط - غلا', originEn: 'Muscat - Ghala' },
+      { id: 3, nameAr: 'لابتوب أعمال مجدد', nameEn: 'Refurbished Business Laptop', cat: 'tech', cond: 'likeNew', price: 85, oldPrice: 140, originAr: 'مسقط - الخوير', originEn: 'Muscat - Al Khuwair' },
+      { id: 4, nameAr: 'حاويات تخزين شفافة', nameEn: 'Clear Storage Bins', cat: 'packaging', cond: 'surplus', price: 3, oldPrice: 6, originAr: 'عبري - السوق', originEn: 'Ibri Market' },
+      { id: 5, nameAr: 'رف معدني متعدد الطبقات', nameEn: 'Multi-Tier Metal Rack', cat: 'office', cond: 'newBox', price: 18, oldPrice: 32, originAr: 'صحار - المنطقة الصناعية', originEn: 'Sohar Industrial' },
+      { id: 6, nameAr: 'شاشة عرض 24 بوصة', nameEn: '24-inch Display Monitor', cat: 'tech', cond: 'surplus', price: 42, oldPrice: 70, originAr: 'نزوى - فرق', originEn: 'Nizwa - Firq' },
+      { id: 7, nameAr: 'كشافات LED للمستودعات', nameEn: 'Warehouse LED Floodlights', cat: 'lighting', cond: 'newBox', price: 14, oldPrice: 25, originAr: 'عبري - المنطقة الصناعية', originEn: 'Ibri Industrial Area' },
+      { id: 8, nameAr: 'ماسح باركود لاسلكي', nameEn: 'Wireless Barcode Scanner', cat: 'tech', cond: 'likeNew', price: 19, oldPrice: 35, originAr: 'مسقط - السيب', originEn: 'Muscat - Seeb' }
     ];
 
     const PRESET_GOODS = [
@@ -591,11 +660,11 @@
       ar: {
         badge: 'سوق الفائض التجاري في عُمان',
         heroTitle: 'أعطِ المنتجات الفائضة فرصة ثانية',
-        heroSub: 'في كل مرة تفتح فيها المنصة أو تبدّل الدور، يمكنك اختيار الدخول كـ زبون لتصفح العروض أو كـ شركة لتحديد وإضافة السلع الموجودة عندك.',
+        heroSub: 'في كل مرة تفتح فيها المنصة أو تبدّل الدور، يمكنك اختيار الدخول كـ زبون لتصفح العروض وتحديد موقع التوصيل، أو كـ شركة لإضافة السلع الموجودة عندك.',
         custCardTitle: 'أنا زبون (Customer)',
-        custCardDesc: 'تصفح المنتجات الفائضة بخصومات حقيقية، فلتر حسب الفئة، وأضف للسلة.',
+        custCardDesc: 'تصفح المنتجات الفائضة، حدّد موقعك تلقائياً، واطلب التوصيل من موقع الشركة لباب بيتك.',
         bizCardTitle: 'أنا شركة (Business)',
-        bizCardDesc: 'اختر السلع الجاهزة الموجودة عندك أو اكتب قائمتك يدوياً وانشرها في السوق.',
+        bizCardDesc: 'اختر السلع الجاهزة الموجودة عندك أو اكتبها يدوياً وحدّد مقر انطلاق الشحنة.',
         statItems: 'منتج فائض نشط',
         statSave: 'متوسط التوفير',
         statFee: 'عمولة المنصة',
@@ -605,18 +674,22 @@
         roleCust: 'وضع الزبون',
         roleBiz: 'وضع الشركة',
         cart: 'السلة',
-        cartTitle: 'سلة المشتريات',
-        total: 'الإجمالي',
-        checkout: 'إتمام الطلب (تجريبي)',
+        cartTitle: 'سلة المشتريات والتوصيل',
+        subTotal: 'قيمة المنتجات',
+        delivFee: 'رسوم التوصيل',
+        total: 'الإجمالي النهائي',
+        checkout: 'تأكيد الطلب والتوصيل (تجريبي)',
         custTitle: 'المنتجات الفائضة المتاحة',
-        custHint: 'اختر الفئة أو ابحث عن منتج محدد',
+        custHint: 'تظهر على كل سلعة نقطة انطلاق الشحنة (موقع الشركة البائعة)',
         bizTitle: 'إدارة سلع الشركة الفائضة',
-        bizHint: 'اختر السلع الموجودة عندك أو اكتبها يدوياً — عمولة المنصة 20%',
+        bizHint: 'حدّد موقع شركتك والسلع الموجودة عندك — عمولة المنصة 20%',
         goBiz: 'واجهة الشركة',
         goCust: 'واجهة الزبون',
         quickPickTitle: '1. اختر السلع الموجودة عندك',
         quickPickHint: 'اضغط على أي سلعة لتحديدها، ثم انشرها دفعة واحدة',
         customListLbl: '2. أو اكتب السلع الموجودة عندك (كل سلعة في سطر أو بفاصلة)',
+        bizLocLbl: '3. موقع الشركة (من وين تطلع الشحنة؟)',
+        detectBtn: 'تحديد تلقائي',
         lblCat: 'الفئة',
         lblCond: 'الحالة',
         lblPrice: 'السعر الحالي (OMR)',
@@ -624,26 +697,30 @@
         btnPublishBatch: 'نشر السلع المختارة والمكتوبة',
         btnReset: 'استعادة الافتراضي',
         myStockTitle: 'السلع المعروضة حالياً في السوق',
+        delivTitle: 'موقع الزبون وجهات التوصيل',
+        custLocLbl: 'موقعك (تلقائي عبر GPS أو اكتب منطقتك)',
+        delivMethodLbl: 'طريقة التوصيل',
         addCart: 'أضف للسلة',
         remove: 'حذف',
-        searchPh: 'ابحث عن منتج...',
+        fromPrefix: 'من:',
+        searchPh: 'ابحث عن منتج أو مدينة...',
         allCats: 'الكل',
         cats: { packaging: 'تغليف وتخزين', office: 'أثاث ومكاتب', tech: 'إلكترونيات', lighting: 'إضاءة ومعدات' },
         conds: { newBox: 'جديد بكرتونه', likeNew: 'شبه جديد', surplus: 'فائض مخزون' },
         emptyCart: 'السلة فارغة حالياً.',
         addedToast: 'تمت الإضافة إلى السلة',
-        publishedToast: 'تمت إضافة السلع إلى السوق',
+        publishedToast: 'تمت إضافة السلع مع موقع الانطلاق',
         pickFirstToast: 'اختر سلعة أو اكتب اسم سلعة أولاً',
-        checkoutToast: 'تم استلام الطلب التجريبي بنجاح'
+        checkoutToast: 'تم تأكيد الطلب وجدولة التوصيل من موقع الشركة إليك'
       },
       en: {
         badge: 'Commercial Surplus Marketplace in Oman',
         heroTitle: 'Give Surplus Products a Second Chance',
-        heroSub: 'Every time you open or switch roles, pick Customer to browse deals or Business to select and write your available goods.',
+        heroSub: 'Every time you open or switch roles, pick Customer to browse deals and set delivery location, or Business to list your available goods.',
         custCardTitle: "I'm a Customer",
-        custCardDesc: 'Browse surplus items at real discounts, filter by category, and add to cart.',
+        custCardDesc: 'Browse surplus deals, auto-detect your location, and get delivery from the seller warehouse to your door.',
         bizCardTitle: "I'm a Business",
-        bizCardDesc: 'Pick ready presets or type your own stock list and publish immediately.',
+        bizCardDesc: 'Select or write your surplus goods and set the pickup origin location.',
         statItems: 'Active Surplus Items',
         statSave: 'Avg. Savings',
         statFee: 'Platform Fee',
@@ -653,18 +730,22 @@
         roleCust: 'Customer Mode',
         roleBiz: 'Business Mode',
         cart: 'Cart',
-        cartTitle: 'Shopping Cart',
-        total: 'Total',
-        checkout: 'Checkout (Demo)',
+        cartTitle: 'Cart & Delivery',
+        subTotal: 'Items Subtotal',
+        delivFee: 'Delivery Fee',
+        total: 'Grand Total',
+        checkout: 'Confirm Order & Delivery (Demo)',
         custTitle: 'Available Surplus Products',
-        custHint: 'Filter by category or search for an item',
+        custHint: 'Each product shows the seller origin location where shipment starts',
         bizTitle: 'Manage Business Surplus Goods',
-        bizHint: 'Pick available goods or type them manually — 20% platform fee',
+        bizHint: 'Set your company origin location and available goods — 20% platform fee',
         goBiz: 'Business View',
         goCust: 'Customer View',
         quickPickTitle: '1. Select Goods You Have',
         quickPickHint: 'Tap items to select them, then publish in one batch',
         customListLbl: '2. Or Write Your Goods (one per line or comma-separated)',
+        bizLocLbl: '3. Company Location (Shipment Origin)',
+        detectBtn: 'Auto-Detect',
         lblCat: 'Category',
         lblCond: 'Condition',
         lblPrice: 'Current Price (OMR)',
@@ -672,17 +753,21 @@
         btnPublishBatch: 'Publish Selected & Typed Goods',
         btnReset: 'Restore Default',
         myStockTitle: 'Currently Listed in Marketplace',
+        delivTitle: 'Customer Location & Delivery',
+        custLocLbl: 'Your Location (Auto GPS or type area)',
+        delivMethodLbl: 'Delivery Option',
         addCart: 'Add to Cart',
         remove: 'Remove',
-        searchPh: 'Search products...',
+        fromPrefix: 'From:',
+        searchPh: 'Search product or city...',
         allCats: 'All',
         cats: { packaging: 'Packaging & Storage', office: 'Office Furniture', tech: 'Electronics', lighting: 'Lighting & Gear' },
         conds: { newBox: 'New in Box', likeNew: 'Like New', surplus: 'Stock Surplus' },
         emptyCart: 'Your cart is currently empty.',
         addedToast: 'Added to cart',
-        publishedToast: 'Goods added to marketplace',
+        publishedToast: 'Goods published with origin location',
         pickFirstToast: 'Select or write at least one item first',
-        checkoutToast: 'Demo order placed'
+        checkoutToast: 'Order confirmed! Shipment scheduled from seller to your location'
       }
     };
 
@@ -712,7 +797,7 @@
       el.textContent = msg;
       el.classList.remove('hidden');
       clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => el.classList.add('hidden'), 2200);
+      showToast._t = setTimeout(() => el.classList.add('hidden'), 2400);
     }
 
     function openRoleGate() {
@@ -764,6 +849,45 @@
       updateRoleBadge();
     }
 
+    function detectBusinessLocation() {
+      const input = document.getElementById('bizLocation');
+      if (!navigator.geolocation) {
+        input.value = lang === 'ar' ? 'عبري - المنطقة الصناعية' : 'Ibri Industrial Area';
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(
+        pos => {
+          input.value = `GPS (${pos.coords.latitude.toFixed(4)}, ${pos.coords.longitude.toFixed(4)})`;
+          showToast(lang === 'ar' ? 'تم تحديد موقع الشركة تلقائياً' : 'Business location detected');
+        },
+        () => {
+          showToast(lang === 'ar' ? 'تعذر GPS؛ يمكنك كتابة مقر الشركة' : 'GPS unavailable; type company location');
+        },
+        { enableHighAccuracy: true, timeout: 7000 }
+      );
+    }
+
+    function detectCustomerLocation() {
+      const status = document.getElementById('locStatus');
+      const input = document.getElementById('customerLoc');
+      if (!navigator.geolocation) {
+        status.textContent = lang === 'ar' ? 'المتصفح لا يدعم GPS؛ اكتب ولايتك.' : 'GPS unsupported; type your city.';
+        return;
+      }
+      status.textContent = lang === 'ar' ? 'جاري تحديد موقعك تلقائياً...' : 'Detecting your location...';
+      navigator.geolocation.getCurrentPosition(
+        pos => {
+          input.value = `GPS (${pos.coords.latitude.toFixed(4)}, ${pos.coords.longitude.toFixed(4)})`;
+          status.textContent = lang === 'ar' ? 'تم تحديد موقع التوصيل بنجاح.' : 'Delivery location detected.';
+          renderCart();
+        },
+        () => {
+          status.textContent = lang === 'ar' ? 'تعذر الوصول للموقع؛ اكتب منطقتك يدوياً.' : 'Location denied; enter area manually.';
+        },
+        { enableHighAccuracy: true, timeout: 7000 }
+      );
+    }
+
     function renderPresets() {
       const box = document.getElementById('presetChips');
       box.innerHTML = PRESET_GOODS.map(g => {
@@ -786,6 +910,7 @@
       const cond = document.getElementById('pCond').value;
       const price = Math.max(0.5, Number(document.getElementById('pPrice').value) || 10);
       const oldPrice = Number(document.getElementById('pOldPrice').value) || price * 1.6;
+      const originText = (document.getElementById('bizLocation').value || '').trim() || (lang === 'ar' ? 'عبري' : 'Ibri');
 
       const added = [];
 
@@ -799,7 +924,9 @@
             cat: p.cat || fallbackCat,
             cond,
             price: p.price,
-            oldPrice: p.oldPrice
+            oldPrice: p.oldPrice,
+            originAr: originText,
+            originEn: originText
           });
         }
       });
@@ -818,7 +945,9 @@
           cat: fallbackCat,
           cond,
           price,
-          oldPrice
+          oldPrice,
+          originAr: originText,
+          originEn: originText
         });
       });
 
@@ -852,7 +981,9 @@
         <div class="my-item">
           <div>
             <strong>${lang === 'ar' ? p.nameAr : p.nameEn}</strong>
-            <div style="font-size:.82rem;color:var(--muted)">${t.cats[p.cat] || p.cat} • ${Number(p.price).toFixed(2)} OMR</div>
+            <div style="font-size:.82rem;color:var(--muted)">
+              ${t.cats[p.cat] || p.cat} • ${Number(p.price).toFixed(2)} OMR • ${t.fromPrefix} ${lang === 'ar' ? p.originAr : p.originEn}
+            </div>
           </div>
           <button class="btn btn-danger btn-sm" onclick="deleteProduct(${p.id})">${t.remove}</button>
         </div>
@@ -889,7 +1020,7 @@
       const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
       const list = products.filter(p => {
         const catOk = activeCat === 'all' || p.cat === activeCat;
-        const text = `${p.nameAr} ${p.nameEn}`.toLowerCase();
+        const text = `${p.nameAr} ${p.nameEn} ${p.originAr} ${p.originEn}`.toLowerCase();
         return catOk && (!q || text.includes(q));
       });
 
@@ -901,6 +1032,10 @@
               <span class="cond">${t.conds[p.cond] || p.cond}</span>
             </div>
             <h3 style="margin:10px 0 4px;font-size:1.02rem">${lang === 'ar' ? p.nameAr : p.nameEn}</h3>
+            <div class="origin-badge">
+              <span>📍</span>
+              <span>${t.fromPrefix} ${lang === 'ar' ? p.originAr : p.originEn}</span>
+            </div>
             <div class="price-row">
               <span class="price">${Number(p.price).toFixed(2)} OMR</span>
               ${p.oldPrice ? `<span class="old-price">${Number(p.oldPrice).toFixed(2)} OMR</span>` : ''}
@@ -929,23 +1064,37 @@
       renderCart();
     }
 
+    function getDeliveryFee() {
+      const sel = document.getElementById('deliveryMethod');
+      return sel ? Number(sel.value.split('|')[1] || 0) : 0;
+    }
+
     function renderCart() {
       const t = I18N[lang];
       const count = cart.reduce((s, i) => s + i.qty, 0);
-      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const subTotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const delivFee = cart.length ? getDeliveryFee() : 0;
+      const grandTotal = subTotal + delivFee;
+
       document.getElementById('cartCount').textContent = count;
-      document.getElementById('cartTotal').textContent = `${total.toFixed(2)} OMR`;
+      document.getElementById('cartSubTotal').textContent = `${subTotal.toFixed(2)} OMR`;
+      document.getElementById('cartDelivFee').textContent = `${delivFee.toFixed(2)} OMR`;
+      document.getElementById('cartTotal').textContent = `${grandTotal.toFixed(2)} OMR`;
 
       const box = document.getElementById('cartItems');
+      const routeBox = document.getElementById('routePreview');
+
       if (!cart.length) {
-        box.innerHTML = `<p style="color:var(--muted)">${t.emptyCart}</p>`;
+        box.innerHTML = `<p style="color:var(--muted);margin:4px 0">${t.emptyCart}</p>`;
+        routeBox.classList.add('hidden');
         return;
       }
+
       box.innerHTML = cart.map(i => `
         <div class="cart-item">
           <div>
             <div style="font-weight:700">${lang === 'ar' ? i.nameAr : i.nameEn}</div>
-            <small style="color:var(--muted)">${(i.price * i.qty).toFixed(2)} OMR</small>
+            <small style="color:var(--muted)">📍 ${t.fromPrefix} ${lang === 'ar' ? i.originAr : i.originEn} • ${(i.price * i.qty).toFixed(2)} OMR</small>
           </div>
           <div style="display:flex;gap:6px;align-items:center">
             <button class="btn btn-outline btn-sm" onclick="changeQty(${i.id}, -1)">-</button>
@@ -954,10 +1103,18 @@
           </div>
         </div>
       `).join('');
+
+      const origins = [...new Set(cart.map(i => lang === 'ar' ? i.originAr : i.originEn))].join(' + ');
+      const dest = (document.getElementById('customerLoc').value || '').trim() || (lang === 'ar' ? 'لم يُحدد موقعك بعد' : 'Destination not set yet');
+      routeBox.classList.remove('hidden');
+      routeBox.innerHTML = lang === 'ar'
+        ? `<strong>مسار الشحنة:</strong><br>من موقع الشركة: ${origins}<br>إلى موقع الزبون: ${dest}`
+        : `<strong>Shipment Route:</strong><br>From Seller: ${origins}<br>To Customer: ${dest}`;
     }
 
     function toggleCart(open) {
       document.getElementById('cartBackdrop').classList.toggle('hidden', !open);
+      if (open) renderCart();
     }
 
     function checkoutDemo() {
