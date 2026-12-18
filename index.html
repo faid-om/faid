@@ -19,7 +19,10 @@
       --shadow: 0 18px 42px rgba(12, 54, 29, 0.09);
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
     bdi, .brand-ar { unicode-bidi: isolate; direction: rtl; }
 
     @keyframes floatY {
@@ -50,6 +53,7 @@
       z-index: 30;
       background: rgba(12, 54, 29, 0.94);
       backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       color: #fff;
       padding: 12px 18px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.12);
@@ -111,6 +115,8 @@
       cursor: pointer;
       background: var(--accent);
       color: #fff;
+      -webkit-appearance: none;
+      appearance: none;
       transition: transform 0.16s ease, background 0.16s ease;
     }
 
@@ -153,6 +159,7 @@
       position: relative;
       background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--border);
       border-radius: 28px;
       padding: 36px 24px 30px;
@@ -335,6 +342,8 @@
       border: 1px solid var(--border);
       background: #fff;
       color: var(--text);
+      -webkit-appearance: none;
+      appearance: none;
     }
 
     .grid {
@@ -403,6 +412,8 @@
       background: #fff;
       color: var(--text);
       font-family: inherit;
+      -webkit-appearance: none;
+      appearance: none;
     }
     textarea { min-height: 82px; resize: vertical; }
 
@@ -482,6 +493,8 @@
       font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
+      -webkit-appearance: none;
+      appearance: none;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
     }
 
@@ -504,6 +517,7 @@
       flex-direction: column;
       gap: 12px;
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
     }
     .cart-item { border: 1px solid var(--border); border-radius: 12px; padding: 11px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
     .delivery-box { border: 1px solid var(--border); border-radius: 14px; padding: 12px; background: var(--surface-soft); }
@@ -529,15 +543,15 @@
     <div class="nav-inner">
       <div class="brand" onclick="openRoleGate()">
         <span class="brand-logo-wrap" id="headerLogoBox"></span>
-        <span style="opacity:.92"><bdi class="brand-ar">فايض</bdi></span>
+        <span style="opacity:.92" data-i18n="brandName">فايض</span>
       </div>
 
       <div class="nav-actions">
         <span id="roleBadge" class="role-pill">اختر دورك</span>
-        <button class="btn btn-ghost btn-sm" onclick="openRoleGate()">الرئيسية</button>
-        <button class="btn btn-ghost btn-sm" onclick="toggleLang()">EN / عربي</button>
+        <button class="btn btn-ghost btn-sm" onclick="openRoleGate()" data-i18n="home">الرئيسية</button>
+        <button class="btn btn-ghost btn-sm" onclick="toggleLang()" data-i18n="langBtn">EN / عربي</button>
         <button class="btn btn-sm" onclick="toggleCart(true)">
-          السلة (<span id="cartCount">0</span>)
+          <span data-i18n="cart">السلة</span> (<span id="cartCount">0</span>)
         </button>
       </div>
     </div>
@@ -549,9 +563,9 @@
       <div class="hero-orb two"></div>
 
       <div class="hero-logo" id="heroLogoBox"></div>
-      <span class="tag">سوق الفائض الذكي • عُمان</span>
-      <h1><bdi class="brand-ar">فايض</bdi></h1>
-      <p class="hero-lead">إعادة تدوير الفائض التجاري بسرعة وشفافية.</p>
+      <span class="tag" data-i18n="heroTag">سوق الفائض الذكي • عُمان</span>
+      <h1 data-i18n="brandName">فايض</h1>
+      <p class="hero-lead" data-i18n="heroLead">إعادة تدوير الفائض التجاري بسرعة وشفافية.</p>
 
       <div class="floating-tabs">
         <div class="float-tab" onclick="selectRole('customer')">
@@ -565,8 +579,8 @@
             </div>
             <span class="tab-arrow">←</span>
           </div>
-          <h3 style="margin:0 0 4px">زبون</h3>
-          <p style="margin:0;color:var(--muted);font-size:.9rem">تصفح العروض والتوصيل</p>
+          <h3 style="margin:0 0 4px" data-i18n="custTitleShort">زبون</h3>
+          <p style="margin:0;color:var(--muted);font-size:.9rem" data-i18n="custDescShort">تصفح العروض والتوصيل</p>
         </div>
 
         <div class="float-tab biz" onclick="selectRole('business')">
@@ -579,28 +593,28 @@
             </div>
             <span class="tab-arrow">←</span>
           </div>
-          <h3 style="margin:0 0 4px">شركة</h3>
-          <p style="margin:0;color:var(--muted);font-size:.9rem">عرض الفائض وحساب الربح</p>
+          <h3 style="margin:0 0 4px" data-i18n="bizTitleShort">شركة</h3>
+          <p style="margin:0;color:var(--muted);font-size:.9rem" data-i18n="bizDescShort">عرض الفائض وحساب الربح</p>
         </div>
       </div>
 
       <div class="stats">
-        <div class="stat"><strong id="statItems">8</strong><span>منتج نشط</span></div>
-        <div class="stat"><strong id="statBizShare">80%</strong><span>ربح الشركة</span></div>
-        <div class="stat"><strong id="statFee">20%</strong><span>عمولة فايض</span></div>
-        <div class="stat"><strong>OMR</strong><span>العملة</span></div>
+        <div class="stat"><strong id="statItems">8</strong><span data-i18n="statItems">منتج نشط</span></div>
+        <div class="stat"><strong id="statBizShare">80%</strong><span data-i18n="statShare">ربح الشركة</span></div>
+        <div class="stat"><strong id="statFee">20%</strong><span data-i18n="statFee">عمولة فايض</span></div>
+        <div class="stat"><strong>OMR</strong><span data-i18n="statCurr">العملة</span></div>
       </div>
     </section>
 
     <section id="customerView" class="hidden">
       <div class="toolbar">
         <div>
-          <h2 style="margin:0">المنتجات الفائضة</h2>
-          <small style="color:var(--muted)">نقطة انطلاق الشحنة ظاهرة على كل منتج</small>
+          <h2 style="margin:0" data-i18n="custProductsTitle">المنتجات الفائضة</h2>
+          <small style="color:var(--muted)" data-i18n="custProductsSub">نقطة انطلاق الشحنة ظاهرة على كل منتج</small>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <input id="searchInput" class="search-input" oninput="renderProducts()" placeholder="ابحث عن منتج أو مدينة..." />
-          <button class="btn btn-outline btn-sm" onclick="selectRole('business')">شركة</button>
+          <button class="btn btn-outline btn-sm" onclick="selectRole('business')" data-i18n="bizTitleShort">شركة</button>
         </div>
       </div>
       <div class="filters" id="categoryFilters"></div>
@@ -610,67 +624,67 @@
     <section id="businessView" class="hidden">
       <div class="toolbar">
         <div>
-          <h2 style="margin:0">لوحة الشركة وحاسبة الربح</h2>
+          <h2 style="margin:0" data-i18n="bizPanelTitle">لوحة الشركة وحاسبة الربح</h2>
           <small style="color:var(--muted)" id="bizHintText">عمولة فايض 20% وصافي ربح الشركة 80%</small>
         </div>
-        <button class="btn btn-outline btn-sm" onclick="selectRole('customer')">زبون</button>
+        <button class="btn btn-outline btn-sm" onclick="selectRole('customer')" data-i18n="custTitleShort">زبون</button>
       </div>
 
       <div class="biz-layout">
         <div class="form-card">
-          <h3 style="margin:0 0 6px">1. اختر السلع الموجودة عندك</h3>
+          <h3 style="margin:0 0 6px" data-i18n="step1">1. اختر السلع الموجودة عندك</h3>
           <div class="preset-grid" id="presetChips"></div>
 
-          <label>2. أو اكتب السلع الموجودة عندك</label>
+          <label data-i18n="step2">2. أو اكتب السلع الموجودة عندك</label>
           <textarea id="customItemsText" placeholder="كراتين شحن، طابعات حرارية"></textarea>
 
           <div style="margin-top:12px">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px">
-              <label style="margin:0">3. موقع الشركة (نقطة الانطلاق)</label>
-              <button type="button" class="btn btn-outline btn-sm" onclick="detectBusinessLocation()">تحديد تلقائي</button>
+              <label style="margin:0" data-i18n="step3">3. موقع الشركة (نقطة الانطلاق)</label>
+              <button type="button" class="btn btn-outline btn-sm" onclick="detectBusinessLocation()" data-i18n="autoDetect">تحديد تلقائي</button>
             </div>
             <input id="bizLocation" value="عبري - المنطقة الصناعية" />
           </div>
 
           <div class="form-grid" style="margin-top:12px">
             <div>
-              <label>الفئة</label>
+              <label data-i18n="lblCat">الفئة</label>
               <select id="pCat">
-                <option value="packaging">تغليف وتخزين</option>
-                <option value="office">أثاث ومكاتب</option>
-                <option value="tech">إلكترونيات</option>
-                <option value="lighting">إضاءة ومعدات</option>
+                <option value="packaging" data-i18n="catPackaging">تغليف وتخزين</option>
+                <option value="office" data-i18n="catOffice">أثاث ومكاتب</option>
+                <option value="tech" data-i18n="catTech">إلكترونيات</option>
+                <option value="lighting" data-i18n="catLighting">إضاءة ومعدات</option>
               </select>
             </div>
             <div>
-              <label>الحالة</label>
+              <label data-i18n="lblCond">الحالة</label>
               <select id="pCond">
-                <option value="newBox">جديد بكرتونه</option>
-                <option value="likeNew">شبه جديد</option>
-                <option value="surplus">فائض مخزون</option>
+                <option value="newBox" data-i18n="condNewBox">جديد بكرتونه</option>
+                <option value="likeNew" data-i18n="condLikeNew">شبه جديد</option>
+                <option value="surplus" data-i18n="condSurplus">فائض مخزون</option>
               </select>
             </div>
             <div>
-              <label>سعر البيع (OMR)</label>
+              <label data-i18n="lblPrice">سعر البيع (OMR)</label>
               <input id="pPrice" type="number" min="0.5" step="0.5" value="10" oninput="updateProfitPreview()" />
             </div>
             <div>
-              <label>السعر الأصلي (OMR)</label>
+              <label data-i18n="lblOldPrice">السعر الأصلي (OMR)</label>
               <input id="pOldPrice" type="number" min="0.5" step="0.5" value="18" />
             </div>
           </div>
 
           <div class="profit-box">
-            <div class="profit-row"><span>سعر العرض:</span><strong id="calcSellVal">10.00 OMR</strong></div>
+            <div class="profit-row"><span data-i18n="calcListing">سعر العرض:</span><strong id="calcSellVal">10.00 OMR</strong></div>
             <div class="profit-row" style="color:#b45309"><span id="calcFeeLbl">استقطاع فايض (20%):</span><strong id="calcFeeVal">- 2.00 OMR</strong></div>
             <div class="profit-row net"><span id="calcNetLbl">صافي ربحك (80%):</span><strong id="calcNetVal">8.00 OMR</strong></div>
           </div>
 
-          <button class="btn" style="margin-top:14px" onclick="publishSelectedAndCustom()">نشر السلع</button>
+          <button class="btn" style="margin-top:14px" onclick="publishSelectedAndCustom()" data-i18n="publishBtn">نشر السلع</button>
         </div>
 
         <div class="form-card">
-          <h3 style="margin:0 0 8px">سلع الشركة والأرباح</h3>
+          <h3 style="margin:0 0 8px" data-i18n="bizStockTitle">سلع الشركة والأرباح</h3>
           <div id="bizTotalsSummary" class="profit-box" style="margin:0 0 12px"></div>
           <div id="companyStockList"></div>
         </div>
@@ -680,79 +694,79 @@
     <section id="adminView" class="hidden">
       <div class="toolbar">
         <div>
-          <h2 style="margin:0">إدارة فايض (الستاف)</h2>
-          <small style="color:var(--muted)">تخفيض الأسعار • حجب السلع والمواقع • تعديل العمولة</small>
+          <h2 style="margin:0" data-i18n="adminPanelTitle">إدارة فايض (الموظف)</h2>
+          <small style="color:var(--muted)" data-i18n="adminPanelSub">تخفيض الأسعار • حجب السلع والمواقع • تعديل العمولة</small>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button class="btn btn-outline btn-sm" onclick="exportSnapshot()">تصدير JSON</button>
-          <button class="btn btn-outline btn-sm" onclick="resetDemoData()">استعادة الافتراضي</button>
-          <button class="btn btn-danger btn-sm" onclick="logoutAdmin()">خروج</button>
+          <button class="btn btn-outline btn-sm" onclick="exportSnapshot()" data-i18n="exportJson">تصدير JSON</button>
+          <button class="btn btn-outline btn-sm" onclick="resetDemoData()" data-i18n="resetBtn">استعادة الافتراضي</button>
+          <button class="btn btn-danger btn-sm" onclick="logoutAdmin()" data-i18n="logoutBtn">خروج</button>
         </div>
       </div>
 
       <div class="stats" style="margin-bottom:18px" id="adminStatsBox"></div>
       <div class="admin-grid">
         <div class="form-card">
-          <h3 style="margin:0 0 10px">إعدادات العمولة والسقف السعري</h3>
+          <h3 style="margin:0 0 10px" data-i18n="adminSettingsTitle">إعدادات العمولة والسقف السعري</h3>
           <div class="form-grid">
-            <div><label>العمولة (%)</label><input id="adminCommInput" type="number" min="0" max="60" value="20" /></div>
-            <div><label>سقف السعر (OMR)</label><input id="adminCapInput" type="number" min="1" value="100" /></div>
+            <div><label data-i18n="lblComm">العمولة (%)</label><input id="adminCommInput" type="number" min="0" max="60" value="20" /></div>
+            <div><label data-i18n="lblCap">سقف السعر (OMR)</label><input id="adminCapInput" type="number" min="1" value="100" /></div>
           </div>
-          <button class="btn btn-primary btn-sm" style="margin-top:10px" onclick="saveAdminSettings()">حفظ</button>
+          <button class="btn btn-primary btn-sm" style="margin-top:10px" onclick="saveAdminSettings()" data-i18n="saveBtn">حفظ</button>
           <hr style="border:none;border-top:1px solid var(--border);margin:16px 0" />
           <div id="adminItemsList"></div>
         </div>
         <div class="form-card">
-          <h3 style="margin:0 0 10px">سجل الإجراءات</h3>
+          <h3 style="margin:0 0 10px" data-i18n="auditTitle">سجل الإجراءات</h3>
           <div id="auditLogBox"></div>
         </div>
       </div>
     </section>
   </main>
 
-  <button class="staff-dock" onclick="openAdminGate()">🔐 الستاف</button>
+  <button class="staff-dock" onclick="openAdminGate()">🔐 <span data-i18n="staffBtn">موظف</span></button>
 
   <div id="adminLoginModal" class="modal-backdrop hidden" onclick="if(event.target===this)closeAdminModal()">
     <div class="modal-card">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-        <h3 style="margin:0">دخول ستاف فايض</h3>
+        <h3 style="margin:0" data-i18n="loginTitle">دخول موظف فايض</h3>
         <button class="btn btn-outline btn-sm" onclick="closeAdminModal()">✕</button>
       </div>
-      <label>البريد الإلكتروني</label>
+      <label data-i18n="lblEmail">البريد الإلكتروني</label>
       <input id="adminEmailInput" type="email" placeholder="admin@faid.om" style="margin-bottom:10px" />
-      <label>كلمة المرور</label>
+      <label data-i18n="lblPass">كلمة المرور</label>
       <input id="adminPassInput" type="password" placeholder="••••••••" style="margin-bottom:12px" />
       <small id="adminLoginError" style="display:block;color:#b91c1c;margin-bottom:10px"></small>
-      <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="submitAdminLogin()">دخول</button>
+      <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="submitAdminLogin()" data-i18n="loginBtn">دخول</button>
     </div>
   </div>
 
   <div id="cartBackdrop" class="drawer-backdrop hidden" onclick="if(event.target===this)toggleCart(false)">
     <aside class="drawer">
       <div style="display:flex;justify-content:space-between;align-items:center">
-        <h3 style="margin:0">السلة والتوصيل</h3>
+        <h3 style="margin:0" data-i18n="cartDrawerTitle">السلة والتوصيل</h3>
         <button class="btn btn-outline btn-sm" onclick="toggleCart(false)">✕</button>
       </div>
       <div id="cartItems" style="display:flex;flex-direction:column;gap:10px"></div>
       <div class="delivery-box">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
-          <strong style="font-size:.9rem">موقع التوصيل</strong>
-          <button type="button" class="btn btn-outline btn-sm" onclick="detectCustomerLocation()">تحديد تلقائي</button>
+          <strong style="font-size:.9rem" data-i18n="delivLocTitle">موقع التوصيل</strong>
+          <button type="button" class="btn btn-outline btn-sm" onclick="detectCustomerLocation()" data-i18n="autoDetect">تحديد تلقائي</button>
         </div>
         <input id="customerLoc" oninput="renderCart()" placeholder="مثال: عبري / مسقط" style="margin-bottom:8px" />
         <select id="deliveryMethod" onchange="renderCart()">
-          <option value="courier|1.5">مندوب فايض (1.50 OMR)</option>
-          <option value="express|2.5">سريع بين الولايات (2.50 OMR)</option>
-          <option value="pickup|0">استلام من الشركة (0.00 OMR)</option>
+          <option value="courier|1.5" data-i18n="delivCourier">مندوب فايض (1.50 OMR)</option>
+          <option value="express|2.5" data-i18n="delivExpress">سريع بين الولايات (2.50 OMR)</option>
+          <option value="pickup|0" data-i18n="delivPickup">استلام من الشركة (0.00 OMR)</option>
         </select>
         <small id="locStatus" style="display:block;margin-top:6px;color:var(--muted)"></small>
         <div id="routePreview" class="route-preview hidden"></div>
       </div>
       <div style="border-top:1px solid var(--border);padding-top:12px;margin-top:auto">
-        <div class="profit-row"><span>المنتجات:</span><strong id="cartSubTotal">0.00 OMR</strong></div>
-        <div class="profit-row"><span>التوصيل:</span><strong id="cartDelivFee">0.00 OMR</strong></div>
-        <div class="profit-row net"><span>الإجمالي:</span><strong id="cartTotal">0.00 OMR</strong></div>
-        <button class="btn" style="width:100%;justify-content:center;margin-top:8px" onclick="checkoutDemo()">تأكيد الطلب</button>
+        <div class="profit-row"><span data-i18n="subTotal">المنتجات:</span><strong id="cartSubTotal">0.00 OMR</strong></div>
+        <div class="profit-row"><span data-i18n="delivFee">التوصيل:</span><strong id="cartDelivFee">0.00 OMR</strong></div>
+        <div class="profit-row net"><span data-i18n="grandTotal">الإجمالي:</span><strong id="cartTotal">0.00 OMR</strong></div>
+        <button class="btn" style="width:100%;justify-content:center;margin-top:8px" onclick="checkoutDemo()" data-i18n="checkoutBtn">تأكيد الطلب</button>
       </div>
     </aside>
   </div>
@@ -760,21 +774,228 @@
   <div id="toast" class="toast hidden"></div>
 
   <script>
-    const STORAGE_KEY = 'faid_products_v7';
-    const SETTINGS_KEY = 'faid_settings_v7';
-    const AUDIT_KEY = 'faid_audit_v7';
+    const STORAGE_KEY = 'faid_products_v9';
+    const SETTINGS_KEY = 'faid_settings_v9';
+    const AUDIT_KEY = 'faid_audit_v9';
     const ADMIN_EMAIL = 'admin@faid.om';
     const ADMIN_PASS = 'Faid@2026';
 
+    const I18N = {
+      ar: {
+        brandName: 'فايض',
+        home: 'الرئيسية',
+        langBtn: 'EN / عربي',
+        cart: 'السلة',
+        roleUnset: 'اختر دورك',
+        roleCust: 'زبون',
+        roleBiz: 'شركة',
+        roleAdmin: 'موظف',
+        staffBtn: 'موظف',
+        heroTag: 'سوق الفائض الذكي • عُمان',
+        heroLead: 'إعادة تدوير الفائض التجاري بسرعة وشفافية.',
+        custTitleShort: 'زبون',
+        custDescShort: 'تصفح العروض والتوصيل',
+        bizTitleShort: 'شركة',
+        bizDescShort: 'عرض الفائض وحساب الربح',
+        statItems: 'منتج نشط',
+        statShare: 'ربح الشركة',
+        statFee: 'عمولة فايض',
+        statCurr: 'العملة',
+        custProductsTitle: 'المنتجات الفائضة',
+        custProductsSub: 'نقطة انطلاق الشحنة ظاهرة على كل منتج',
+        searchPh: 'ابحث عن منتج أو مدينة...',
+        bizPanelTitle: 'لوحة الشركة وحاسبة الربح',
+        step1: '1. اختر السلع الموجودة عندك',
+        step2: '2. أو اكتب السلع الموجودة عندك',
+        customPh: 'كراتين شحن، طابعات حرارية',
+        step3: '3. موقع الشركة (نقطة الانطلاق)',
+        autoDetect: 'تحديد تلقائي',
+        lblCat: 'الفئة',
+        lblCond: 'الحالة',
+        lblPrice: 'سعر البيع (OMR)',
+        lblOldPrice: 'السعر الأصلي (OMR)',
+        calcListing: 'سعر العرض:',
+        publishBtn: 'نشر السلع',
+        bizStockTitle: 'سلع الشركة والأرباح',
+        adminPanelTitle: 'إدارة فايض (الموظف)',
+        adminPanelSub: 'تخفيض الأسعار • حجب السلع والمواقع • تعديل العمولة',
+        exportJson: 'تصدير JSON',
+        resetBtn: 'استعادة الافتراضي',
+        logoutBtn: 'خروج',
+        adminSettingsTitle: 'إعدادات العمولة والسقف السعري',
+        lblComm: 'العمولة (%)',
+        lblCap: 'سقف السعر (OMR)',
+        saveBtn: 'حفظ',
+        auditTitle: 'سجل الإجراءات',
+        loginTitle: 'دخول موظف فايض',
+        lblEmail: 'البريد الإلكتروني',
+        lblPass: 'كلمة المرور',
+        loginBtn: 'دخول',
+        loginErr: 'بيانات الدخول غير صحيحة.',
+        cartDrawerTitle: 'السلة والتوصيل',
+        delivLocTitle: 'موقع التوصيل',
+        custLocPh: 'مثال: عبري / مسقط',
+        delivCourier: 'مندوب فايض (1.50 OMR)',
+        delivExpress: 'سريع بين الولايات (2.50 OMR)',
+        delivPickup: 'استلام من الشركة (0.00 OMR)',
+        subTotal: 'المنتجات:',
+        delivFee: 'التوصيل:',
+        grandTotal: 'الإجمالي:',
+        checkoutBtn: 'تأكيد الطلب',
+        addCart: 'أضف للسلة',
+        fromPrefix: 'من:',
+        emptyCart: 'السلة فارغة.',
+        routeLabel: 'المسار:',
+        toLabel: 'إلى',
+        noDest: 'لم يُحدد بعد',
+        blocked: 'محجوبة',
+        highPrice: 'سعر مرتفع',
+        updateBtn: 'تحديث',
+        blockBtn: 'حجب',
+        unblockBtn: 'إظهار',
+        blockOriginBtn: 'حجب الموقع',
+        deleteBtn: 'حذف',
+        allCats: 'الكل',
+        catPackaging: 'تغليف وتخزين',
+        catOffice: 'أثاث ومكاتب',
+        catTech: 'إلكترونيات',
+        catLighting: 'إضاءة ومعدات',
+        condNewBox: 'جديد بكرتونه',
+        condLikeNew: 'شبه جديد',
+        condSurplus: 'فائض مخزون',
+        totalGoods: 'إجمالي السلع:',
+        commissionRow: 'عمولة فايض',
+        netProfitRow: 'صافي الربح',
+        priceLbl: 'سعر',
+        netLbl: 'صافي',
+        statAll: 'الكل',
+        statActive: 'نشط',
+        statBlocked: 'محجوب',
+        statExpectedFee: 'عمولة متوقعة',
+        toastAdded: 'تمت الإضافة',
+        toastPublished: 'تم النشر',
+        toastPickFirst: 'اختر أو اكتب سلعة أولاً',
+        toastSaved: 'تم الحفظ',
+        toastUpdated: 'تم التحديث',
+        toastCopied: 'تم النسخ',
+        toastOrdered: 'تم تأكيد الطلب',
+        toastLocOk: 'تم التحديد تلقائياً',
+        toastLocManual: 'اكتب موقعك يدوياً',
+        toastNoGps: 'تعذر GPS'
+      },
+      en: {
+        brandName: 'FAID',
+        home: 'Home',
+        langBtn: 'عربي / EN',
+        cart: 'Cart',
+        roleUnset: 'Choose Role',
+        roleCust: 'Customer',
+        roleBiz: 'Business',
+        roleAdmin: 'Staff',
+        staffBtn: 'Staff',
+        heroTag: 'Smart Surplus Market • Oman',
+        heroLead: 'Give commercial surplus a fast, transparent second life.',
+        custTitleShort: 'Customer',
+        custDescShort: 'Browse deals & delivery',
+        bizTitleShort: 'Business',
+        bizDescShort: 'List stock & calculate profit',
+        statItems: 'Active Items',
+        statShare: 'Business Share',
+        statFee: 'FAID Fee',
+        statCurr: 'Currency',
+        custProductsTitle: 'Surplus Products',
+        custProductsSub: 'Shipment origin is shown on every item',
+        searchPh: 'Search product or city...',
+        bizPanelTitle: 'Business Portal & Profit Calculator',
+        step1: '1. Pick items you have in stock',
+        step2: '2. Or type items you have in stock',
+        customPh: 'Shipping boxes, thermal printers',
+        step3: '3. Company location (pickup origin)',
+        autoDetect: 'Auto-Detect',
+        lblCat: 'Category',
+        lblCond: 'Condition',
+        lblPrice: 'Selling Price (OMR)',
+        lblOldPrice: 'Original Price (OMR)',
+        calcListing: 'Listing price:',
+        publishBtn: 'Publish Items',
+        bizStockTitle: 'Company Stock & Earnings',
+        adminPanelTitle: 'FAID Management (Staff)',
+        adminPanelSub: 'Adjust prices • Block items or origins • Update fee',
+        exportJson: 'Export JSON',
+        resetBtn: 'Reset Default',
+        logoutBtn: 'Log Out',
+        adminSettingsTitle: 'Commission & Price Cap Settings',
+        lblComm: 'Commission (%)',
+        lblCap: 'Price Cap (OMR)',
+        saveBtn: 'Save',
+        auditTitle: 'Activity Log',
+        loginTitle: 'FAID Staff Sign In',
+        lblEmail: 'Email',
+        lblPass: 'Password',
+        loginBtn: 'Sign In',
+        loginErr: 'Invalid credentials.',
+        cartDrawerTitle: 'Cart & Delivery',
+        delivLocTitle: 'Delivery Location',
+        custLocPh: 'e.g. Ibri / Muscat',
+        delivCourier: 'FAID Courier (1.50 OMR)',
+        delivExpress: 'Intercity Express (2.50 OMR)',
+        delivPickup: 'Company Pickup (0.00 OMR)',
+        subTotal: 'Subtotal:',
+        delivFee: 'Delivery:',
+        grandTotal: 'Total:',
+        checkoutBtn: 'Place Order',
+        addCart: 'Add to Cart',
+        fromPrefix: 'From:',
+        emptyCart: 'Your cart is empty.',
+        routeLabel: 'Route:',
+        toLabel: 'to',
+        noDest: 'Not set yet',
+        blocked: 'Blocked',
+        highPrice: 'High Price',
+        updateBtn: 'Update',
+        blockBtn: 'Block',
+        unblockBtn: 'Unblock',
+        blockOriginBtn: 'Block Origin',
+        deleteBtn: 'Delete',
+        allCats: 'All',
+        catPackaging: 'Packaging & Storage',
+        catOffice: 'Office Furniture',
+        catTech: 'Electronics',
+        catLighting: 'Lighting & Gear',
+        condNewBox: 'New in Box',
+        condLikeNew: 'Like New',
+        condSurplus: 'Stock Surplus',
+        totalGoods: 'Total Stock:',
+        commissionRow: 'FAID Fee',
+        netProfitRow: 'Net Profit',
+        priceLbl: 'Price',
+        netLbl: 'Net',
+        statAll: 'Total',
+        statActive: 'Active',
+        statBlocked: 'Blocked',
+        statExpectedFee: 'Est. Fee',
+        toastAdded: 'Added to cart',
+        toastPublished: 'Items published',
+        toastPickFirst: 'Pick or enter an item first',
+        toastSaved: 'Settings saved',
+        toastUpdated: 'Updated',
+        toastCopied: 'Copied',
+        toastOrdered: 'Order confirmed',
+        toastLocOk: 'Location detected',
+        toastLocManual: 'Enter your area manually',
+        toastNoGps: 'GPS unavailable'
+      }
+    };
+
     const DEFAULT_ITEMS = [
-      { id: 1, nameAr: 'صناديق تغليف كرتونية (50 قطعة)', nameEn: 'Packaging Boxes (50 pcs)', cat: 'packaging', cond: 'newBox', price: 5, oldPrice: 9, originAr: 'عبري - المنطقة الصناعية', blocked: false },
-      { id: 2, nameAr: 'كرسي مكتبي مريح', nameEn: 'Ergonomic Office Chair', cat: 'office', cond: 'likeNew', price: 12, oldPrice: 24, originAr: 'مسقط - غلا', blocked: false },
-      { id: 3, nameAr: 'لابتوب أعمال مجدد', nameEn: 'Refurbished Business Laptop', cat: 'tech', cond: 'likeNew', price: 85, oldPrice: 140, originAr: 'مسقط - الخوير', blocked: false },
-      { id: 4, nameAr: 'حاويات تخزين شفافة', nameEn: 'Clear Storage Bins', cat: 'packaging', cond: 'surplus', price: 3, oldPrice: 6, originAr: 'عبري - السوق', blocked: false },
-      { id: 5, nameAr: 'رف معدني متعدد الطبقات', nameEn: 'Multi-Tier Metal Rack', cat: 'office', cond: 'newBox', price: 18, oldPrice: 32, originAr: 'صحار - المنطقة الصناعية', blocked: false },
-      { id: 6, nameAr: 'شاشة عرض 24 بوصة', nameEn: '24-inch Display Monitor', cat: 'tech', cond: 'surplus', price: 42, oldPrice: 70, originAr: 'نزوى - فرق', blocked: false },
-      { id: 7, nameAr: 'كشافات LED للمستودعات', nameEn: 'Warehouse LED Floodlights', cat: 'lighting', cond: 'newBox', price: 14, oldPrice: 25, originAr: 'عبري - المنطقة الصناعية', blocked: false },
-      { id: 8, nameAr: 'ماسح باركود لاسلكي', nameEn: 'Wireless Barcode Scanner', cat: 'tech', cond: 'likeNew', price: 19, oldPrice: 35, originAr: 'مسقط - السيب', blocked: false }
+      { id: 1, nameAr: 'صناديق تغليف كرتونية (50 قطعة)', nameEn: 'Packaging Boxes (50 pcs)', cat: 'packaging', cond: 'newBox', price: 5, oldPrice: 9, originAr: 'عبري - المنطقة الصناعية', originEn: 'Ibri Industrial Area', blocked: false },
+      { id: 2, nameAr: 'كرسي مكتبي مريح', nameEn: 'Ergonomic Office Chair', cat: 'office', cond: 'likeNew', price: 12, oldPrice: 24, originAr: 'مسقط - غلا', originEn: 'Muscat - Ghala', blocked: false },
+      { id: 3, nameAr: 'لابتوب أعمال مجدد', nameEn: 'Refurbished Business Laptop', cat: 'tech', cond: 'likeNew', price: 85, oldPrice: 140, originAr: 'مسقط - الخوير', originEn: 'Muscat - Al Khuwair', blocked: false },
+      { id: 4, nameAr: 'حاويات تخزين شفافة', nameEn: 'Clear Storage Bins', cat: 'packaging', cond: 'surplus', price: 3, oldPrice: 6, originAr: 'عبري - السوق', originEn: 'Ibri Market', blocked: false },
+      { id: 5, nameAr: 'رف معدني متعدد الطبقات', nameEn: 'Multi-Tier Metal Rack', cat: 'office', cond: 'newBox', price: 18, oldPrice: 32, originAr: 'صحار - المنطقة الصناعية', originEn: 'Sohar Industrial', blocked: false },
+      { id: 6, nameAr: 'شاشة عرض 24 بوصة', nameEn: '24-inch Display Monitor', cat: 'tech', cond: 'surplus', price: 42, oldPrice: 70, originAr: 'نزوى - فرق', originEn: 'Nizwa - Firq', blocked: false },
+      { id: 7, nameAr: 'كشافات LED للمستودعات', nameEn: 'Warehouse LED Floodlights', cat: 'lighting', cond: 'newBox', price: 14, oldPrice: 25, originAr: 'عبري - المنطقة الصناعية', originEn: 'Ibri Industrial Area', blocked: false },
+      { id: 8, nameAr: 'ماسح باركود لاسلكي', nameEn: 'Wireless Barcode Scanner', cat: 'tech', cond: 'likeNew', price: 19, oldPrice: 35, originAr: 'مسقط - السيب', originEn: 'Muscat - Seeb', blocked: false }
     ];
 
     const PRESET_GOODS = [
@@ -794,8 +1015,34 @@
     let selectedPresets = new Set();
     let settings = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{"commissionPct":20,"priceCap":100}');
     let products = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || [...DEFAULT_ITEMS];
-    let auditLog = JSON.parse(localStorage.getItem(AUDIT_KEY) || '["تهيئة النظام — العمولة 20%"]');
+    let auditLog = JSON.parse(localStorage.getItem(AUDIT_KEY) || '["System ready — 20% fee"]');
     let cart = [];
+
+    function t(key) { return (I18N[lang] && I18N[lang][key]) || key; }
+
+    function applyTranslations() {
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        el.textContent = t(k);
+      });
+      document.getElementById('searchInput').placeholder = t('searchPh');
+      document.getElementById('customItemsText').placeholder = t('customPh');
+      document.getElementById('customerLoc').placeholder = t('custLocPh');
+
+      const badge = document.getElementById('roleBadge');
+      badge.textContent =
+        currentRole === 'customer' ? t('roleCust') :
+        currentRole === 'business' ? t('roleBiz') :
+        currentRole === 'admin' ? t('roleAdmin') : t('roleUnset');
+
+      const pct = Number(settings.commissionPct) || 20;
+      document.getElementById('bizHintText').textContent =
+        lang === 'ar'
+          ? `عمولة فايض ${pct}% وصافي ربح الشركة ${100 - pct}%`
+          : `FAID fee ${pct}% • Business net ${100 - pct}%`;
+    }
 
     function renderLogos() {
       const logoSvg = `
@@ -810,20 +1057,15 @@
               <stop offset="100%" stop-color="#ea580c"/>
             </linearGradient>
           </defs>
-          <!-- Recycling ring -->
           <path d="M98 28 A42 42 0 0 1 131 62 L141 60 L127 78 L111 65 L120 63 A31 31 0 0 0 94 39 Z" fill="url(#faidGreen)"/>
           <path d="M128 86 A42 42 0 0 1 56 97 L47 104 L47 83 L67 86 L61 91 A31 31 0 0 0 118 82 Z" fill="#156b2a"/>
           <path d="M48 76 A42 42 0 0 1 82 20 L85 11 L97 29 L78 36 L80 29 A31 31 0 0 0 58 72 Z" fill="#1f7d32"/>
-          <!-- Orange box -->
           <polygon points="88,43 108,53 88,63 68,53" fill="url(#boxOrange)"/>
           <polygon points="68,53 88,63 88,84 68,74" fill="#d95d0a"/>
           <polygon points="108,53 88,63 88,84 108,74" fill="#f5820d"/>
-          <!-- Leaves inside ring -->
           <path d="M84 86 Q95 66 114 68 Q106 89 84 86 Z" fill="#2d8a2f"/>
           <path d="M84 86 Q72 72 60 77 Q69 92 84 86 Z" fill="#46a32a"/>
-          <!-- FAID wordmark -->
           <text x="156" y="88" font-family="system-ui, -apple-system, Arial, sans-serif" font-size="64" font-weight="900" fill="#0c5922" letter-spacing="1">FAID</text>
-          <!-- Leaf above I -->
           <path d="M294 33 Q305 12 325 14 Q316 36 294 33 Z" fill="#3a9b2c"/>
         </svg>
       `;
@@ -832,8 +1074,8 @@
     }
 
     function addAudit(text) {
-      const t = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-      auditLog = [`[${t}] ${text}`, ...auditLog].slice(0, 25);
+      const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      auditLog = [`[${time}] ${text}`, ...auditLog].slice(0, 25);
       localStorage.setItem(AUDIT_KEY, JSON.stringify(auditLog));
     }
 
@@ -843,7 +1085,7 @@
       document.getElementById('statItems').textContent = products.filter(p => !p.blocked).length;
       document.getElementById('statFee').textContent = `${pct}%`;
       document.getElementById('statBizShare').textContent = `${100 - pct}%`;
-      document.getElementById('bizHintText').textContent = `عمولة فايض ${pct}% وصافي ربح الشركة ${100 - pct}%`;
+      applyTranslations();
     }
 
     function showToast(msg) {
@@ -857,7 +1099,7 @@
     function openRoleGate() {
       currentRole = null;
       ['roleGate', 'customerView', 'businessView', 'adminView'].forEach(id => document.getElementById(id).classList.toggle('hidden', id !== 'roleGate'));
-      document.getElementById('roleBadge').textContent = lang === 'ar' ? 'اختر دورك' : 'Choose Role';
+      applyTranslations();
     }
 
     function selectRole(role) {
@@ -865,7 +1107,7 @@
       currentRole = role;
       const map = { roleGate: null, customerView: 'customer', businessView: 'business', adminView: 'admin' };
       Object.keys(map).forEach(id => document.getElementById(id).classList.toggle('hidden', map[id] !== role));
-      document.getElementById('roleBadge').textContent = role === 'customer' ? 'زبون' : role === 'business' ? 'شركة' : 'إدارة فايض';
+      applyTranslations();
       if (role === 'customer') renderProducts();
       if (role === 'business') { renderPresets(); updateProfitPreview(); renderCompanyStock(); }
       if (role === 'admin') renderAdminPanel();
@@ -885,20 +1127,22 @@
       if (email === ADMIN_EMAIL && pass === ADMIN_PASS) {
         isAdminLoggedIn = true;
         closeAdminModal();
-        addAudit(`دخول الستاف (${email})`);
+        addAudit(`Staff login (${email})`);
         selectRole('admin');
       } else {
-        document.getElementById('adminLoginError').textContent = 'بيانات الدخول غير صحيحة.';
+        document.getElementById('adminLoginError').textContent = t('loginErr');
       }
     }
 
-    function logoutAdmin() { isAdminLoggedIn = false; addAudit('خروج الستاف'); openRoleGate(); }
+    function logoutAdmin() { isAdminLoggedIn = false; addAudit('Staff logout'); openRoleGate(); }
 
     function toggleLang() {
       lang = lang === 'ar' ? 'en' : 'ar';
-      document.documentElement.lang = lang;
-      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      applyTranslations();
+      renderFilters();
       renderProducts();
+      renderPresets();
+      updateProfitPreview();
       renderCompanyStock();
       if (currentRole === 'admin') renderAdminPanel();
       renderCart();
@@ -908,8 +1152,8 @@
       const pct = Number(settings.commissionPct) || 20;
       const sell = Math.max(0, Number(document.getElementById('pPrice').value) || 0);
       const fee = sell * (pct / 100);
-      document.getElementById('calcFeeLbl').textContent = `استقطاع فايض (${pct}%):`;
-      document.getElementById('calcNetLbl').textContent = `صافي ربحك (${100 - pct}%):`;
+      document.getElementById('calcFeeLbl').textContent = `${t('commissionRow')} (${pct}%):`;
+      document.getElementById('calcNetLbl').textContent = `${t('netProfitRow')} (${100 - pct}%):`;
       document.getElementById('calcSellVal').textContent = `${sell.toFixed(2)} OMR`;
       document.getElementById('calcFeeVal').textContent = `- ${fee.toFixed(2)} OMR`;
       document.getElementById('calcNetVal').textContent = `${(sell - fee).toFixed(2)} OMR`;
@@ -917,16 +1161,16 @@
 
     function detectBusinessLocation() {
       navigator.geolocation?.getCurrentPosition(
-        pos => { document.getElementById('bizLocation').value = `GPS (${pos.coords.latitude.toFixed(4)}, ${pos.coords.longitude.toFixed(4)})`; showToast('تم تحديد موقع الشركة'); },
-        () => showToast('تعذر GPS')
+        pos => { document.getElementById('bizLocation').value = `GPS (${pos.coords.latitude.toFixed(4)}, ${pos.coords.longitude.toFixed(4)})`; showToast(t('toastLocOk')); },
+        () => showToast(t('toastNoGps'))
       );
     }
 
     function detectCustomerLocation() {
       const status = document.getElementById('locStatus');
       navigator.geolocation?.getCurrentPosition(
-        pos => { document.getElementById('customerLoc').value = `GPS (${pos.coords.latitude.toFixed(4)}, ${pos.coords.longitude.toFixed(4)})`; status.textContent = 'تم التحديد تلقائياً'; renderCart(); },
-        () => { status.textContent = 'اكتب موقعك يدوياً'; }
+        pos => { document.getElementById('customerLoc').value = `GPS (${pos.coords.latitude.toFixed(4)}, ${pos.coords.longitude.toFixed(4)})`; status.textContent = t('toastLocOk'); renderCart(); },
+        () => { status.textContent = t('toastLocManual'); }
       );
     }
 
@@ -943,19 +1187,19 @@
       const cond = document.getElementById('pCond').value;
       const price = Math.max(0.5, Number(document.getElementById('pPrice').value) || 10);
       const oldPrice = Number(document.getElementById('pOldPrice').value) || price * 1.5;
-      const origin = (document.getElementById('bizLocation').value || '').trim() || 'عبري';
+      const origin = (document.getElementById('bizLocation').value || '').trim() || 'Ibri';
       const added = [];
-      selectedPresets.forEach(k => { const p = PRESET_GOODS.find(x => x.key === k); if (p) added.push({ id: Date.now() + Math.random(), nameAr: p.ar, nameEn: p.en, cat: p.cat, cond, price: p.price, oldPrice: p.oldPrice, originAr: origin, blocked: false }); });
-      (document.getElementById('customItemsText').value || '').split(/[\n،,]+/).map(s => s.trim()).filter(Boolean).forEach(name => added.push({ id: Date.now() + Math.random(), nameAr: name, nameEn: name, cat, cond, price, oldPrice, originAr: origin, blocked: false }));
-      if (!added.length) return showToast('اختر أو اكتب سلعة أولاً');
+      selectedPresets.forEach(k => { const p = PRESET_GOODS.find(x => x.key === k); if (p) added.push({ id: Date.now() + Math.random(), nameAr: p.ar, nameEn: p.en, cat: p.cat, cond, price: p.price, oldPrice: p.oldPrice, originAr: origin, originEn: origin, blocked: false }); });
+      (document.getElementById('customItemsText').value || '').split(/[\n،,]+/).map(s => s.trim()).filter(Boolean).forEach(name => added.push({ id: Date.now() + Math.random(), nameAr: name, nameEn: name, cat, cond, price, oldPrice, originAr: origin, originEn: origin, blocked: false }));
+      if (!added.length) return showToast(t('toastPickFirst'));
       products = [...added, ...products];
-      addAudit(`إضافة ${added.length} سلعة من ${origin}`);
+      addAudit(`Added ${added.length} item(s) from ${origin}`);
       saveProducts();
       selectedPresets.clear();
       document.getElementById('customItemsText').value = '';
       renderPresets();
       renderCompanyStock();
-      showToast('تم النشر');
+      showToast(t('toastPublished'));
     }
 
     function renderCompanyStock() {
@@ -964,20 +1208,21 @@
       const gross = active.reduce((s, p) => s + Number(p.price), 0);
       const fee = gross * rate;
       document.getElementById('bizTotalsSummary').innerHTML =
-        `<div class="profit-row"><span>إجمالي السلع:</span><strong>${gross.toFixed(2)} OMR</strong></div>
-         <div class="profit-row" style="color:#b45309"><span>عمولة فايض (${settings.commissionPct}%):</span><strong>- ${fee.toFixed(2)} OMR</strong></div>
-         <div class="profit-row net"><span>صافي الربح (${100 - settings.commissionPct}%):</span><strong>${(gross - fee).toFixed(2)} OMR</strong></div>`;
+        `<div class="profit-row"><span>${t('totalGoods')}</span><strong>${gross.toFixed(2)} OMR</strong></div>
+         <div class="profit-row" style="color:#b45309"><span>${t('commissionRow')} (${settings.commissionPct}%):</span><strong>- ${fee.toFixed(2)} OMR</strong></div>
+         <div class="profit-row net"><span>${t('netProfitRow')} (${100 - settings.commissionPct}%):</span><strong>${(gross - fee).toFixed(2)} OMR</strong></div>`;
       document.getElementById('companyStockList').innerHTML = products.map(p => {
         const itemFee = Number(p.price) * rate;
-        return `<div class="my-item"><strong>${lang === 'ar' ? p.nameAr : p.nameEn}</strong> ${p.blocked ? '<span class="tag tag-blocked">محجوبة</span>' : ''}<div style="font-size:.82rem;color:var(--muted)">📍 ${p.originAr} • سعر: ${Number(p.price).toFixed(2)} • صافي: ${(p.price - itemFee).toFixed(2)} OMR</div></div>`;
+        const origin = lang === 'ar' ? p.originAr : (p.originEn || p.originAr);
+        return `<div class="my-item"><strong>${lang === 'ar' ? p.nameAr : p.nameEn}</strong> ${p.blocked ? `<span class="tag tag-blocked">${t('blocked')}</span>` : ''}<div style="font-size:.82rem;color:var(--muted)">📍 ${origin} • ${t('priceLbl')}: ${Number(p.price).toFixed(2)} • ${t('netLbl')}: ${(p.price - itemFee).toFixed(2)} OMR</div></div>`;
       }).join('');
     }
 
     function saveAdminSettings() {
       settings = { commissionPct: Math.min(60, Math.max(0, Number(document.getElementById('adminCommInput').value) || 20)), priceCap: Math.max(1, Number(document.getElementById('adminCapInput').value) || 100) };
       localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
-      addAudit(`تحديث العمولة ${settings.commissionPct}%`);
-      saveProducts(); updateProfitPreview(); renderCompanyStock(); renderAdminPanel(); showToast('تم الحفظ');
+      addAudit(`Fee updated to ${settings.commissionPct}%`);
+      saveProducts(); updateProfitPreview(); renderCompanyStock(); renderAdminPanel(); showToast(t('toastSaved'));
     }
 
     function renderAdminPanel() {
@@ -986,28 +1231,31 @@
       document.getElementById('adminCapInput').value = settings.priceCap;
       const active = products.filter(p => !p.blocked);
       document.getElementById('adminStatsBox').innerHTML = `
-        <div class="stat"><strong>${products.length}</strong><span>الكل</span></div>
-        <div class="stat"><strong>${active.length}</strong><span>نشط</span></div>
-        <div class="stat"><strong>${products.length - active.length}</strong><span>محجوب</span></div>
-        <div class="stat"><strong>${(active.reduce((s, p) => s + Number(p.price) * rate, 0)).toFixed(2)} OMR</strong><span>عمولة متوقعة</span></div>
+        <div class="stat"><strong>${products.length}</strong><span>${t('statAll')}</span></div>
+        <div class="stat"><strong>${active.length}</strong><span>${t('statActive')}</span></div>
+        <div class="stat"><strong>${products.length - active.length}</strong><span>${t('statBlocked')}</span></div>
+        <div class="stat"><strong>${(active.reduce((s, p) => s + Number(p.price) * rate, 0)).toFixed(2)} OMR</strong><span>${t('statExpectedFee')}</span></div>
       `;
-      document.getElementById('adminItemsList').innerHTML = products.map(p => `
-        <div class="admin-item ${p.blocked ? 'is-blocked' : ''}">
-          <div>
-            <strong>${p.nameAr}</strong>
-            ${p.blocked ? '<span class="tag tag-blocked">محجوبة</span>' : ''}
-            ${Number(p.price) > Number(settings.priceCap) ? '<span class="tag tag-flagged">سعر مرتفع</span>' : ''}
-            <div style="font-size:.82rem;color:var(--muted)">📍 ${p.originAr} • ${Number(p.price).toFixed(2)} OMR</div>
+      document.getElementById('adminItemsList').innerHTML = products.map(p => {
+        const origin = lang === 'ar' ? p.originAr : (p.originEn || p.originAr);
+        return `
+          <div class="admin-item ${p.blocked ? 'is-blocked' : ''}">
+            <div>
+              <strong>${lang === 'ar' ? p.nameAr : p.nameEn}</strong>
+              ${p.blocked ? `<span class="tag tag-blocked">${t('blocked')}</span>` : ''}
+              ${Number(p.price) > Number(settings.priceCap) ? `<span class="tag tag-flagged">${t('highPrice')}</span>` : ''}
+              <div style="font-size:.82rem;color:var(--muted)">📍 ${origin} • ${Number(p.price).toFixed(2)} OMR</div>
+            </div>
+            <div class="admin-controls">
+              <input id="adminPrice_${p.id}" class="mini-price-input" type="number" step="0.5" value="${p.price}" />
+              <button class="btn btn-primary btn-sm" onclick="adminUpdatePrice(${p.id})">${t('updateBtn')}</button>
+              <button class="btn btn-warn btn-sm" onclick="adminToggleBlock(${p.id})">${p.blocked ? t('unblockBtn') : t('blockBtn')}</button>
+              <button class="btn btn-outline btn-sm" onclick="adminBlockOrigin('${encodeURIComponent(p.originAr)}')">${t('blockOriginBtn')}</button>
+              <button class="btn btn-danger btn-sm" onclick="adminDeleteProduct(${p.id})">${t('deleteBtn')}</button>
+            </div>
           </div>
-          <div class="admin-controls">
-            <input id="adminPrice_${p.id}" class="mini-price-input" type="number" step="0.5" value="${p.price}" />
-            <button class="btn btn-primary btn-sm" onclick="adminUpdatePrice(${p.id})">تحديث</button>
-            <button class="btn btn-warn btn-sm" onclick="adminToggleBlock(${p.id})">${p.blocked ? 'إظهار' : 'حجب'}</button>
-            <button class="btn btn-outline btn-sm" onclick="adminBlockOrigin('${encodeURIComponent(p.originAr)}')">حجب الموقع</button>
-            <button class="btn btn-danger btn-sm" onclick="adminDeleteProduct(${p.id})">حذف</button>
-          </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
       document.getElementById('auditLogBox').innerHTML = auditLog.map(l => `<div class="audit-item">${l}</div>`).join('');
     }
 
@@ -1016,8 +1264,8 @@
       const item = products.find(p => p.id === id);
       if (!val || !item) return;
       if (val < item.price && !item.oldPrice) item.oldPrice = item.price;
-      addAudit(`تعديل سعر (${item.nameAr}) إلى ${val} OMR`);
-      item.price = val; saveProducts(); renderAdminPanel(); renderProducts(); showToast('تم التحديث');
+      addAudit(`Price updated (${item.nameEn}) -> ${val} OMR`);
+      item.price = val; saveProducts(); renderAdminPanel(); renderProducts(); showToast(t('toastUpdated'));
     }
 
     function adminToggleBlock(id) {
@@ -1025,14 +1273,14 @@
       if (!item) return;
       item.blocked = !item.blocked;
       cart = cart.filter(c => c.id !== id);
-      addAudit(`${item.blocked ? 'حجب' : 'إظهار'} (${item.nameAr})`);
+      addAudit(`${item.blocked ? 'Blocked' : 'Unblocked'} (${item.nameEn})`);
       saveProducts(); renderAdminPanel(); renderProducts(); renderCart();
     }
 
     function adminBlockOrigin(enc) {
       const origin = decodeURIComponent(enc);
       products.forEach(p => { if (p.originAr === origin) p.blocked = true; });
-      addAudit(`حجب سلع (${origin})`);
+      addAudit(`Blocked origin (${origin})`);
       saveProducts(); renderAdminPanel(); renderProducts();
     }
 
@@ -1040,33 +1288,48 @@
       const item = products.find(p => p.id === id);
       products = products.filter(p => p.id !== id);
       cart = cart.filter(c => c.id !== id);
-      addAudit(`حذف (${item ? item.nameAr : id})`);
+      addAudit(`Deleted (${item ? item.nameEn : id})`);
       saveProducts(); renderAdminPanel(); renderProducts(); renderCart();
     }
 
-    function exportSnapshot() { navigator.clipboard?.writeText(JSON.stringify({ settings, products, auditLog }, null, 2)); addAudit('تصدير JSON'); renderAdminPanel(); showToast('تم النسخ'); }
-    function resetDemoData() { products = [...DEFAULT_ITEMS]; addAudit('استعادة الافتراضي'); saveProducts(); renderCompanyStock(); renderProducts(); if (currentRole === 'admin') renderAdminPanel(); }
+    function exportSnapshot() { navigator.clipboard?.writeText(JSON.stringify({ settings, products, auditLog }, null, 2)); addAudit('Exported JSON'); renderAdminPanel(); showToast(t('toastCopied')); }
+    function resetDemoData() { products = [...DEFAULT_ITEMS]; addAudit('Reset default data'); saveProducts(); renderCompanyStock(); renderProducts(); if (currentRole === 'admin') renderAdminPanel(); }
+
+    function catLabel(cat) {
+      const map = { packaging: t('catPackaging'), office: t('catOffice'), tech: t('catTech'), lighting: t('catLighting') };
+      return map[cat] || cat;
+    }
+
+    function condLabel(cond) {
+      const map = { newBox: t('condNewBox'), likeNew: t('condLikeNew'), surplus: t('condSurplus') };
+      return map[cond] || cond;
+    }
 
     function renderFilters() {
-      const cats = { all: 'الكل', packaging: 'تغليف', office: 'مكاتب', tech: 'إلكترونيات', lighting: 'إضاءة' };
-      document.getElementById('categoryFilters').innerHTML = Object.keys(cats).map(k => `<button class="chip ${activeCat === k ? 'active' : ''}" onclick="setCat('${k}')">${cats[k]}</button>`).join('');
+      const keys = ['all', 'packaging', 'office', 'tech', 'lighting'];
+      document.getElementById('categoryFilters').innerHTML = keys.map(k =>
+        `<button class="chip ${activeCat === k ? 'active' : ''}" onclick="setCat('${k}')">${k === 'all' ? t('allCats') : catLabel(k)}</button>`
+      ).join('');
     }
     function setCat(cat) { activeCat = cat; renderFilters(); renderProducts(); }
 
     function renderProducts() {
       const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
-      const list = products.filter(p => !p.blocked && (activeCat === 'all' || p.cat === activeCat) && (!q || `${p.nameAr} ${p.nameEn} ${p.originAr}`.toLowerCase().includes(q)));
-      document.getElementById('productsGrid').innerHTML = list.map(p => `
-        <article class="card">
-          <div>
-            <div class="card-top"><span class="tag">${p.cat}</span><span class="cond">${p.cond}</span></div>
-            <h3 style="margin:10px 0 4px">${lang === 'ar' ? p.nameAr : p.nameEn}</h3>
-            <div class="origin-badge">📍 من: ${p.originAr}</div>
-            <div class="price-row"><span class="price">${Number(p.price).toFixed(2)} OMR</span>${p.oldPrice ? `<span class="old-price">${Number(p.oldPrice).toFixed(2)} OMR</span>` : ''}</div>
-          </div>
-          <button class="btn btn-sm" onclick="addToCart(${p.id})">أضف للسلة</button>
-        </article>
-      `).join('');
+      const list = products.filter(p => !p.blocked && (activeCat === 'all' || p.cat === activeCat) && (!q || `${p.nameAr} ${p.nameEn} ${p.originAr} ${p.originEn || ''}`.toLowerCase().includes(q)));
+      document.getElementById('productsGrid').innerHTML = list.map(p => {
+        const origin = lang === 'ar' ? p.originAr : (p.originEn || p.originAr);
+        return `
+          <article class="card">
+            <div>
+              <div class="card-top"><span class="tag">${catLabel(p.cat)}</span><span class="cond">${condLabel(p.cond)}</span></div>
+              <h3 style="margin:10px 0 4px">${lang === 'ar' ? p.nameAr : p.nameEn}</h3>
+              <div class="origin-badge">📍 ${t('fromPrefix')} ${origin}</div>
+              <div class="price-row"><span class="price">${Number(p.price).toFixed(2)} OMR</span>${p.oldPrice ? `<span class="old-price">${Number(p.oldPrice).toFixed(2)} OMR</span>` : ''}</div>
+            </div>
+            <button class="btn btn-sm" onclick="addToCart(${p.id})">${t('addCart')}</button>
+          </article>
+        `;
+      }).join('');
     }
 
     function addToCart(id) {
@@ -1074,7 +1337,7 @@
       if (!item) return;
       const found = cart.find(c => c.id === id);
       if (found) found.qty += 1; else cart.push({ ...item, qty: 1 });
-      renderCart(); showToast('تمت الإضافة');
+      renderCart(); showToast(t('toastAdded'));
     }
 
     function changeQty(id, d) {
@@ -1095,18 +1358,22 @@
 
       const box = document.getElementById('cartItems');
       const route = document.getElementById('routePreview');
-      if (!cart.length) { box.innerHTML = '<p style="color:var(--muted)">السلة فارغة.</p>'; route.classList.add('hidden'); return; }
-      box.innerHTML = cart.map(i => `<div class="cart-item"><div><strong>${i.nameAr}</strong><br><small style="color:var(--muted)">📍 ${i.originAr}</small></div><div style="display:flex;gap:6px;align-items:center"><button class="btn btn-outline btn-sm" onclick="changeQty(${i.id},-1)">-</button><strong>${i.qty}</strong><button class="btn btn-outline btn-sm" onclick="changeQty(${i.id},1)">+</button></div></div>`).join('');
-      const origins = [...new Set(cart.map(i => i.originAr))].join(' + ');
-      const dest = (document.getElementById('customerLoc').value || '').trim() || 'لم يُحدد بعد';
+      if (!cart.length) { box.innerHTML = `<p style="color:var(--muted)">${t('emptyCart')}</p>`; route.classList.add('hidden'); return; }
+      box.innerHTML = cart.map(i => {
+        const origin = lang === 'ar' ? i.originAr : (i.originEn || i.originAr);
+        return `<div class="cart-item"><div><strong>${lang === 'ar' ? i.nameAr : i.nameEn}</strong><br><small style="color:var(--muted)">📍 ${origin}</small></div><div style="display:flex;gap:6px;align-items:center"><button class="btn btn-outline btn-sm" onclick="changeQty(${i.id},-1)">-</button><strong>${i.qty}</strong><button class="btn btn-outline btn-sm" onclick="changeQty(${i.id},1)">+</button></div></div>`;
+      }).join('');
+      const origins = [...new Set(cart.map(i => lang === 'ar' ? i.originAr : (i.originEn || i.originAr)))].join(' + ');
+      const dest = (document.getElementById('customerLoc').value || '').trim() || t('noDest');
       route.classList.remove('hidden');
-      route.innerHTML = `<strong>المسار:</strong> من ${origins} ⬅️ إلى ${dest}`;
+      route.innerHTML = `<strong>${t('routeLabel')}</strong> ${origins} ⬅️ ${t('toLabel')} ${dest}`;
     }
 
     function toggleCart(open) { document.getElementById('cartBackdrop').classList.toggle('hidden', !open); if (open) renderCart(); }
-    function checkoutDemo() { if (!cart.length) return; addAudit(`طلب ${document.getElementById('cartTotal').textContent}`); cart = []; renderCart(); toggleCart(false); showToast('تم تأكيد الطلب'); }
+    function checkoutDemo() { if (!cart.length) return; addAudit(`Order ${document.getElementById('cartTotal').textContent}`); cart = []; renderCart(); toggleCart(false); showToast(t('toastOrdered')); }
 
     renderLogos();
+    applyTranslations();
     renderFilters();
     renderProducts();
     renderPresets();
