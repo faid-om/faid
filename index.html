@@ -96,6 +96,26 @@
       display: block;
     }
 
+    .brand-logo-wrap,
+    .brand-logo-wrap svg,
+    .hero-logo,
+    .hero-logo svg {
+      direction: ltr;
+      unicode-bidi: isolate;
+      flex-shrink: 0;
+    }
+    .brand-logo-wrap svg {
+      width: auto;
+      height: 100%;
+      max-width: none;
+    }
+    .hero-logo svg {
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+    }
+
+
     .nav-actions {
       display: flex;
       flex-wrap: wrap;
@@ -263,6 +283,27 @@
     }
 
     .float-tab.biz:hover { border-color: var(--accent); }
+
+    .float-tab::before {
+      content: "";
+      position: absolute;
+      inset: -14px;
+      z-index: -1;
+      border-radius: 32px;
+      background: radial-gradient(circle at 35% 25%, rgba(20, 83, 45, 0.34), rgba(34, 197, 94, 0.14) 55%, transparent 75%);
+      filter: blur(22px);
+      opacity: 0.72;
+      pointer-events: none;
+      transition: opacity 0.28s ease, transform 0.28s ease;
+    }
+    .float-tab.biz::before {
+      background: radial-gradient(circle at 65% 25%, rgba(234, 88, 12, 0.38), rgba(251, 146, 60, 0.16) 55%, transparent 75%);
+    }
+    .float-tab:hover::before {
+      opacity: 1;
+      transform: scale(1.04);
+    }
+
 
     .tab-head {
       display: flex;
@@ -556,7 +597,7 @@
   <header>
     <div class="nav-inner">
       <div class="brand" onclick="openRoleGate()">
-        <span class="brand-logo-wrap" id="headerLogoBox"></span>
+        <span class="brand-logo-wrap" id="headerLogoBox" dir="ltr"></span>
         <span style="opacity:.92" data-i18n="brandName">فايض</span>
       </div>
 
@@ -576,7 +617,7 @@
       <div class="hero-orb one"></div>
       <div class="hero-orb two"></div>
 
-      <div class="hero-logo" id="heroLogoBox"></div>
+      <div class="hero-logo" id="heroLogoBox" dir="ltr"></div>
       <span class="tag" data-i18n="heroTag">سوق الفائض الذكي • عُمان</span>
       <h1 data-i18n="brandName">فايض</h1>
       <p class="hero-lead" data-i18n="heroLead">إعادة تدوير الفائض التجاري بسرعة وشفافية.</p>
@@ -1140,7 +1181,7 @@
 
     function renderLogos() {
       const logoSvg = `
-        <svg viewBox="0 0 380 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="FAID Logo">
+        <svg viewBox="0 0 380 120" width="380" height="120" preserveAspectRatio="xMidYMid meet" dir="ltr" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="FAID Logo">
           <defs>
             <linearGradient id="faidGreen" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stop-color="#4ea828"/>
@@ -1523,4 +1564,4 @@
     saveProducts();
   </script>
 </body>
-            </html>
+  </html>
