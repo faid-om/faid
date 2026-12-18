@@ -158,6 +158,26 @@
     .btn-danger { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
     .btn-sm { padding: 7px 11px; font-size: 0.82rem; border-radius: 9px; }
 
+
+    .nav-actions .role-pill {
+      box-shadow: 0 0 14px rgba(134, 239, 172, 0.55), 0 0 4px rgba(220, 252, 231, 0.8);
+      border: 1px solid rgba(134, 239, 172, 0.75);
+    }
+    .nav-actions .btn-ghost {
+      box-shadow: 0 0 14px rgba(255, 255, 255, 0.24), inset 0 0 6px rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.36);
+    }
+    .nav-actions .btn-ghost:hover {
+      box-shadow: 0 0 18px rgba(255, 255, 255, 0.38), inset 0 0 8px rgba(255, 255, 255, 0.2);
+    }
+    .nav-actions > .btn:not(.btn-ghost) {
+      box-shadow: 0 0 16px rgba(234, 88, 12, 0.62), 0 0 5px rgba(251, 146, 60, 0.85);
+      border: 1px solid rgba(253, 186, 116, 0.65);
+    }
+    .nav-actions > .btn:not(.btn-ghost):hover {
+      box-shadow: 0 0 22px rgba(234, 88, 12, 0.82), 0 0 8px rgba(251, 146, 60, 0.95);
+    }
+
     .role-pill {
       background: #dcfce7;
       color: var(--primary-dark);
@@ -803,43 +823,73 @@
   <div id="cartBackdrop" class="drawer-backdrop hidden" onclick="if(event.target===this)toggleCart(false)">
     <aside class="drawer">
       <div style="display:flex;justify-content:space-between;align-items:center">
-        <h3 style="margin:0" data-i18n="cartDrawerTitle">السلة والتوصيل</h3>
+        <div style="display:flex;align-items:center;gap:8px">
+          <h3 id="drawerHeading" style="margin:0" data-i18n="cartDrawerTitle">السلة والتوصيل</h3>
+          <span id="cartStepBadge" class="tag">1 / 2</span>
+        </div>
         <button class="btn btn-outline btn-sm" onclick="toggleCart(false)">✕</button>
       </div>
-      <div id="cartItems" style="display:flex;flex-direction:column;gap:10px"></div>
-      <div class="delivery-box">
-        <div style="margin-bottom:8px">
-          <label data-i18n="lblRecipientPhone">رقم المستلم للتواصل</label>
-          <input id="recipientPhone" type="tel" inputmode="tel" oninput="renderCart()" placeholder="+968 9xxxxxxx" />
-        </div>
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
-          <strong style="font-size:.9rem" data-i18n="delivLocTitle">موقع التوصيل</strong>
-          <button type="button" class="btn btn-outline btn-sm" onclick="detectCustomerLocation()" data-i18n="autoDetect">تحديد تلقائي</button>
-        </div>
-        <input id="customerLoc" oninput="renderCart()" placeholder="مثال: عبري / مسقط" style="margin-bottom:8px" />
-        <select id="deliveryMethod" onchange="renderCart()">
-          <option value="courier|1.5" data-i18n="delivCourier">مندوب فايض (1.50 OMR)</option>
-          <option value="express|2.5" data-i18n="delivExpress">سريع بين الولايات (2.50 OMR)</option>
-          <option value="pickup|0" data-i18n="delivPickup">استلام من الشركة (0.00 OMR)</option>
-        </select>
-        <div style="margin-top:8px">
-          <label data-i18n="lblPayMethod">طريقة الدفع</label>
-          <select id="paymentMethod" onchange="renderCart()">
-            <option value="apple_pay" data-i18n="payApple">Apple Pay</option>
-            <option value="google_pay" data-i18n="payGoogle">Google Pay</option>
-            <option value="card" data-i18n="payCard">بطاقة / تحويل</option>
-            <option value="cod" data-i18n="payCod">الدفع عند الاستلام</option>
+
+      <!-- Step 1: Cart Items & Delivery/Payment Info -->
+      <div id="cartStep1" style="display:flex;flex-direction:column;gap:12px;flex:1">
+        <div id="cartItems" style="display:flex;flex-direction:column;gap:10px"></div>
+        <div class="delivery-box">
+          <div style="margin-bottom:8px">
+            <label data-i18n="lblRecipientPhone">رقم المستلم للتواصل</label>
+            <input id="recipientPhone" type="tel" inputmode="tel" oninput="renderCart()" placeholder="+968 9xxxxxxx" />
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
+            <strong style="font-size:.9rem" data-i18n="delivLocTitle">موقع التوصيل</strong>
+            <button type="button" class="btn btn-outline btn-sm" onclick="detectCustomerLocation()" data-i18n="autoDetect">تحديد تلقائي</button>
+          </div>
+          <input id="customerLoc" oninput="renderCart()" placeholder="مثال: عبري / مسقط" style="margin-bottom:8px" />
+          <label data-i18n="lblDelivMethod">خيار التوصيل</label>
+          <select id="deliveryMethod" onchange="renderCart()">
+            <option value="courier|1.5" data-i18n="delivCourier">مندوب فايض (1.50 OMR)</option>
+            <option value="express|2.5" data-i18n="delivExpress">سريع بين الولايات (2.50 OMR)</option>
+            <option value="pickup|0" data-i18n="delivPickup">استلام من الشركة (0.00 OMR)</option>
           </select>
-          <div id="payHint" class="pay-hint"></div>
+          <div style="margin-top:8px">
+            <label data-i18n="lblPayMethod">طريقة الدفع</label>
+            <select id="paymentMethod" onchange="renderCart()">
+              <option value="apple_pay" data-i18n="payApple">Apple Pay</option>
+              <option value="google_pay" data-i18n="payGoogle">Google Pay</option>
+              <option value="card" data-i18n="payCard">بطاقة / تحويل</option>
+              <option value="cod" data-i18n="payCod">الدفع عند الاستلام</option>
+            </select>
+            <div id="payHint" class="pay-hint"></div>
+          </div>
+          <small id="locStatus" style="display:block;margin-top:6px;color:var(--muted)"></small>
         </div>
-        <small id="locStatus" style="display:block;margin-top:6px;color:var(--muted)"></small>
-        <div id="routePreview" class="route-preview hidden"></div>
+        <div style="margin-top:auto;padding-top:8px">
+          <button class="btn" style="width:100%;justify-content:center" onclick="goToInvoiceStep()" data-i18n="continueBtn">أكمل</button>
+        </div>
       </div>
-      <div style="border-top:1px solid var(--border);padding-top:12px;margin-top:auto">
-        <div class="profit-row"><span data-i18n="subTotal">المنتجات:</span><strong id="cartSubTotal">0.00 OMR</strong></div>
-        <div class="profit-row"><span data-i18n="delivFee">التوصيل:</span><strong id="cartDelivFee">0.00 OMR</strong></div>
-        <div class="profit-row net"><span data-i18n="grandTotal">الإجمالي:</span><strong id="cartTotal">0.00 OMR</strong></div>
-        <button class="btn" style="width:100%;justify-content:center;margin-top:8px" onclick="checkoutDemo()" data-i18n="checkoutBtn">تأكيد الطلب</button>
+
+      <!-- Step 2: Standalone Full Invoice Page inside Cart -->
+      <div id="cartStep2" class="hidden" style="display:flex;flex-direction:column;gap:12px;flex:1">
+        <div class="delivery-box" style="background:#fff">
+          <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px dashed var(--border);padding-bottom:8px;margin-bottom:10px">
+            <strong style="color:var(--primary-dark)" data-i18n="invoiceTitle">فاتورة الطلب</strong>
+            <span id="invoiceNo" class="tag">#FAID-001</span>
+          </div>
+          <div id="invoiceMeta" style="font-size:.84rem;line-height:1.65;color:var(--text);margin-bottom:10px"></div>
+          <div style="border-top:1px solid var(--border);padding-top:8px">
+            <strong style="font-size:.85rem;display:block;margin-bottom:6px" data-i18n="invoiceItemsHdr">تفاصيل المنتجات:</strong>
+            <div id="invoiceItemsList" style="display:flex;flex-direction:column;gap:6px"></div>
+          </div>
+        </div>
+
+        <div class="profit-box" style="margin-top:0">
+          <div class="profit-row"><span data-i18n="subTotal">سعر المنتجات:</span><strong id="cartSubTotal">0.00 OMR</strong></div>
+          <div class="profit-row"><span data-i18n="delivFee">سعر التوصيل:</span><strong id="cartDelivFee">0.00 OMR</strong></div>
+          <div class="profit-row net"><span data-i18n="grandTotal">الإجمالي:</span><strong id="cartTotal">0.00 OMR</strong></div>
+        </div>
+
+        <div style="display:flex;gap:8px;margin-top:auto;padding-top:8px">
+          <button class="btn btn-outline" style="flex:1;justify-content:center" onclick="backToCartStep1()" data-i18n="backBtn">تعديل</button>
+          <button class="btn" style="flex:2;justify-content:center" onclick="checkoutDemo()" data-i18n="checkoutBtn">تأكيد الطلب</button>
+        </div>
       </div>
     </aside>
   </div>
@@ -907,6 +957,14 @@
         loginBtn: 'دخول',
         loginErr: 'بيانات الدخول غير صحيحة.',
         cartDrawerTitle: 'السلة والتوصيل',
+        invoiceDrawerTitle: 'الفاتورة الكاملة',
+        invoiceTitle: 'فاتورة الطلب',
+        invoiceItemsHdr: 'تفاصيل المنتجات:',
+        lblDelivMethod: 'خيار التوصيل',
+        continueBtn: 'أكمل',
+        backBtn: 'تعديل',
+        toastEmptyCart: 'السلة فارغة، أضف منتجاً أولاً',
+        toastNeedLoc: 'أدخل موقع التوصيل أولاً',
         lblRecipientPhone: 'رقم المستلم للتواصل',
         recipientPhonePh: '+968 9xxxxxxx',
         delivLocTitle: 'موقع التوصيل',
@@ -922,8 +980,8 @@
         payHintIos: 'مناسب لأجهزة iPhone (يُفضّل Apple Pay).',
         payHintAndroid: 'مناسب لأجهزة Android (يُفضّل Google Pay).',
         payHintOther: 'اختر وسيلة الدفع المناسبة لجهازك.',
-        subTotal: 'المنتجات:',
-        delivFee: 'التوصيل:',
+        subTotal: 'سعر المنتجات:',
+        delivFee: 'سعر التوصيل:',
         grandTotal: 'الإجمالي:',
         checkoutBtn: 'تأكيد الطلب',
         addCart: 'أضف للسلة',
@@ -1027,6 +1085,14 @@
         loginBtn: 'Sign In',
         loginErr: 'Invalid credentials.',
         cartDrawerTitle: 'Cart & Delivery',
+        invoiceDrawerTitle: 'Full Invoice',
+        invoiceTitle: 'Order Invoice',
+        invoiceItemsHdr: 'Items Breakdown:',
+        lblDelivMethod: 'Delivery Option',
+        continueBtn: 'Continue',
+        backBtn: 'Edit',
+        toastEmptyCart: 'Your cart is empty, add an item first',
+        toastNeedLoc: 'Enter delivery location first',
         lblRecipientPhone: 'Recipient Contact Number',
         recipientPhonePh: '+968 9xxxxxxx',
         delivLocTitle: 'Delivery Location',
@@ -1042,8 +1108,8 @@
         payHintIos: 'Best for iPhone (Apple Pay recommended).',
         payHintAndroid: 'Best for Android (Google Pay recommended).',
         payHintOther: 'Choose the payment option for your device.',
-        subTotal: 'Subtotal:',
-        delivFee: 'Delivery:',
+        subTotal: 'Items Price:',
+        delivFee: 'Delivery Price:',
         grandTotal: 'Total:',
         checkoutBtn: 'Place Order',
         addCart: 'Add to Cart',
@@ -1507,30 +1573,89 @@
       return map[val] || val;
     }
 
+    let cartStep = 1;
+
+    function delivLabelText(val) {
+      const code = (val || '').split('|')[0];
+      const map = { courier: t('delivCourier'), express: t('delivExpress'), pickup: t('delivPickup') };
+      return map[code] || val;
+    }
+
+    function setCartStep(step) {
+      cartStep = step;
+      document.getElementById('cartStep1').classList.toggle('hidden', step !== 1);
+      document.getElementById('cartStep2').classList.toggle('hidden', step !== 2);
+      document.getElementById('cartStepBadge').textContent = `${step} / 2`;
+      document.getElementById('drawerHeading').textContent = step === 1 ? t('cartDrawerTitle') : t('invoiceDrawerTitle');
+      renderCart();
+    }
+
+    function goToInvoiceStep() {
+      if (!cart.length) return showToast(t('toastEmptyCart'));
+      const phone = (document.getElementById('recipientPhone').value || '').trim();
+      if (!phone) return showToast(t('toastNeedPhone'));
+      const dest = (document.getElementById('customerLoc').value || '').trim();
+      if (!dest) return showToast(t('toastNeedLoc'));
+      document.getElementById('invoiceNo').textContent = `#FAID-${String(Math.floor(100 + Math.random() * 900))}`;
+      setCartStep(2);
+    }
+
+    function backToCartStep1() {
+      setCartStep(1);
+    }
+
     function renderCart() {
       const sub = cart.reduce((s, i) => s + i.price * i.qty, 0);
-      const fee = cart.length ? Number(document.getElementById('deliveryMethod').value.split('|')[1] || 0) : 0;
+      const delivVal = document.getElementById('deliveryMethod').value;
+      const fee = cart.length ? Number(delivVal.split('|')[1] || 0) : 0;
       document.getElementById('cartCount').textContent = cart.reduce((s, i) => s + i.qty, 0);
       document.getElementById('cartSubTotal').textContent = `${sub.toFixed(2)} OMR`;
       document.getElementById('cartDelivFee').textContent = `${fee.toFixed(2)} OMR`;
       document.getElementById('cartTotal').textContent = `${(sub + fee).toFixed(2)} OMR`;
 
       const box = document.getElementById('cartItems');
-      const route = document.getElementById('routePreview');
-      if (!cart.length) { box.innerHTML = `<p style="color:var(--muted)">${t('emptyCart')}</p>`; route.classList.add('hidden'); return; }
+      if (!cart.length) {
+        box.innerHTML = `<p style="color:var(--muted)">${t('emptyCart')}</p>`;
+        if (cartStep === 2) {
+          cartStep = 1;
+          document.getElementById('cartStep1').classList.remove('hidden');
+          document.getElementById('cartStep2').classList.add('hidden');
+          document.getElementById('cartStepBadge').textContent = '1 / 2';
+          document.getElementById('drawerHeading').textContent = t('cartDrawerTitle');
+        }
+        return;
+      }
+
       box.innerHTML = cart.map(i => {
         const origin = lang === 'ar' ? i.originAr : (i.originEn || i.originAr);
-        return `<div class="cart-item"><div><strong>${lang === 'ar' ? i.nameAr : i.nameEn}</strong><br><small style="color:var(--muted)">📍 ${origin}</small></div><div style="display:flex;gap:6px;align-items:center"><button class="btn btn-outline btn-sm" onclick="changeQty(${i.id},-1)">-</button><strong>${i.qty}</strong><button class="btn btn-outline btn-sm" onclick="changeQty(${i.id},1)">+</button></div></div>`;
+        return `<div class="cart-item"><div><strong>${lang === 'ar' ? i.nameAr : i.nameEn}</strong><br><small style="color:var(--muted)">📍 ${origin} • ${Number(i.price).toFixed(2)} OMR</small></div><div style="display:flex;gap:6px;align-items:center"><button class="btn btn-outline btn-sm" onclick="changeQty(${i.id},-1)">-</button><strong>${i.qty}</strong><button class="btn btn-outline btn-sm" onclick="changeQty(${i.id},1)">+</button></div></div>`;
       }).join('');
+
       const origins = [...new Set(cart.map(i => lang === 'ar' ? i.originAr : (i.originEn || i.originAr)))].join(' + ');
       const dest = (document.getElementById('customerLoc').value || '').trim() || t('noDest');
       const phone = (document.getElementById('recipientPhone').value || '').trim() || t('noPhone');
       const payVal = document.getElementById('paymentMethod').value;
-      route.classList.remove('hidden');
-      route.innerHTML = `<strong>${t('routeLabel')}</strong> ${origins} ⬅️ ${t('toLabel')} ${dest}<br><strong>${t('phoneLabel')}</strong> <bdi>${phone}</bdi> • <strong>${t('payLabel')}</strong> ${payLabelText(payVal)}`;
+
+      document.getElementById('invoiceMeta').innerHTML = `
+        <div><strong>${t('phoneLabel')}</strong> <bdi>${phone}</bdi></div>
+        <div><strong>${t('routeLabel')}</strong> ${origins} ⬅️ ${t('toLabel')} ${dest}</div>
+        <div><strong>${t('lblDelivMethod')}:</strong> ${delivLabelText(delivVal)}</div>
+        <div><strong>${t('payLabel')}</strong> ${payLabelText(payVal)}</div>
+      `;
+
+      document.getElementById('invoiceItemsList').innerHTML = cart.map(i => {
+        const lineTotal = (Number(i.price) * Number(i.qty)).toFixed(2);
+        return `<div style="display:flex;justify-content:space-between;align-items:center;font-size:.85rem;padding:4px 0;border-bottom:1px dashed #eef2f0">
+          <span>${lang === 'ar' ? i.nameAr : i.nameEn} × ${i.qty}</span>
+          <strong>${lineTotal} OMR</strong>
+        </div>`;
+      }).join('');
     }
 
-    function toggleCart(open) { document.getElementById('cartBackdrop').classList.toggle('hidden', !open); if (open) renderCart(); }
+    function toggleCart(open) {
+      document.getElementById('cartBackdrop').classList.toggle('hidden', !open);
+      if (open) setCartStep(1);
+    }
 
     function checkoutDemo() {
       if (!cart.length) return;
@@ -1544,6 +1669,7 @@
       const payVal = document.getElementById('paymentMethod').value;
       addAudit(`Order ${document.getElementById('cartTotal').textContent} • ${phone} • ${payLabelText(payVal)}`);
       cart = [];
+      cartStep = 1;
       renderCart();
       renderProducts();
       renderCompanyStock();
@@ -1564,4 +1690,4 @@
     saveProducts();
   </script>
 </body>
-  </html>
+                                                                                                                                               </html>
