@@ -382,6 +382,19 @@
     .price { font-size: 1.15rem; font-weight: 800; color: var(--primary-dark); }
     .old-price { font-size: 0.85rem; color: #94a3b8; text-decoration: line-through; }
 
+    .qty-buy-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-top: 8px;
+    }
+    .qty-select {
+      width: 78px;
+      padding: 7px 8px;
+      border-radius: 9px;
+      font-weight: 700;
+    }
+
     .biz-layout, .admin-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
@@ -666,6 +679,10 @@
               </select>
             </div>
             <div>
+              <label data-i18n="lblQty">الكمية المتوفرة</label>
+              <input id="pQty" type="number" min="1" step="1" value="5" oninput="updateProfitPreview()" />
+            </div>
+            <div>
               <label data-i18n="lblPrice">سعر البيع (OMR)</label>
               <input id="pPrice" type="number" min="0.5" step="0.5" value="10" oninput="updateProfitPreview()" />
             </div>
@@ -676,9 +693,9 @@
           </div>
 
           <div class="profit-box">
-            <div class="profit-row"><span data-i18n="calcListing">سعر العرض:</span><strong id="calcSellVal">10.00 OMR</strong></div>
-            <div class="profit-row" style="color:#b45309"><span id="calcFeeLbl">استقطاع فايض (20%):</span><strong id="calcFeeVal">- 2.00 OMR</strong></div>
-            <div class="profit-row net"><span id="calcNetLbl">صافي ربحك (80%):</span><strong id="calcNetVal">8.00 OMR</strong></div>
+            <div class="profit-row"><span data-i18n="calcListing">سعر العرض:</span><strong id="calcSellVal">50.00 OMR</strong></div>
+            <div class="profit-row" style="color:#b45309"><span id="calcFeeLbl">استقطاع فايض (20%):</span><strong id="calcFeeVal">- 10.00 OMR</strong></div>
+            <div class="profit-row net"><span id="calcNetLbl">صافي ربحك (80%):</span><strong id="calcNetVal">40.00 OMR</strong></div>
           </div>
 
           <button class="btn" style="margin-top:14px" onclick="publishSelectedAndCustom()" data-i18n="publishBtn">نشر السلع</button>
@@ -789,7 +806,7 @@
   <div id="toast" class="toast hidden"></div>
 
   <script>
-    const STORAGE_KEY = 'faid_products_v10';
+    const STORAGE_KEY = 'faid_products_v11';
     const SETTINGS_KEY = 'faid_settings_v10';
     const AUDIT_KEY = 'faid_audit_v10';
     const ADMIN_EMAIL = 'admin@faid.om';
@@ -827,6 +844,7 @@
         autoDetect: 'تحديد تلقائي',
         lblCat: 'الفئة',
         lblCond: 'الحالة',
+        lblQty: 'الكمية المتوفرة',
         lblPrice: 'سعر البيع (OMR)',
         lblOldPrice: 'السعر الأصلي (OMR)',
         calcListing: 'سعر العرض:',
@@ -869,6 +887,8 @@
         checkoutBtn: 'تأكيد الطلب',
         addCart: 'أضف للسلة',
         fromPrefix: 'من:',
+        availLbl: 'متوفر',
+        outOfStock: 'نفدت الكمية',
         emptyCart: 'السلة فارغة.',
         routeLabel: 'المسار:',
         phoneLabel: 'المستلم:',
@@ -910,7 +930,8 @@
         toastOrdered: 'تم تأكيد الطلب',
         toastLocOk: 'تم التحديد تلقائياً',
         toastLocManual: 'اكتب موقعك يدوياً',
-        toastNoGps: 'تعذر GPS'
+        toastNoGps: 'تعذر GPS',
+        toastMaxQty: 'الكمية المطلوبة أكبر من المتوفر'
       },
       en: {
         brandName: 'FAID',
@@ -943,6 +964,7 @@
         autoDetect: 'Auto-Detect',
         lblCat: 'Category',
         lblCond: 'Condition',
+        lblQty: 'Available Qty',
         lblPrice: 'Selling Price (OMR)',
         lblOldPrice: 'Original Price (OMR)',
         calcListing: 'Listing price:',
@@ -985,6 +1007,8 @@
         checkoutBtn: 'Place Order',
         addCart: 'Add to Cart',
         fromPrefix: 'From:',
+        availLbl: 'Available',
+        outOfStock: 'Out of stock',
         emptyCart: 'Your cart is empty.',
         routeLabel: 'Route:',
         phoneLabel: 'Recipient:',
@@ -1026,19 +1050,20 @@
         toastOrdered: 'Order confirmed',
         toastLocOk: 'Location detected',
         toastLocManual: 'Enter your area manually',
-        toastNoGps: 'GPS unavailable'
+        toastNoGps: 'GPS unavailable',
+        toastMaxQty: 'Requested quantity exceeds stock'
       }
     };
 
     const DEFAULT_ITEMS = [
-      { id: 1, nameAr: 'صناديق تغليف كرتونية (50 قطعة)', nameEn: 'Packaging Boxes (50 pcs)', cat: 'packaging', cond: 'newBox', price: 5, oldPrice: 9, originAr: 'عبري - المنطقة الصناعية', originEn: 'Ibri Industrial Area', blocked: false },
-      { id: 2, nameAr: 'كرسي مكتبي مريح', nameEn: 'Ergonomic Office Chair', cat: 'office', cond: 'likeNew', price: 12, oldPrice: 24, originAr: 'مسقط - غلا', originEn: 'Muscat - Ghala', blocked: false },
-      { id: 3, nameAr: 'لابتوب أعمال مجدد', nameEn: 'Refurbished Business Laptop', cat: 'tech', cond: 'likeNew', price: 85, oldPrice: 140, originAr: 'مسقط - الخوير', originEn: 'Muscat - Al Khuwair', blocked: false },
-      { id: 4, nameAr: 'حاويات تخزين شفافة', nameEn: 'Clear Storage Bins', cat: 'packaging', cond: 'surplus', price: 3, oldPrice: 6, originAr: 'عبري - السوق', originEn: 'Ibri Market', blocked: false },
-      { id: 5, nameAr: 'رف معدني متعدد الطبقات', nameEn: 'Multi-Tier Metal Rack', cat: 'office', cond: 'newBox', price: 18, oldPrice: 32, originAr: 'صحار - المنطقة الصناعية', originEn: 'Sohar Industrial', blocked: false },
-      { id: 6, nameAr: 'شاشة عرض 24 بوصة', nameEn: '24-inch Display Monitor', cat: 'tech', cond: 'surplus', price: 42, oldPrice: 70, originAr: 'نزوى - فرق', originEn: 'Nizwa - Firq', blocked: false },
-      { id: 7, nameAr: 'كشافات LED للمستودعات', nameEn: 'Warehouse LED Floodlights', cat: 'lighting', cond: 'newBox', price: 14, oldPrice: 25, originAr: 'عبري - المنطقة الصناعية', originEn: 'Ibri Industrial Area', blocked: false },
-      { id: 8, nameAr: 'ماسح باركود لاسلكي', nameEn: 'Wireless Barcode Scanner', cat: 'tech', cond: 'likeNew', price: 19, oldPrice: 35, originAr: 'مسقط - السيب', originEn: 'Muscat - Seeb', blocked: false }
+      { id: 1, nameAr: 'صناديق تغليف كرتونية (50 قطعة)', nameEn: 'Packaging Boxes (50 pcs)', cat: 'packaging', cond: 'newBox', qty: 10, price: 5, oldPrice: 9, originAr: 'عبري - المنطقة الصناعية', originEn: 'Ibri Industrial Area', blocked: false },
+      { id: 2, nameAr: 'كرسي مكتبي مريح', nameEn: 'Ergonomic Office Chair', cat: 'office', cond: 'likeNew', qty: 6, price: 12, oldPrice: 24, originAr: 'مسقط - غلا', originEn: 'Muscat - Ghala', blocked: false },
+      { id: 3, nameAr: 'لابتوب أعمال مجدد', nameEn: 'Refurbished Business Laptop', cat: 'tech', cond: 'likeNew', qty: 4, price: 85, oldPrice: 140, originAr: 'مسقط - الخوير', originEn: 'Muscat - Al Khuwair', blocked: false },
+      { id: 4, nameAr: 'حاويات تخزين شفافة', nameEn: 'Clear Storage Bins', cat: 'packaging', cond: 'surplus', qty: 15, price: 3, oldPrice: 6, originAr: 'عبري - السوق', originEn: 'Ibri Market', blocked: false },
+      { id: 5, nameAr: 'رف معدني متعدد الطبقات', nameEn: 'Multi-Tier Metal Rack', cat: 'office', cond: 'newBox', qty: 8, price: 18, oldPrice: 32, originAr: 'صحار - المنطقة الصناعية', originEn: 'Sohar Industrial', blocked: false },
+      { id: 6, nameAr: 'شاشة عرض 24 بوصة', nameEn: '24-inch Display Monitor', cat: 'tech', cond: 'surplus', qty: 5, price: 42, oldPrice: 70, originAr: 'نزوى - فرق', originEn: 'Nizwa - Firq', blocked: false },
+      { id: 7, nameAr: 'كشافات LED للمستودعات', nameEn: 'Warehouse LED Floodlights', cat: 'lighting', cond: 'newBox', qty: 12, price: 14, oldPrice: 25, originAr: 'عبري - المنطقة الصناعية', originEn: 'Ibri Industrial Area', blocked: false },
+      { id: 8, nameAr: 'ماسح باركود لاسلكي', nameEn: 'Wireless Barcode Scanner', cat: 'tech', cond: 'likeNew', qty: 7, price: 19, oldPrice: 35, originAr: 'مسقط - السيب', originEn: 'Muscat - Seeb', blocked: false }
     ];
 
     const PRESET_GOODS = [
@@ -1057,7 +1082,10 @@
     let activeCat = 'all';
     let selectedPresets = new Set();
     let settings = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{"commissionPct":20,"priceCap":100}');
-    let products = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || [...DEFAULT_ITEMS];
+    let products = (JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || [...DEFAULT_ITEMS]).map(p => ({
+      ...p,
+      qty: Number.isFinite(Number(p.qty)) ? Math.max(0, Number(p.qty)) : 5
+    }));
     let auditLog = JSON.parse(localStorage.getItem(AUDIT_KEY) || '["System ready — 20% fee"]');
     let cart = [];
 
@@ -1148,7 +1176,7 @@
     function saveProducts() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
       const pct = Number(settings.commissionPct) || 20;
-      document.getElementById('statItems').textContent = products.filter(p => !p.blocked).length;
+      document.getElementById('statItems').textContent = products.filter(p => !p.blocked && Number(p.qty) > 0).length;
       document.getElementById('statFee').textContent = `${pct}%`;
       document.getElementById('statBizShare').textContent = `${100 - pct}%`;
       applyTranslations();
@@ -1216,7 +1244,9 @@
 
     function updateProfitPreview() {
       const pct = Number(settings.commissionPct) || 20;
-      const sell = Math.max(0, Number(document.getElementById('pPrice').value) || 0);
+      const qty = Math.max(1, Math.floor(Number(document.getElementById('pQty').value) || 1));
+      const unitPrice = Math.max(0, Number(document.getElementById('pPrice').value) || 0);
+      const sell = unitPrice * qty;
       const fee = sell * (pct / 100);
       document.getElementById('calcFeeLbl').textContent = `${t('commissionRow')} (${pct}%):`;
       document.getElementById('calcNetLbl').textContent = `${t('netProfitRow')} (${100 - pct}%):`;
@@ -1251,15 +1281,16 @@
     function publishSelectedAndCustom() {
       const cat = document.getElementById('pCat').value;
       const cond = document.getElementById('pCond').value;
+      const qty = Math.max(1, Math.floor(Number(document.getElementById('pQty').value) || 1));
       const price = Math.max(0.5, Number(document.getElementById('pPrice').value) || 10);
       const oldPrice = Number(document.getElementById('pOldPrice').value) || price * 1.5;
       const origin = (document.getElementById('bizLocation').value || '').trim() || 'Ibri';
       const added = [];
-      selectedPresets.forEach(k => { const p = PRESET_GOODS.find(x => x.key === k); if (p) added.push({ id: Date.now() + Math.random(), nameAr: p.ar, nameEn: p.en, cat: p.cat, cond, price: p.price, oldPrice: p.oldPrice, originAr: origin, originEn: origin, blocked: false }); });
-      (document.getElementById('customItemsText').value || '').split(/[\n،,]+/).map(s => s.trim()).filter(Boolean).forEach(name => added.push({ id: Date.now() + Math.random(), nameAr: name, nameEn: name, cat, cond, price, oldPrice, originAr: origin, originEn: origin, blocked: false }));
+      selectedPresets.forEach(k => { const p = PRESET_GOODS.find(x => x.key === k); if (p) added.push({ id: Date.now() + Math.random(), nameAr: p.ar, nameEn: p.en, cat: p.cat, cond, qty, price: p.price, oldPrice: p.oldPrice, originAr: origin, originEn: origin, blocked: false }); });
+      (document.getElementById('customItemsText').value || '').split(/[\n،,]+/).map(s => s.trim()).filter(Boolean).forEach(name => added.push({ id: Date.now() + Math.random(), nameAr: name, nameEn: name, cat, cond, qty, price, oldPrice, originAr: origin, originEn: origin, blocked: false }));
       if (!added.length) return showToast(t('toastPickFirst'));
       products = [...added, ...products];
-      addAudit(`Added ${added.length} item(s) from ${origin}`);
+      addAudit(`Added ${added.length} item(s) (qty ${qty}) from ${origin}`);
       saveProducts();
       selectedPresets.clear();
       document.getElementById('customItemsText').value = '';
@@ -1271,16 +1302,17 @@
     function renderCompanyStock() {
       const rate = (Number(settings.commissionPct) || 20) / 100;
       const active = products.filter(p => !p.blocked);
-      const gross = active.reduce((s, p) => s + Number(p.price), 0);
+      const gross = active.reduce((s, p) => s + Number(p.price) * Number(p.qty || 0), 0);
       const fee = gross * rate;
       document.getElementById('bizTotalsSummary').innerHTML =
         `<div class="profit-row"><span>${t('totalGoods')}</span><strong>${gross.toFixed(2)} OMR</strong></div>
          <div class="profit-row" style="color:#b45309"><span>${t('commissionRow')} (${settings.commissionPct}%):</span><strong>- ${fee.toFixed(2)} OMR</strong></div>
          <div class="profit-row net"><span>${t('netProfitRow')} (${100 - settings.commissionPct}%):</span><strong>${(gross - fee).toFixed(2)} OMR</strong></div>`;
       document.getElementById('companyStockList').innerHTML = products.map(p => {
-        const itemFee = Number(p.price) * rate;
+        const lineGross = Number(p.price) * Number(p.qty || 0);
+        const itemNet = lineGross * (1 - rate);
         const origin = lang === 'ar' ? p.originAr : (p.originEn || p.originAr);
-        return `<div class="my-item"><strong>${lang === 'ar' ? p.nameAr : p.nameEn}</strong> ${p.blocked ? `<span class="tag tag-blocked">${t('blocked')}</span>` : ''}<div style="font-size:.82rem;color:var(--muted)">📍 ${origin} • ${t('priceLbl')}: ${Number(p.price).toFixed(2)} • ${t('netLbl')}: ${(p.price - itemFee).toFixed(2)} OMR</div></div>`;
+        return `<div class="my-item"><strong>${lang === 'ar' ? p.nameAr : p.nameEn}</strong> ${p.blocked ? `<span class="tag tag-blocked">${t('blocked')}</span>` : ''}<div style="font-size:.82rem;color:var(--muted)">📍 ${origin} • ${t('availLbl')}: ${Number(p.qty || 0)} • ${t('priceLbl')}: ${Number(p.price).toFixed(2)} • ${t('netLbl')}: ${itemNet.toFixed(2)} OMR</div></div>`;
       }).join('');
     }
 
@@ -1300,7 +1332,7 @@
         <div class="stat"><strong>${products.length}</strong><span>${t('statAll')}</span></div>
         <div class="stat"><strong>${active.length}</strong><span>${t('statActive')}</span></div>
         <div class="stat"><strong>${products.length - active.length}</strong><span>${t('statBlocked')}</span></div>
-        <div class="stat"><strong>${(active.reduce((s, p) => s + Number(p.price) * rate, 0)).toFixed(2)} OMR</strong><span>${t('statExpectedFee')}</span></div>
+        <div class="stat"><strong>${(active.reduce((s, p) => s + Number(p.price) * Number(p.qty || 0) * rate, 0)).toFixed(2)} OMR</strong><span>${t('statExpectedFee')}</span></div>
       `;
       document.getElementById('adminItemsList').innerHTML = products.map(p => {
         const origin = lang === 'ar' ? p.originAr : (p.originEn || p.originAr);
@@ -1310,7 +1342,7 @@
               <strong>${lang === 'ar' ? p.nameAr : p.nameEn}</strong>
               ${p.blocked ? `<span class="tag tag-blocked">${t('blocked')}</span>` : ''}
               ${Number(p.price) > Number(settings.priceCap) ? `<span class="tag tag-flagged">${t('highPrice')}</span>` : ''}
-              <div style="font-size:.82rem;color:var(--muted)">📍 ${origin} • ${Number(p.price).toFixed(2)} OMR</div>
+              <div style="font-size:.82rem;color:var(--muted)">📍 ${origin} • ${t('availLbl')}: ${Number(p.qty || 0)} • ${Number(p.price).toFixed(2)} OMR</div>
             </div>
             <div class="admin-controls">
               <input id="adminPrice_${p.id}" class="mini-price-input" type="number" step="0.5" value="${p.price}" />
@@ -1359,7 +1391,7 @@
     }
 
     function exportSnapshot() { navigator.clipboard?.writeText(JSON.stringify({ settings, products, auditLog }, null, 2)); addAudit('Exported JSON'); renderAdminPanel(); showToast(t('toastCopied')); }
-    function resetDemoData() { products = [...DEFAULT_ITEMS]; addAudit('Reset default data'); saveProducts(); renderCompanyStock(); renderProducts(); if (currentRole === 'admin') renderAdminPanel(); }
+    function resetDemoData() { products = DEFAULT_ITEMS.map(p => ({ ...p })); addAudit('Reset default data'); saveProducts(); renderCompanyStock(); renderProducts(); if (currentRole === 'admin') renderAdminPanel(); }
 
     function catLabel(cat) {
       const map = { packaging: t('catPackaging'), office: t('catOffice'), tech: t('catTech'), lighting: t('catLighting') };
@@ -1384,15 +1416,20 @@
       const list = products.filter(p => !p.blocked && (activeCat === 'all' || p.cat === activeCat) && (!q || `${p.nameAr} ${p.nameEn} ${p.originAr} ${p.originEn || ''}`.toLowerCase().includes(q)));
       document.getElementById('productsGrid').innerHTML = list.map(p => {
         const origin = lang === 'ar' ? p.originAr : (p.originEn || p.originAr);
+        const maxQty = Math.max(0, Number(p.qty || 0));
+        const opts = Array.from({ length: Math.min(maxQty, 20) }, (_, i) => `<option value="${i + 1}">${i + 1}</option>`).join('');
         return `
           <article class="card">
             <div>
               <div class="card-top"><span class="tag">${catLabel(p.cat)}</span><span class="cond">${condLabel(p.cond)}</span></div>
               <h3 style="margin:10px 0 4px">${lang === 'ar' ? p.nameAr : p.nameEn}</h3>
-              <div class="origin-badge">📍 ${t('fromPrefix')} ${origin}</div>
+              <div class="origin-badge">📍 ${t('fromPrefix')} ${origin} • ${t('availLbl')}: ${maxQty}</div>
               <div class="price-row"><span class="price">${Number(p.price).toFixed(2)} OMR</span>${p.oldPrice ? `<span class="old-price">${Number(p.oldPrice).toFixed(2)} OMR</span>` : ''}</div>
             </div>
-            <button class="btn btn-sm" onclick="addToCart(${p.id})">${t('addCart')}</button>
+            <div class="qty-buy-row">
+              ${maxQty > 0 ? `<select id="buyQty_${p.id}" class="qty-select">${opts}</select>` : ''}
+              <button class="btn btn-sm" style="flex:1;justify-content:center" ${maxQty <= 0 ? 'disabled' : ''} onclick="addToCart(${p.id})">${maxQty > 0 ? t('addCart') : t('outOfStock')}</button>
+            </div>
           </article>
         `;
       }).join('');
@@ -1401,15 +1438,25 @@
     function addToCart(id) {
       const item = products.find(p => p.id === id && !p.blocked);
       if (!item) return;
+      const maxQty = Math.max(0, Number(item.qty || 0));
+      if (maxQty <= 0) return showToast(t('outOfStock'));
+      const sel = document.getElementById(`buyQty_${id}`);
+      const chosenQty = Math.max(1, Math.min(maxQty, Number(sel ? sel.value : 1) || 1));
       const found = cart.find(c => c.id === id);
-      if (found) found.qty += 1; else cart.push({ ...item, qty: 1 });
+      const nextQty = (found ? found.qty : 0) + chosenQty;
+      if (nextQty > maxQty) return showToast(t('toastMaxQty'));
+      if (found) found.qty = nextQty; else cart.push({ ...item, qty: chosenQty });
       renderCart(); showToast(t('toastAdded'));
     }
 
     function changeQty(id, d) {
       const i = cart.findIndex(c => c.id === id);
       if (i === -1) return;
-      cart[i].qty += d;
+      const prod = products.find(p => p.id === id);
+      const maxQty = prod ? Math.max(0, Number(prod.qty || 0)) : cart[i].qty;
+      const nextQty = cart[i].qty + d;
+      if (nextQty > maxQty) return showToast(t('toastMaxQty'));
+      cart[i].qty = nextQty;
       if (cart[i].qty <= 0) cart.splice(i, 1);
       renderCart();
     }
@@ -1448,10 +1495,18 @@
       if (!cart.length) return;
       const phone = (document.getElementById('recipientPhone').value || '').trim();
       if (!phone) return showToast(t('toastNeedPhone'));
+      cart.forEach(c => {
+        const prod = products.find(p => p.id === c.id);
+        if (prod) prod.qty = Math.max(0, Number(prod.qty || 0) - Number(c.qty || 0));
+      });
+      saveProducts();
       const payVal = document.getElementById('paymentMethod').value;
       addAudit(`Order ${document.getElementById('cartTotal').textContent} • ${phone} • ${payLabelText(payVal)}`);
       cart = [];
       renderCart();
+      renderProducts();
+      renderCompanyStock();
+      if (currentRole === 'admin') renderAdminPanel();
       toggleCart(false);
       showToast(t('toastOrdered'));
     }
@@ -1468,4 +1523,4 @@
     saveProducts();
   </script>
 </body>
-</html>
+            </html>
